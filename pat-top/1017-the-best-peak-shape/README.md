@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1017 The Best Peak Shape（35 分） |
 | 考点 | LIS / LDS、二分、对称性打破平局 |
-| 代码 |  |
+| 代码 | `sol.cpp`（C++17） |
 | 复杂度 | O(N log N)，N ≤ 10⁴ |
 
 ## 题面

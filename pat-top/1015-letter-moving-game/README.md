@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1015 Letter-moving Game（35 分） |
 | 考点 | 子序列匹配、贪心、区间不变式 |
-| 代码 |  |
+| 代码 | `sol.cpp`（C++17） |
 | 复杂度 | O(|S|·|T|)，长度 ≤ 1000 |
 
 ## 题面

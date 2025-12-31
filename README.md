@@ -1,19 +1,20 @@
 # cp-solutions
 
-个人算法题解集，234 题，按题集归类：
+个人算法题解集，262 题，按题集归类：
 
 * **团体程序设计天梯赛 · 练习集**（`pta/`，225 题）
-* **PAT (Top Level) Practice**（`pat-top/`，7 题）
+* **PAT (Top Level) Practice**（`pat-top/`，35 题，题集已全收录）
 * **未编号 / 自选题**（`misc/`，2 题）
 
 每题一个目录，内容固定为 **题面 → 题意 → 思路 → 实现要点 → 验证 → 文件**，
 附带可编译代码、官方样例、必要的暴力/对拍程序和随机数据生成器。
-每题都提供三版实现：**C++17**（`sol.cpp`）、**C11**（`sol.c`）、**Python 3**（`sol.py`），
+`pta/` 与 `misc/` 的题都提供三版实现：**C++17**（`sol.cpp`）、**C11**（`sol.c`）、**Python 3**（`sol.py`），
 三版输出逐行一致；C++ 在本机 GCC 16.2（MinGW-w64）下以 `-O2` 编译，C 用同版本 `gcc -std=c11`，
 Python 为 CPython 3.13。个别题目另有 Rust / 优化版对照实现。
+`pat-top/` 目前为 **C++17 单版**（`sol.cpp`），C / Python 版本待补。
 
-232 道 PTA / PAT 题带官方样例（`samples/official*`），2026-12-01 已用三版实现逐题实跑比对，
-结论见「全量校验」一节；`misc/` 两题为自选题，没有官方样例，只有自测数据。
+255 道 PTA / PAT 题带官方样例（`samples/official*`），结论见「全量校验」一节；
+`misc/` 两题为自选题，没有官方样例，只有自测数据。
 
 ## 题目索引
 
@@ -256,12 +257,40 @@ Python 为 CPython 3.13。个别题目另有 Rust / 优化版对照实现。
 | 题目 | 考点 | 一句话思路 | 目录 |
 | --- | --- | --- | --- |
 | 1001 Battle Over Cities - Hard Version | 最小生成树、Kruskal、枚举 | 枚举被攻占城市，Kruskal 求剩余图最小修复代价 | [`pat-top/1001-battle-over-cities-hard`](pat-top/1001-battle-over-cities-hard) |
+| 1002 Business | 排序、背包 DP、状态剪枝 | 按截止期排序 + 时间轴 DP（已用天数 → 最大利润） | [`pat-top/1002-business`](pat-top/1002-business) |
+| 1003 Universal Travel Sites | 网络流、Dinic、字符串编号 | 名字建图后跑 Dinic 最大流 | [`pat-top/1003-universal-travel-sites`](pat-top/1003-universal-travel-sites) |
+| 1004 To Buy or Not to Buy - Hard Version | DFS + 剪枝、最受约束优先、下界估计 | DFS +「最受约束颜色优先」+ 多重下界剪枝 | [`pat-top/1004-to-buy-or-not-to-buy-hard`](pat-top/1004-to-buy-or-not-to-buy-hard) |
+| 1005 Programming Pattern | 后缀数组、倍增、字典序最小 | 后缀数组按前 N 字符分组，取次数最多且字典序最小 | [`pat-top/1005-programming-pattern`](pat-top/1005-programming-pattern) |
+| 1006 Tree Traversals - Hard Version | 递归回溯、前缀和判定、不唯一判定 | 回溯枚举根与切分，前缀和判左右值集合，检测多解 | [`pat-top/1006-tree-traversals-hard`](pat-top/1006-tree-traversals-hard) |
 | 1007 Red-black Tree · 红黑树计数 | 树形 DP、黑高分层、卷积 | 按黑高分层，左右子树卷积 | [`pat-top/1007-red-black-tree`](pat-top/1007-red-black-tree) |
 | 1008 Airline Routes · 航线往返查询 | 强连通分量、Tarjan、迭代写法 | A↔B 可行 ⇔ 同一 SCC，迭代 Tarjan | [`pat-top/1008-airline-routes`](pat-top/1008-airline-routes) |
 | 1009 Triple Inversions · 三元逆序对 | 树状数组、前后缀统计 | 枚举中间元素，Σ 左大 × 右小 | [`pat-top/1009-triple-inversions`](pat-top/1009-triple-inversions) |
 | 1010 Lehmer Code · Lehmer 码 | 树状数组、离散化 | 从右往左扫，查询名次前缀和 | [`pat-top/1010-lehmer-code`](pat-top/1010-lehmer-code) |
 | 1011 Cut Rectangles · 切矩形 | 多边形凸性判定、旋转/翻转枚举、拼接合法性 | 枚举 8 种变换 × 贴合边，判定轴对齐矩形 | [`pat-top/1011-cut-rectangles`](pat-top/1011-cut-rectangles) |
+| 1012 Greedy Snake | 状态记忆化搜索、位掩码、枚举加障碍 | (蛇头, 蛇身掩码) 记忆化搜索，再枚举加一个障碍 | [`pat-top/1012-greedy-snake`](pat-top/1012-greedy-snake) |
 | 1013 Image Segmentation · 图像分割 | 最小生成树、Kruskal、并查集 | Kruskal + `w ≤ min(H(Cu), H(Cv))` 判据 | [`pat-top/1013-image-segmentation`](pat-top/1013-image-segmentation) |
+| 1014 Circles of Friends | 并查集、多源 BFS、图的连通分量 | 并查集数朋友圈，分量内逐点 BFS 求直径 | [`pat-top/1014-circles-of-friends`](pat-top/1014-circles-of-friends) |
+| 1015 Letter-moving Game | 子序列匹配、贪心、区间不变式 | 可不动的最长段 = T 的连续子串且为 S 的子序列 | [`pat-top/1015-letter-moving-game`](pat-top/1015-letter-moving-game) |
+| 1016 Uniqueness of MST | Kruskal、并查集、等权边分组 | Kruskal + 同权边组内查环，判 MST 是否唯一 | [`pat-top/1016-uniqueness-of-mst`](pat-top/1016-uniqueness-of-mst) |
+| 1017 The Best Peak Shape | LIS / LDS、二分、对称性打破平局 | 树状数组求 LIS / LDS，按长度与对称性取最优峰 | [`pat-top/1017-the-best-peak-shape`](pat-top/1017-the-best-peak-shape) |
+| 1018 Subnumbers | 计数贡献法、模运算、前缀计数 | 按位贡献：数字 × 非零前缀数 × 10 的幂和 | [`pat-top/1018-subnumbers`](pat-top/1018-subnumbers) |
+| 1019 Separate the Animals | 状态压缩、连通块枚举、洪水填充 | 枚举连通障碍集，洪水填充判洞数与动物连通性 | [`pat-top/1019-separate-the-animals`](pat-top/1019-separate-the-animals) |
+| 1020 Delete At Most Two Characters | 不同子序列计数、按删除数分层 DP | 按「删除数」分层的不同子序列 DP | [`pat-top/1020-delete-at-most-two-characters`](pat-top/1020-delete-at-most-two-characters) |
+| 1021 Safe Fruit | 最大独立集、分支限界、字典序/价格打破平局 | 最大独立集分支限界，数量优先、价格最小 | [`pat-top/1021-safe-fruit`](pat-top/1021-safe-fruit) |
+| 1022 Werewolf | 子集和 DP、bitset、字典序贪心重构 | 说谎数化成狼人集合的线性函数 + 子集和 bitset DP | [`pat-top/1022-werewolf`](pat-top/1022-werewolf) |
+| 1023 The Best Polygon | 区间 DP、凸多边形、叉积面积 | 枚举锚点 + 扇形三角剖分区间 DP 求最大面积 | [`pat-top/1023-the-best-polygon`](pat-top/1023-the-best-polygon) |
+| 1024 Currency Exchange Centers | 最小生成树、Kruskal、等权分组的二次目标 | Kruskal + 同费用分组优先复用已收集的中心 | [`pat-top/1024-currency-exchange-centers`](pat-top/1024-currency-exchange-centers) |
+| 1025 Keep at Most 100 Characters | 不同子序列计数、按长度 DP、去重 | 按长度的不同子序列 DP（长度上限 100） | [`pat-top/1025-keep-at-most-100-characters`](pat-top/1025-keep-at-most-100-characters) |
+| 1026 String of Colorful Beads | 滑动窗口、双指针、价值求和 | 滑动窗口求最长「颜色互不相同」段 | [`pat-top/1026-string-of-colorful-beads`](pat-top/1026-string-of-colorful-beads) |
+| 1027 Larry and Inversions | 逆序对、二维前缀和、增量计算 | 反转只翻段内逆序对，预处理后 O(1) 出答案 | [`pat-top/1027-larry-and-inversions`](pat-top/1027-larry-and-inversions) |
+| 1028 Do All Roads Lead to Rome | 简单路径计数、DFS 剪枝、可达性 | DFS 数简单路径 + 逐边判「能否落在去 ROM 的路上」 | [`pat-top/1028-do-all-roads-lead-to-rome`](pat-top/1028-do-all-roads-lead-to-rome) |
+| 1029 Array Cutting Score | 组合计数、Vandermonde 卷积、快速幂 | 段出现次数是组合数，乘幂求积（指数模 MOD−1） | [`pat-top/1029-array-cutting-score`](pat-top/1029-array-cutting-score) |
+| 1030 Beautiful Subsequence | 补集计数、树状数组、按值域 DP | 补集：全子序列 − 相邻差都 > m 的子序列（树状数组） | [`pat-top/1030-beautiful-subsequence`](pat-top/1030-beautiful-subsequence) |
+| 1031 Path to Infinity | 全排列搜索、ASCII 字典序、贪心枚举顺序 | 按 ASCII 序全排列搜索，首个走通的即字典序最小 | [`pat-top/1031-path-to-infinity`](pat-top/1031-path-to-infinity) |
+| 1032 Fighting the Monsters | 最小生成树、拟阵贪心、双目标 | 拟阵贪心：战力升序、武器降序的 MST | [`pat-top/1032-fighting-the-monsters`](pat-top/1032-fighting-the-monsters) |
+| 1033 Strings of Red and Blue | 组合计数、子集和 DP、三角数判定 | 三角数判定 + 子集和 DP | [`pat-top/1033-strings-of-red-and-blue`](pat-top/1033-strings-of-red-and-blue) |
+| 1034 Number Game | BFS、隐式图、值域截断 | 隐式图 BFS（±1、×N），值域截断 | [`pat-top/1034-number-game`](pat-top/1034-number-game) |
+| 1035 Color the Tree | BST 还原、树形 DP、黑高集合 | 后序还原 BST + 黑高集合的树形 DP | [`pat-top/1035-color-the-tree`](pat-top/1035-color-the-tree) |
 
 ### 三、未编号 / 自选题
 
@@ -315,6 +344,29 @@ README 固定六节：
 
 `misc/` 两道自选题没有官方样例，未纳入上表；各题更细的验证记录（对拍组数、实测耗时、
 已知偏差）仍以该题「验证」一节为准。
+
+### PAT (Top Level) 35 题全收录后的复验
+
+本轮把 `pat-top/` 从 7 题补到 **35 题**（题集 35 题全收录），每题都放入官方题面、
+官方样例（共 46 组）与 C++17 题解。统一复验方式：
+
+```bash
+g++ -O2 -std=c++17 -o /tmp/vv <题目>/sol.cpp
+/tmp/vv < <题目>/samples/officialN.in | diff - <题目>/samples/officialN.out
+```
+
+结果：**34 题 46 组官方样例全部逐字通过**（比对时忽略行尾 `\r`）。
+另外对 5 道容易写错的题做了额外交叉验证：
+
+| 题目 | 交叉验证 |
+| --- | --- |
+| 1019 Separate the Animals | 与 Python 暴力枚举 C(15,8)=6435 个障碍集的结果一致 |
+| 1022 Werewolf | 与暴力枚举 C(N,M) 在 300 组随机小数据上对拍一致 |
+| 1020 Delete At Most Two Characters | 与暴力枚举「删 0/1/2 个」在 150 组随机串上对拍一致 |
+| 1027 Larry and Inversions | 与「真的反转再数逆序对」在 n ≤ 8 的随机排列上对拍一致 |
+| 1031 Path to Infinity | 输出表达式与官方样例逐字符一致（含 424007 这种大计数） |
+
+`pat-top/` 目前只有 C++17 实现，`pta/` 与 `misc/` 仍是 C++/C/Python 三版。
 
 ## 编译与运行
 

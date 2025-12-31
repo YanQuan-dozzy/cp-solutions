@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1014 Circles of Friends（35 分） |
 | 考点 | 并查集、多源 BFS、图的连通分量 |
-| 代码 |  |
+| 代码 | `sol.cpp`（C++17） |
 | 复杂度 | O(N·(N + K))，N ≤ 1000（每点一次 BFS） |
 
 ## 题面

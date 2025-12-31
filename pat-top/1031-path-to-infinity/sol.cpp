@@ -1,0 +1,82 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef long long ll;
+
+int n;
+ll target;
+int dcnt[10];
+int ocnt[3];                  // 0:'*' 1:'+' 2:'-'
+char opch[3] = {'*', '+', '-'};   // 同时也是 ASCII 升序
+string best;
+ll ways = 0;
+
+static inline ll apply(ll v, char o, int d) {
+    if (o == '*') return v * d;
+    if (o == '+') return v + d;
+    return v - d;
+}
+
+// 按「字符位置」从小到大枚举，每一位都按 ASCII 升序尝试，
+// 第一个走通的完整表达式就是字典序最小的那个。
+void dfs(int pos, ll v, string& s) {
+    // 剪枝：若还有 0 可用，乘 0 能把值清零，任何幅度剪枝都不成立
+    if (!dcnt[0]) {
+        // 还没「生效」的运算个数：偶数位（>0）时 s.back() 是待生效的运算符
+        int applied = (pos % 2 == 0) ? (pos / 2 - (pos > 0 ? 1 : 0)) : (pos / 2);
+        int remOps = (n - 1) - applied;
+        ll av = llabs(v), am = llabs(target);
+        if (av - 9LL * remOps > am) return;        // 拉不回来了
+        ll mx = av;
+        for (int i = 0; i < remOps; ++i) mx = mx * 9 + 9;
+        if (mx < am) return;                       // 也涨不上去
+    }
+    if (pos == 2 * n - 1) {
+        if (v == target) {
+            ++ways;
+            if (best.empty() || s < best) best = s;
+        }
+        return;
+    }
+    if (pos % 2 == 0) {                       // 数字位
+        char o = (pos == 0) ? 0 : s.back();
+        for (int d = 0; d <= 9; ++d) {
+            if (!dcnt[d]) continue;
+            --dcnt[d];
+            s.push_back(char('0' + d));
+            ll nv = (pos == 0) ? (ll)d : apply(v, o, d);
+            dfs(pos + 1, nv, s);
+            s.pop_back();
+            ++dcnt[d];
+        }
+    } else {                                  // 运算符位：'*' < '+' < '-'
+        for (int t = 0; t < 3; ++t) {
+            if (!ocnt[t]) continue;
+            --ocnt[t];
+            s.push_back(opch[t]);
+            dfs(pos + 1, v, s);
+            s.pop_back();
+            ++ocnt[t];
+        }
+    }
+}
+
+int main() {
+    ll m;
+    if (scanf("%d %lld", &n, &m) != 2) return 0;
+    char sbuf[64], tbuf[64];
+    scanf("%s %s", sbuf, tbuf);
+    for (int i = 0; i < n; ++i) ++dcnt[sbuf[i] - '0'];
+    for (int i = 0; i < n - 1; ++i) {
+        if (tbuf[i] == '*') ++ocnt[0];
+        else if (tbuf[i] == '+') ++ocnt[1];
+        else ++ocnt[2];
+    }
+    target = m;
+
+    string s;
+    dfs(0, 0, s);
+
+    if (ways == 0) { printf("0\nImpossible\n"); return 0; }
+    printf("%lld\n%s\n", ways, best.c_str());
+    return 0;
+}
