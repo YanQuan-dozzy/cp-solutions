@@ -1,6 +1,6 @@
 # G · 小平方
 
-> 2021 省赛 第二场 C/C++ B 组 · 编程 · ★ · 洛谷 [P8753](https://www.luogu.com.cn/problem/P8753)
+> 2021 省赛第二场 C/C++ B 组 · 编程 · ★ · 洛谷 [P8753](https://www.luogu.com.cn/problem/P8753)
 > 组别：C/C++ A 组 · C/C++ B 组
 > 同题也出现在：C/C++ A 组
 > 状态：⏳ 待补题解

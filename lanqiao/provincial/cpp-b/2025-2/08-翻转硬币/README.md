@@ -1,6 +1,6 @@
 # H · 翻转硬币
 
-> 2025 省赛 第二场 C/C++ B 组 · 编程 · ★★★★ · 洛谷 [P12349](https://www.luogu.com.cn/problem/P12349)
+> 2025 省赛第二场 C/C++ B 组 · 编程 · ★★★★ · 洛谷 [P12349](https://www.luogu.com.cn/problem/P12349)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 

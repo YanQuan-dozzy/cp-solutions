@@ -1,6 +1,6 @@
 # E · 交互
 
-> 2025 省赛 第二场 C/C++ A 组 · 编程 · ★★★★★ · 洛谷 [P12348](https://www.luogu.com.cn/problem/P12348)
+> 2025 省赛第二场 C/C++ A 组 · 编程 · ★★★★★ · 洛谷 [P12348](https://www.luogu.com.cn/problem/P12348)
 > 组别：C/C++ A 组
 > 状态：⏳ 待补题解
 

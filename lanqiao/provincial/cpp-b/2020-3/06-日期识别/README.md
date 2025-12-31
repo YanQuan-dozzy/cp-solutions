@@ -1,6 +1,6 @@
 # F · 日期识别
 
-> 2020 省赛 第三场 C/C++ B 组 · 编程 · ★ · 洛谷 [P8722](https://www.luogu.com.cn/problem/P8722)
+> 2020 省赛 C/C++ B 组 · 编程 · ★ · 洛谷 [P8722](https://www.luogu.com.cn/problem/P8722)
 > 组别：C/C++ A 组 · C/C++ B 组
 > 同题也出现在：C/C++ A 组
 > 状态：⏳ 待补题解

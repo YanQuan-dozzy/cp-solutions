@@ -11,6 +11,6 @@
 | E | 星球 | 编程 | ★★★★ | [P12220](https://www.luogu.com.cn/problem/P12220) | [05-星球](./05-星球) | ⏳ 占位 |
 | F | 序列 | 编程 | ★★★ | [P12221](https://www.luogu.com.cn/problem/P12221) | [06-序列](./06-序列) | ⏳ 占位 |
 | G | 电动车 | 编程 | ★★★ | [P12222](https://www.luogu.com.cn/problem/P12222) | [07-电动车](./07-电动车) | ⏳ 占位 |
-| H | 非对称二叉树 | 编程 | ★★★★ | [P12223](https://www.luogu.com.cn/problem/P12223) | [08-非对称二叉树](./08-非对称二叉树) | ⏳ 占位 |
-| I | 数和游戏 | 编程 | ★★★★★ | [P12224](https://www.luogu.com.cn/problem/P12224) | [09-数和游戏](./09-数和游戏) | ⏳ 占位 |
-| J | 游戏 | 编程 | ★★★★ | [P12225](https://www.luogu.com.cn/problem/P12225) | [10-游戏](./10-游戏) | ⏳ 占位 |
+| H | 游戏 | 编程 | ★★★★ | [P12225](https://www.luogu.com.cn/problem/P12225) | [08-游戏](./08-游戏) | ⏳ 占位 |
+| I | 非对称二叉树 | 编程 | ★★★★ | [P12223](https://www.luogu.com.cn/problem/P12223) | [09-非对称二叉树](./09-非对称二叉树) | ⏳ 占位 |
+| J | 数和游戏 | 编程 | ★★★★★ | [P12224](https://www.luogu.com.cn/problem/P12224) | [10-数和游戏](./10-数和游戏) | ⏳ 占位 |

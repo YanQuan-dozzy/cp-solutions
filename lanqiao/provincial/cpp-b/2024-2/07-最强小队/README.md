@@ -1,6 +1,6 @@
 # G · 最强小队
 
-> 2024 省赛 第二场 C/C++ B 组 · 编程 · ★★★★★ · 洛谷 [P12127](https://www.luogu.com.cn/problem/P12127)
+> 2024 省赛第二场 C/C++ B 组 · 编程 · ★★★★★ · 洛谷 [P12127](https://www.luogu.com.cn/problem/P12127)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 

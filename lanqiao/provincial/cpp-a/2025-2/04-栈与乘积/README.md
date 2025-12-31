@@ -1,6 +1,6 @@
 # D · 栈与乘积
 
-> 2025 省赛 第二场 C/C++ A 组 · 编程 · ★★★★ · 洛谷 [P12347](https://www.luogu.com.cn/problem/P12347)
+> 2025 省赛第二场 C/C++ A 组 · 编程 · ★★★★ · 洛谷 [P12347](https://www.luogu.com.cn/problem/P12347)
 > 组别：C/C++ A 组
 > 状态：⏳ 待补题解
 

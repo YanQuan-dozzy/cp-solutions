@@ -1,6 +1,6 @@
 # G · 乘法表
 
-> 2020 省赛 第三场 C/C++ B 组 · 编程 · ★★ · 洛谷 [P8723](https://www.luogu.com.cn/problem/P8723)
+> 2020 省赛 C/C++ B 组 · 编程 · ★★ · 洛谷 [P8723](https://www.luogu.com.cn/problem/P8723)
 > 组别：C/C++ A 组 · C/C++ B 组
 > 同题也出现在：C/C++ A 组
 > 状态：⏳ 待补题解

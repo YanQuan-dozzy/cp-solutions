@@ -9,7 +9,7 @@
 | C | 兔子集结 | 编程 | ★★★ | [P10577](https://www.luogu.com.cn/problem/P10577) | [03-兔子集结](./03-兔子集结) | ⏳ 占位 |
 | D | 旋转九宫格 | 编程 | ★★★ | [P10578](https://www.luogu.com.cn/problem/P10578) | [04-旋转九宫格](./04-旋转九宫格) | ⏳ 占位 |
 | E | 最长子段 | 编程 | ★★★ | [P10579](https://www.luogu.com.cn/problem/P10579) | [05-最长子段](./05-最长子段) | ⏳ 占位 |
-| F | gcd 与 lcm | 编程 | ★★★★ | [P10580](https://www.luogu.com.cn/problem/P10580) | [06-gcd-与-lcm](./06-gcd-与-lcm) | ⏳ 占位 |
+| F | gcd与lcm | 编程 | ★★★★ | [P10580](https://www.luogu.com.cn/problem/P10580) | [06-gcd与lcm](./06-gcd与lcm) | ⏳ 占位 |
 | G | 重复的串 | 编程 | ★★★★★★ | [P10581](https://www.luogu.com.cn/problem/P10581) | [07-重复的串](./07-重复的串) | ⏳ 占位 |
 | H | 最强策略家 | 编程 | ★★★★ | [P10582](https://www.luogu.com.cn/problem/P10582) | [08-最强策略家](./08-最强策略家) | ⏳ 占位 |
 | I | 异或路径 | 编程 | ★★★★★★★ | [P10583](https://www.luogu.com.cn/problem/P10583) | [09-异或路径](./09-异或路径) | ⏳ 占位 |

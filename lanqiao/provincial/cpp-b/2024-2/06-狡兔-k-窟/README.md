@@ -1,6 +1,6 @@
 # F · 狡兔 k 窟
 
-> 2024 省赛 第二场 C/C++ B 组 · 编程 · ★★★ · 洛谷 [P12126](https://www.luogu.com.cn/problem/P12126)
+> 2024 省赛第二场 C/C++ B 组 · 编程 · ★★★ · 洛谷 [P12126](https://www.luogu.com.cn/problem/P12126)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 

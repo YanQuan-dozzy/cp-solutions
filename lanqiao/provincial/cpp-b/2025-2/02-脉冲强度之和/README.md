@@ -1,6 +1,6 @@
 # B · 脉冲强度之和
 
-> 2025 省赛 第二场 C/C++ B 组 · 编程 · ★★ · 洛谷 [P12338](https://www.luogu.com.cn/problem/P12338)
+> 2025 省赛第二场 C/C++ B 组 · 编程 · ★★ · 洛谷 [P12338](https://www.luogu.com.cn/problem/P12338)
 > 组别：C/C++ B 组 · Python B 组
 > 同题也出现在：Python B 组
 > 状态：⏳ 待补题解

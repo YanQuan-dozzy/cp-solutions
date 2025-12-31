@@ -1,6 +1,6 @@
 # C · 整数分解
 
-> 2021 省赛 第二场 C/C++ A 组 · 结果填空 · ★★★ · 洛谷 [P8750](https://www.luogu.com.cn/problem/P8750)
+> 2021 省赛第二场 C/C++ A 组 · 结果填空 · ★★★ · 洛谷 [P8750](https://www.luogu.com.cn/problem/P8750)
 > 组别：C/C++ A 组
 > 状态：⏳ 待补题解
 

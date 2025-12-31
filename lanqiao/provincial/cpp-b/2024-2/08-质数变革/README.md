@@ -1,6 +1,6 @@
 # H · 质数变革
 
-> 2024 省赛 第二场 C/C++ B 组 · 编程 · ★★★★★ · 洛谷 [P12128](https://www.luogu.com.cn/problem/P12128)
+> 2024 省赛第二场 C/C++ B 组 · 编程 · ★★★★★ · 洛谷 [P12128](https://www.luogu.com.cn/problem/P12128)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 

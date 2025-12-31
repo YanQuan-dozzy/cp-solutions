@@ -1,6 +1,6 @@
 # I · 遗迹（加强版）
 
-> 2024 省赛 第二场 C/C++ B 组 · 编程 · ★★★★ · 洛谷 [P12129](https://www.luogu.com.cn/problem/P12129)
+> 2024 省赛第二场 C/C++ B 组 · 编程 · ★★★★ · 洛谷 [P12129](https://www.luogu.com.cn/problem/P12129)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 

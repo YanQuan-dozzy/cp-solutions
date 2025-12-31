@@ -1,6 +1,6 @@
 # F · 特殊年份
 
-> 2021 省赛 第二场 C/C++ B 组 · 编程 · ★ · 洛谷 [P8752](https://www.luogu.com.cn/problem/P8752)
+> 2021 省赛第二场 C/C++ B 组 · 编程 · ★ · 洛谷 [P8752](https://www.luogu.com.cn/problem/P8752)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 

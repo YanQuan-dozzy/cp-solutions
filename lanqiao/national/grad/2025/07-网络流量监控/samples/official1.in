@@ -1,0 +1,15 @@
+5
+80 /api/admin/**
+60 /api/*/delete
+75 /*/config/system
+90 /api/users/*/password
+50 /static/**/execute
+8
+/api/users/profile
+/api/admin/users
+/api/config/delete
+/dev/config/system
+/static/js/execute
+/api/users/123/password
+/static/css/js/execute
+/api/admin

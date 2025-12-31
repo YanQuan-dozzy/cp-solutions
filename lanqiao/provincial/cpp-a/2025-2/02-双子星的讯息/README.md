@@ -1,6 +1,6 @@
 # B · 双子星的讯息
 
-> 2025 省赛 第二场 C/C++ A 组 · 编程 · ★★ · 洛谷 [P12345](https://www.luogu.com.cn/problem/P12345)
+> 2025 省赛第二场 C/C++ A 组 · 编程 · ★★ · 洛谷 [P12345](https://www.luogu.com.cn/problem/P12345)
 > 组别：C/C++ A 组
 > 状态：⏳ 待补题解
 

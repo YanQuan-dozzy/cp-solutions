@@ -10,5 +10,5 @@
 | D | 魔法科考试 | 编程 | ★★ | [P12157](https://www.luogu.com.cn/problem/P12157) | [04-魔法科考试](./04-魔法科考试) | ⏳ 占位 |
 | E | 爆破 | 编程 | ★★★ | [P12158](https://www.luogu.com.cn/problem/P12158) | [05-爆破](./05-爆破) | ⏳ 占位 |
 | F | 数组翻转 | 编程 | ★★★ | [P12159](https://www.luogu.com.cn/problem/P12159) | [06-数组翻转](./06-数组翻转) | ⏳ 占位 |
-| G | 2 的幂 | 编程 | ★★★★ | [P12160](https://www.luogu.com.cn/problem/P12160) | [07-2的幂](./07-2的幂) | ⏳ 占位 |
+| G | 2 的幂 | 编程 | ★★★★ | [P12160](https://www.luogu.com.cn/problem/P12160) | [07-2-的幂](./07-2-的幂) | ⏳ 占位 |
 | H | 研发资源分配 | 编程 | ★★★ | [P12161](https://www.luogu.com.cn/problem/P12161) | [08-研发资源分配](./08-研发资源分配) | ⏳ 占位 |

@@ -1,6 +1,6 @@
 # B · 双阶乘
 
-> 2021 省赛 第二场 C/C++ B 组 · 结果填空 · ★★★ · 洛谷 [P8751](https://www.luogu.com.cn/problem/P8751)
+> 2021 省赛第二场 C/C++ B 组 · 结果填空 · ★★★ · 洛谷 [P8751](https://www.luogu.com.cn/problem/P8751)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 

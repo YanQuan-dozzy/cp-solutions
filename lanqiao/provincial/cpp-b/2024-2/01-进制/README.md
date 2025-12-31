@@ -1,6 +1,6 @@
 # A · 进制
 
-> 2024 省赛 第二场 C/C++ B 组 · 编程 · ★★ · 洛谷 [P12121](https://www.luogu.com.cn/problem/P12121)
+> 2024 省赛第二场 C/C++ B 组 · 编程 · ★★ · 洛谷 [P12121](https://www.luogu.com.cn/problem/P12121)
 > 组别：C/C++ B 组
 > 状态：⏳ 待补题解
 
