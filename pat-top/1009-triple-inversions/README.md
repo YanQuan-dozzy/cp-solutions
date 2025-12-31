@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1009 Triple Inversions（35 分） |
 | 考点 | 树状数组、前后缀统计 |
-| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`verify.cpp`（暴力校验） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n log n) |
 
 ## 题面

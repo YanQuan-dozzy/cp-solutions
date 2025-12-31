@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1018 Subnumbers（35 分） |
 | 考点 | 计数贡献法、模运算、前缀计数 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(|N|)，|N| < 10⁵ |
 
 ## 题面
@@ -63,5 +63,7 @@ Print in a line the sum of all $$N$$'s subnumbers (modulo 1000000007).
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

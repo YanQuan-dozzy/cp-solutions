@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1034 Number Game（35 分） |
 | 考点 | BFS、隐式图、值域截断 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(值域 × 3)，值域取 6×10⁵ |
 
 ## 题面
@@ -83,5 +83,7 @@ Case 3: $$(((-2+1+1+1+1+1)\times 7 -1)\times 7 +1+1+1)\times 7-1 = 1000$$
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

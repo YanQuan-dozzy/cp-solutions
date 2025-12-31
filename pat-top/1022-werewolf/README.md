@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1022 Werewolf（35 分） |
 | 考点 | 子集和 DP、bitset、字典序贪心重构 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N·M·(N·M)/64) 的 bitset 递推 + 回溯重构，N ≤ 100 |
 
 ## 题面
@@ -121,6 +121,8 @@ N 个玩家，其中恰有 M 个狼人。每人说一句话 `±j`：正号表示
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 samples/official3.in / .out   官方样例 3

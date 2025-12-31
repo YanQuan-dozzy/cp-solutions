@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1004 To Buy or Not to Buy - Hard Version（35 分） |
 | 考点 | DFS + 剪枝、最受约束优先、下界估计 |
-| 代码 | `sol.cpp`（C++17，本人 PTA AC 提交 2126245477843206144，3 ms / 700 KB） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 指数级搜索，靠下界与「最受约束颜色」剪枝，N ≤ 100、串长 ≤ 1000 时实测很快 |
 
 ## 题面
@@ -96,6 +96,8 @@ No 3
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```

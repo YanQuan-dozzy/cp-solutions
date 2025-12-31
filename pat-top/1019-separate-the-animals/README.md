@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1019 Separate the Animals（35 分） |
 | 考点 | 状态压缩、连通块枚举、洪水填充 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 枚举连通障碍集（≤ 36 格中取 ≤ 12 格），最坏约 10⁶ 量级状态，格子最大 6×6 |
 
 ## 题面
@@ -113,5 +113,7 @@ N×M 的动物园里有若干动物（`O`），要求恰好放 K 个障碍（`#`
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1032 Fighting the Monsters（35 分） |
 | 考点 | 最小生成树、拟阵贪心、双目标 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(M log M + M α(N))，N, M ≤ 10⁴ |
 
 ## 题面
@@ -82,5 +82,7 @@ N 个基地之间有 M 条通路，每条通路有一只怪物（战力 Power）
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

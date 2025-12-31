@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1030 Beautiful Subsequence（35 分） |
 | 考点 | 补集计数、树状数组、按值域 DP |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n log V)，n ≤ 10⁵、V ≤ 10⁵ |
 
 ## 题面
@@ -81,5 +81,7 @@ The beautiful subsequences of the sample input are:
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1031 Path to Infinity（35 分） |
 | 考点 | 反向 DP（从目标值倒推）、状态压缩、大计数、字典序贪心重构 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 状态数 2ⁿ × (c₊+1)(c₋+1)(c\*+1) ≤ 6.5 万，每个状态存「能到目标的值 → 方案数」；n = 10 的极端数据 0.1 s 量级 |
 
 ## 题面
@@ -119,6 +119,8 @@ f_state(v) = Σ_{op, d}  f_next( apply(v, op, d) )
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```

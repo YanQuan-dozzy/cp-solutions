@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1013 Image Segmentation（35 分） |
 | 考点 | 最小生成树、Kruskal、并查集 |
-| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`brute.cpp`（独立实现 + 逐边校验）、`gen.cpp`（环面 8 邻域随机图） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(E log E)，E ≤ 4·Nv |
 
 ## 题面

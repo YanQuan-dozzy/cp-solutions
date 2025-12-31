@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1027 Larry and Inversions（35 分） |
 | 考点 | 逆序对、二维前缀和、增量计算 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n²)，n ≤ 1000 |
 
 ## 题面
@@ -70,5 +70,7 @@ All the numbers in a line must be separated by a single space, with no extra spa
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

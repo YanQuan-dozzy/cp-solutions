@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1025 Keep at Most 100 Characters（35 分） |
 | 考点 | 不同子序列计数、按长度 DP、去重 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n · 100)，n ≤ 1000 |
 
 ## 题面
@@ -71,5 +71,7 @@ aabac
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

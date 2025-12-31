@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1011 Cut Rectangles（35 分） |
 | 考点 | 多边形凸性判定、旋转/翻转枚举、拼接合法性 |
-| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`gen.cpp`（正例/反例生成器） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(8 · n · m · (n + m)) |
 
 ## 题面

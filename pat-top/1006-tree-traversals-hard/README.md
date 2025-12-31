@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1006 Tree Traversals - Hard Version（35 分） |
 | 考点 | 递归回溯、前缀和判定、不唯一判定 |
-| 代码 | `sol.cpp`（C++17，本人 PTA AC 提交 2126249499157331968，3 ms / 720 KB） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 最坏 O(N⁴) 量级的回溯，N ≤ 100 时实测在 1 秒内 |
 
 ## 题面
@@ -90,6 +90,8 @@ Impossible
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```

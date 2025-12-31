@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1035 Color the Tree（35 分） |
 | 考点 | BST 还原、树形 DP、黑高集合 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N²)（黑高用位掩码合并），N ≤ 30 |
 
 ## 题面
@@ -90,5 +90,7 @@ NULL 视为黑色、黑高 1。最后只要 `B[root]` 非空就是 `Yes`。
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

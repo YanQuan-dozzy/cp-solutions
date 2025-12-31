@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1026 String of Colorful Beads（35 分） |
 | 考点 | 滑动窗口、双指针、价值求和 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N)，N ≤ 10⁴ |
 
 ## 题面
@@ -65,5 +65,7 @@ For each test case, print in a line the total value of the piece of string that 
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

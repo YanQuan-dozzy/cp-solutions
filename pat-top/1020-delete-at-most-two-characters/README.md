@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1020 Delete At Most Two Characters（35 分） |
 | 考点 | 不同子序列计数、按删除数分层 DP |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n)，n ≤ 10⁶ |
 
 ## 题面
@@ -74,5 +74,7 @@ ababcc
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

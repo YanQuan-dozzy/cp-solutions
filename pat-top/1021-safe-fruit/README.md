@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1021 Safe Fruit（35 分） |
 | 考点 | 最大独立集、分支限界、字典序/价格打破平局 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 分支限界，最坏指数级，实际在 N,M ≤ 100 的稀疏冲突图上很快 |
 
 ## 题面
@@ -112,5 +112,7 @@ For each case, first print in a line the maximum number of safe fruits. Then in 
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

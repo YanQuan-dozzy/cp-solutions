@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1024 Currency Exchange Centers（35 分） |
 | 考点 | 最小生成树、Kruskal、等权分组的二次目标 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(M log M + M α(N))，N, M ≤ 10⁴ |
 
 ## 题面
@@ -84,5 +84,7 @@ N 种货币，M 条「兑换中心」信息，每条 `C1 C2 Center Fee` 表示�
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

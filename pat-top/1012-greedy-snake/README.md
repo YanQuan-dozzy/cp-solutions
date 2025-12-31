@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1012 Greedy Snake（35 分） |
 | 考点 | 状态记忆化搜索、位掩码、枚举加障碍 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 每个起点一次记忆化搜索，状态 = (蛇头, 蛇身掩码)；N ≤ 15，实测 N=15 全图约 0.7 s |
 
 ## 题面
@@ -134,6 +134,8 @@ N×N 的地图（四周是障碍），另有 K（≤2）个附加障碍，其余
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```

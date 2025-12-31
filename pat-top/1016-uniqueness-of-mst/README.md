@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1016 Uniqueness of MST（35 分） |
 | 考点 | Kruskal、并查集、等权边分组 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(M log M + M α(N)) |
 
 ## 题面
@@ -113,6 +113,8 @@ No MST
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 samples/official3.in / .out   官方样例 3

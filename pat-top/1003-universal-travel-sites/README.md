@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1003 Universal Travel Sites（35 分） |
 | 考点 | 网络流、Dinic、字符串编号 |
-| 代码 | `sol.cpp`（C++17，本人 PTA AC 提交 2126243443979059200，3 ms / 660 KB） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(V²E)，V ≤ 502、E ≤ 500（Dinic 在本题规模下远快于上界） |
 
 ## 题面
@@ -76,5 +76,7 @@ DDD MAR 300
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

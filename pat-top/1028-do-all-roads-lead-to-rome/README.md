@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1028 Do All Roads Lead to Rome（35 分） |
 | 考点 | 简单路径枚举与计数、可达性剪枝、路径点覆盖判定 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(V+E) 预处理 + O(起点→ROM 的简单路径条数 × N)，N ≤ 20 |
 
 ## 题面
@@ -107,6 +107,8 @@ No
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```

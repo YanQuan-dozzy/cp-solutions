@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1005 Programming Pattern（35 分） |
 | 考点 | 后缀数组、倍增、字典序最小 |
-| 代码 | `sol.cpp`（C++17，本人 PTA AC 提交 2126245155989094400，650 ms / 19192 KB） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(L log L)，L ≤ 1048576 |
 
 ## 题面
@@ -83,6 +83,8 @@ int a=~~~~~~~~~~~~~~~~~~~~~0;
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```

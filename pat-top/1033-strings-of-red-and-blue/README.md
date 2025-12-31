@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1033 Strings of Red and Blue（35 分） |
 | 考点 | 组合计数、子集和 DP、三角数判定 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(k·N)，k = O(√N)，N ≤ 2×10⁵ |
 
 ## 题面
@@ -77,5 +77,7 @@ A 颗红珠、B 颗蓝珠。第 i 步必须从某一串里恰好取 i 颗接到�
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1029 Array Cutting Score（35 分） |
 | 考点 | 组合计数、Vandermonde 卷积、快速幂 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n² log MOD)，n ≤ 1000 |
 
 ## 题面
@@ -69,5 +69,7 @@ Output the product of the scores of all the possible ways of array-cutting in a 
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

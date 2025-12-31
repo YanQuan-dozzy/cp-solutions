@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1014 Circles of Friends（35 分） |
 | 考点 | 并查集、多源 BFS、图的连通分量 |
-| 代码 | `sol.cpp`（C++17） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N·(N + K))，N ≤ 1000（每点一次 BFS） |
 
 ## 题面
@@ -88,5 +88,7 @@ For each case, print in a line the number of friends circles, and the largest di
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```

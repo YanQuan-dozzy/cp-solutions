@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1002 Business（35 分） |
 | 考点 | 排序、背包 DP、状态剪枝 |
-| 代码 | `sol.cpp`（C++17，本人 PTA AC 提交 2126243194652061696，3 ms / 612 KB） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N · S)（S 为可达到的累计天数状态数，N ≤ 50） |
 
 ## 题面
@@ -73,5 +73,7 @@ For each test case, output in a line the maximum profit you can gain.
 
 ```
 sol.cpp       C++17 题解
+sol.c         C11 题解
+sol.py        Python 3 题解
 samples/official1.in / .out   官方样例
 ```
