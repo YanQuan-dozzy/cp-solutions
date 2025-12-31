@@ -283,10 +283,10 @@ Python 为 CPython 3.13。个别题目另有 Rust / 优化版对照实现。
 | 1025 Keep at Most 100 Characters | 不同子序列计数、按长度 DP、去重 | 按长度的不同子序列 DP（长度上限 100） | [`pat-top/1025-keep-at-most-100-characters`](pat-top/1025-keep-at-most-100-characters) |
 | 1026 String of Colorful Beads | 滑动窗口、双指针、价值求和 | 滑动窗口求最长「颜色互不相同」段 | [`pat-top/1026-string-of-colorful-beads`](pat-top/1026-string-of-colorful-beads) |
 | 1027 Larry and Inversions | 逆序对、二维前缀和、增量计算 | 反转只翻段内逆序对，预处理后 O(1) 出答案 | [`pat-top/1027-larry-and-inversions`](pat-top/1027-larry-and-inversions) |
-| 1028 Do All Roads Lead to Rome | 简单路径计数、DFS 剪枝、可达性 | DFS 数简单路径 + 逐边判「能否落在去 ROM 的路上」 | [`pat-top/1028-do-all-roads-lead-to-rome`](pat-top/1028-do-all-roads-lead-to-rome) |
+| 1028 Do All Roads Lead to Rome | 简单路径计数、可达性剪枝、路径点覆盖 | DFS 枚举 起点→ROM 简单路径并标记路径点，再检查起点可达点是否都被标记 | [`pat-top/1028-do-all-roads-lead-to-rome`](pat-top/1028-do-all-roads-lead-to-rome) |
 | 1029 Array Cutting Score | 组合计数、Vandermonde 卷积、快速幂 | 段出现次数是组合数，乘幂求积（指数模 MOD−1） | [`pat-top/1029-array-cutting-score`](pat-top/1029-array-cutting-score) |
 | 1030 Beautiful Subsequence | 补集计数、树状数组、按值域 DP | 补集：全子序列 − 相邻差都 > m 的子序列（树状数组） | [`pat-top/1030-beautiful-subsequence`](pat-top/1030-beautiful-subsequence) |
-| 1031 Path to Infinity | 全排列搜索、ASCII 字典序、贪心枚举顺序 | 按 ASCII 序全排列搜索，首个走通的即字典序最小 | [`pat-top/1031-path-to-infinity`](pat-top/1031-path-to-infinity) |
+| 1031 Path to Infinity | 反向 DP、状态压缩、大计数、字典序贪心 | 从目标值倒推「哪些当前值能到目标」，再逐位贪心取 ASCII 最小可行字符 | [`pat-top/1031-path-to-infinity`](pat-top/1031-path-to-infinity) |
 | 1032 Fighting the Monsters | 最小生成树、拟阵贪心、双目标 | 拟阵贪心：战力升序、武器降序的 MST | [`pat-top/1032-fighting-the-monsters`](pat-top/1032-fighting-the-monsters) |
 | 1033 Strings of Red and Blue | 组合计数、子集和 DP、三角数判定 | 三角数判定 + 子集和 DP | [`pat-top/1033-strings-of-red-and-blue`](pat-top/1033-strings-of-red-and-blue) |
 | 1034 Number Game | BFS、隐式图、值域截断 | 隐式图 BFS（±1、×N），值域截断 | [`pat-top/1034-number-game`](pat-top/1034-number-game) |
