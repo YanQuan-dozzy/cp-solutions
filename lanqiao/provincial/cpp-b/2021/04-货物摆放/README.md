@@ -5,8 +5,7 @@
 
 ## 题面
 
-有 $n$ 箱货物堆成长方体，长宽高分别堆 $L, W, H$ 箱，满足 $L \times W \times H = n$。
-给定 $n = 2021041820210418$（16 位），问有多少种堆放方案。
+有 $n$ 箱货物堆成长方体，长宽高分别堆 $L, W, H$ 箱，满足 $L \times W \times H = n$。给定 $n = 2021041820210418$（16 位），问有多少种堆放方案。
 
 题面举例：$n = 4$ 时有 6 种：$1\times1\times4$、$1\times2\times2$、$1\times4\times1$、$2\times1\times2$、$2\times2\times1$、$4\times1\times1$。
 
