@@ -4,7 +4,9 @@
 每道题一个目录，目录里是题解；当前状态见下表。
 
 - 题目总数：**864**
-- 已写题解：**454**（其余为占位目录，README 里标 `⏳ 待补题解`）
+- 已写题解：**713**（其余为占位目录，README 里标 `⏳ 待补题解`）
+- 已知问题：**13** 题在场次表标 ⚠️（4 题官方样例未过、6 题仅部分分、3 题存疑），
+  逐题说明见对应题目 README 的「验证」「坑点」两节
 - 题单口径：**有官方卷的场次一律以蓝桥云课试卷为准**（题号、题目集合、顺序），
   官方卷未上线的场次（2020 第二/三场、2021 第二场、2024/2025 第二场、2026 国赛）保留洛谷题单
 - 场次目录：**88** 个（省赛 + 国赛，含 A/B/C 组、Java、Python、研究生组）
@@ -44,10 +46,10 @@ lanqiao/
 | 省赛 | Python A 组 | 34 | 34 |
 | 省赛 | Python B 组 | 45 | 45 |
 | 省赛 | Python C 组 | 8 | 8 |
-| 国赛 | C/C++ A 组 | 70 | 0 |
-| 国赛 | C/C++ B 组 | 71 | 0 |
-| 国赛 | C/C++ C 组 | 60 | 0 |
-| 国赛 | 研究生组 | 58 | 0 |
+| 国赛 | C/C++ A 组 | 70 | 70 |
+| 国赛 | C/C++ B 组 | 71 | 71 |
+| 国赛 | C/C++ C 组 | 60 | 60 |
+| 国赛 | 研究生组 | 58 | 58 |
 | 国赛 | Java A 组 | 20 | 0 |
 | 国赛 | Java B 组 | 31 | 0 |
 | 国赛 | Java C 组 | 10 | 0 |
@@ -109,29 +111,29 @@ lanqiao/
 | 省赛 | 第十六届（2025） 省赛 · Python B 组 | Python B 组 | 8 | 8 | [./provincial/python-b/2025/](./provincial/python-b/2025/) |
 | 省赛 | 第十七届（2026） 省赛 · Python B 组 | Python B 组 | 8 | 8 | [./provincial/python-b/2026/](./provincial/python-b/2026/) |
 | 省赛 | 第十七届（2026） 省赛 · Python C 组 | Python C 组 | 8 | 8 | [./provincial/python-c/2026/](./provincial/python-c/2026/) |
-| 国赛 | 第十一届（2020） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 0 | [./national/cpp-a/2020/](./national/cpp-a/2020/) |
-| 国赛 | 第十二届（2021） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 0 | [./national/cpp-a/2021/](./national/cpp-a/2021/) |
-| 国赛 | 第十三届（2022） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 0 | [./national/cpp-a/2022/](./national/cpp-a/2022/) |
-| 国赛 | 第十四届（2023） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 0 | [./national/cpp-a/2023/](./national/cpp-a/2023/) |
-| 国赛 | 第十五届（2024） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 0 | [./national/cpp-a/2024/](./national/cpp-a/2024/) |
-| 国赛 | 第十六届（2025） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 0 | [./national/cpp-a/2025/](./national/cpp-a/2025/) |
-| 国赛 | 第十七届（2026） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 0 | [./national/cpp-a/2026/](./national/cpp-a/2026/) |
-| 国赛 | 第十一届（2020） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 0 | [./national/cpp-b/2020/](./national/cpp-b/2020/) |
-| 国赛 | 第十二届（2021） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 0 | [./national/cpp-b/2021/](./national/cpp-b/2021/) |
-| 国赛 | 第十三届（2022） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 0 | [./national/cpp-b/2022/](./national/cpp-b/2022/) |
-| 国赛 | 第十四届（2023） 国赛 · C/C++ B 组 | C/C++ B 组 | 11 | 0 | [./national/cpp-b/2023/](./national/cpp-b/2023/) |
-| 国赛 | 第十五届（2024） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 0 | [./national/cpp-b/2024/](./national/cpp-b/2024/) |
-| 国赛 | 第十六届（2025） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 0 | [./national/cpp-b/2025/](./national/cpp-b/2025/) |
-| 国赛 | 第十七届（2026） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 0 | [./national/cpp-b/2026/](./national/cpp-b/2026/) |
-| 国赛 | 第十一届（2020） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 0 | [./national/cpp-c/2020/](./national/cpp-c/2020/) |
-| 国赛 | 第十二届（2021） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 0 | [./national/cpp-c/2021/](./national/cpp-c/2021/) |
-| 国赛 | 第十三届（2022） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 0 | [./national/cpp-c/2022/](./national/cpp-c/2022/) |
-| 国赛 | 第十四届（2023） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 0 | [./national/cpp-c/2023/](./national/cpp-c/2023/) |
-| 国赛 | 第十五届（2024） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 0 | [./national/cpp-c/2024/](./national/cpp-c/2024/) |
-| 国赛 | 第十六届（2025） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 0 | [./national/cpp-c/2025/](./national/cpp-c/2025/) |
-| 国赛 | 第十四届（2023） 国赛 · 研究生组 | 研究生组 | 16 | 0 | [./national/grad/2023/](./national/grad/2023/) |
-| 国赛 | 第十五届（2024） 国赛 · 研究生组 | 研究生组 | 23 | 0 | [./national/grad/2024/](./national/grad/2024/) |
-| 国赛 | 第十六届（2025） 国赛 · 研究生组 | 研究生组 | 19 | 0 | [./national/grad/2025/](./national/grad/2025/) |
+| 国赛 | 第十一届（2020） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 10 | [./national/cpp-a/2020/](./national/cpp-a/2020/) |
+| 国赛 | 第十二届（2021） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 10 | [./national/cpp-a/2021/](./national/cpp-a/2021/) |
+| 国赛 | 第十三届（2022） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 10 | [./national/cpp-a/2022/](./national/cpp-a/2022/) |
+| 国赛 | 第十四届（2023） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 10 | [./national/cpp-a/2023/](./national/cpp-a/2023/) |
+| 国赛 | 第十五届（2024） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 10 | [./national/cpp-a/2024/](./national/cpp-a/2024/) |
+| 国赛 | 第十六届（2025） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 10 | [./national/cpp-a/2025/](./national/cpp-a/2025/) |
+| 国赛 | 第十七届（2026） 国赛 · C/C++ A 组 | C/C++ A 组 | 10 | 10 | [./national/cpp-a/2026/](./national/cpp-a/2026/) |
+| 国赛 | 第十一届（2020） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 10 | [./national/cpp-b/2020/](./national/cpp-b/2020/) |
+| 国赛 | 第十二届（2021） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 10 | [./national/cpp-b/2021/](./national/cpp-b/2021/) |
+| 国赛 | 第十三届（2022） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 10 | [./national/cpp-b/2022/](./national/cpp-b/2022/) |
+| 国赛 | 第十四届（2023） 国赛 · C/C++ B 组 | C/C++ B 组 | 11 | 11 | [./national/cpp-b/2023/](./national/cpp-b/2023/) |
+| 国赛 | 第十五届（2024） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 10 | [./national/cpp-b/2024/](./national/cpp-b/2024/) |
+| 国赛 | 第十六届（2025） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 10 | [./national/cpp-b/2025/](./national/cpp-b/2025/) |
+| 国赛 | 第十七届（2026） 国赛 · C/C++ B 组 | C/C++ B 组 | 10 | 10 | [./national/cpp-b/2026/](./national/cpp-b/2026/) |
+| 国赛 | 第十一届（2020） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 10 | [./national/cpp-c/2020/](./national/cpp-c/2020/) |
+| 国赛 | 第十二届（2021） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 10 | [./national/cpp-c/2021/](./national/cpp-c/2021/) |
+| 国赛 | 第十三届（2022） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 10 | [./national/cpp-c/2022/](./national/cpp-c/2022/) |
+| 国赛 | 第十四届（2023） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 10 | [./national/cpp-c/2023/](./national/cpp-c/2023/) |
+| 国赛 | 第十五届（2024） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 10 | [./national/cpp-c/2024/](./national/cpp-c/2024/) |
+| 国赛 | 第十六届（2025） 国赛 · C/C++ C 组 | C/C++ C 组 | 10 | 10 | [./national/cpp-c/2025/](./national/cpp-c/2025/) |
+| 国赛 | 第十四届（2023） 国赛 · 研究生组 | 研究生组 | 16 | 16 | [./national/grad/2023/](./national/grad/2023/) |
+| 国赛 | 第十五届（2024） 国赛 · 研究生组 | 研究生组 | 23 | 23 | [./national/grad/2024/](./national/grad/2024/) |
+| 国赛 | 第十六届（2025） 国赛 · 研究生组 | 研究生组 | 19 | 19 | [./national/grad/2025/](./national/grad/2025/) |
 | 国赛 | 第十四届（2023） 国赛 · Java A 组 | Java A 组 | 10 | 0 | [./national/java-a/2023/](./national/java-a/2023/) |
 | 国赛 | 第十五届（2024） 国赛 · Java A 组 | Java A 组 | 10 | 0 | [./national/java-a/2024/](./national/java-a/2024/) |
 | 国赛 | 第十四届（2023） 国赛 · Java B 组 | Java B 组 | 10 | 0 | [./national/java-b/2023/](./national/java-b/2023/) |
