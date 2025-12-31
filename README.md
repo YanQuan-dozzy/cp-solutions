@@ -124,14 +124,14 @@ Python 为 CPython 3.13。个别题目另有 Rust / 优化版对照实现。
 | L1-102 兰州牛肉面 | 模拟 / 计数 | 给定 N 种面的单价和一天的销售记录（品种编号 + 碗数，编号 0 结束），输出每种面卖出的… | [`pta/L1-102-lanzhou-noodles`](pta/L1-102-lanzhou-noodles) |
 | L1-103 整数的持续性 | 模拟 / 枚举 | 把 n 的各位数字相乘得到下一个数，重复到只剩一位，所需步数叫 n 的持续性 | [`pta/L1-103-integer-persistence`](pta/L1-103-integer-persistence) |
 | L1-104 九宫格 | 模拟 / 计数校验 | 判断每个 9×9 数独是否满足：每行、每列、每个 3×3 宫位中 1~9 各出现恰好一次 | [`pta/L1-104-sudoku-check`](pta/L1-104-sudoku-check) |
-| L1-105 珍惜生命 | 输出 / 入门 | 官方题面在练习集里是模板占位，实际是一道签到题：没有有效输入，直接输出那句关于「维护你代码的… | [`pta/L1-105-cherish-life`](pta/L1-105-cherish-life) |
-| L1-106 偷感好重 | 简单计算 | 官方题面为模板占位，实际是一道签到题：读入三个整数，输出它们的和 | [`pta/L1-106-sneaky-sum`](pta/L1-106-sneaky-sum) |
+| L1-105 珍惜生命 | 输出 / 入门 | 签到题：没有输入，原样输出 Martin Golding 那句「把维护你代码的人想象成一个暴力精神病」的名言 | [`pta/L1-105-cherish-life`](pta/L1-105-cherish-life) |
+| L1-106 偷感好重 | 简单计算 | 读入熊猫嘴里含的、右手拿的、左手捂的三份苹果块数，输出总和 | [`pta/L1-106-sneaky-sum`](pta/L1-106-sneaky-sum) |
 | L1-107 高温补贴 | 条件判断 | T≥35 且 t≥33 分露天/室内，否则不热/舒适 | [`pta/L1-107-heat-subsidy`](pta/L1-107-heat-subsidy) |
 | L1-108 零头就抹了吧 | 位运算 / 枚举 | 不超过 N 的最大 2 的幂 | [`pta/L1-108-round-off`](pta/L1-108-round-off) |
 | L1-109 这是字符串题 | 字符串 / 计数 | 统计 26 字母频次并加权求和 | [`pta/L1-109-string-problem`](pta/L1-109-string-problem) |
 | L1-110 这不是字符串题 | 模拟 / KMP | 查找替换 + 插入平均数 + 区间翻转 | [`pta/L1-110-not-string-problem`](pta/L1-110-not-string-problem) |
 | L1-111 大幂数 | 枚举 / 幂和 | 从大幂次枚举连续幂和是否为 n | [`pta/L1-111-big-power-sum`](pta/L1-111-big-power-sum) |
-| L1-112 现代战争 | 排序 / 贪心 / 标记 | 官方题面为模板占位 | [`pta/L1-112-modern-warfare`](pta/L1-112-modern-warfare) |
+| L1-112 现代战争 | 排序 / 贪心 / 标记 | n×m 地图每次炸掉当前最高价值格子所在的整行整列，k 次后输出剩余 (n−k)×(m−k) 地图 | [`pta/L1-112-modern-warfare`](pta/L1-112-modern-warfare) |
 | L1-113 一行代码 | 输出 | 直接输出指定句子 | [`pta/L1-113-one-line-code`](pta/L1-113-one-line-code) |
 | L1-114 要刷多少题 | 简单计算 | 年数 × 15 | [`pta/L1-114-how-many-problems`](pta/L1-114-how-many-problems) |
 | L1-115 就挺突然的 | 条件判断 | 寿命 = B−A，按上下限分类 | [`pta/L1-115-sudden-lifespan`](pta/L1-115-sudden-lifespan) |
@@ -240,11 +240,11 @@ Python 为 CPython 3.13。个别题目另有 Rust / 优化版对照实现。
 | L3-038 工业园区建设 | 双指针 / 前缀和 / 贪心 | N 块地排成一行，部分已建工厂 | [`pta/L3-038-industrial-park`](pta/L3-038-industrial-park) |
 | L3-039 攀岩 | 计算几何（三点最小覆盖圆）、最小瓶颈路、剪枝 | 三点最小覆盖圆 + min-max Dijkstra + MST 下界剪枝 | [`pta/L3-039-climbing`](pta/L3-039-climbing) |
 | L3-040 人生就像一场旅行 | 全源最短路、双关键字 DP、剪枝 | Floyd 维护 (最小旅费, 最大心情) 双关键字 | [`pta/L3-040-travel`](pta/L3-040-travel) |
-| L3-041 影响力 | 数学 / 前缀和 / 距离求和 | 官方题面为模板占位 | [`pta/L3-041-influence`](pta/L3-041-influence) |
+| L3-041 影响力 | 数学 / 前缀和 / 距离求和 | 每格输出「实力 × 到所有格子的切比雪夫距离之和」，闭式求和做到每格 O(1) | [`pta/L3-041-influence`](pta/L3-041-influence) |
 | L3-042 污染大亨 | 树、状压 DP、同构子树压缩、记忆化搜索 | 反向枚举 + 同构子树压缩，按状态缓存整条天数向量 | [`pta/L3-042-pollution-tycoon`](pta/L3-042-pollution-tycoon) |
 | L3-043 门诊预约排队系统 | 模拟、双优先队列、时间推进 | 80 岁及以上老人优先、按预约号升序，t 无号可叫则跳到达时间 | [`pta/L3-043-outpatient-queue`](pta/L3-043-outpatient-queue) |
-| L3-044 花砖物语 | 二分图匹配 / Hopcroft-Karp | 官方题面为模板占位 | [`pta/L3-044-tile-story`](pta/L3-044-tile-story) |
-| L3-045 序列谜题 | 函数图 / 拓扑剥叶 / 计数 | 官方题面为模板占位 | [`pta/L3-045-sequence-puzzle`](pta/L3-045-sequence-puzzle) |
+| L3-044 花砖物语 | 二分图匹配 / Hopcroft-Karp | n 组「红/蓝花纹」配对构成二分图，拿完 2n 块砖的最少操作数 = n + 最大匹配数 | [`pta/L3-044-tile-story`](pta/L3-044-tile-story) |
+| L3-045 序列谜题 | 函数图 / 拓扑剥叶 / 计数 | 统计与映射 a 可交换的映射 b 的个数（a∘b = b∘a），对 998244353 取模 | [`pta/L3-045-sequence-puzzle`](pta/L3-045-sequence-puzzle) |
 
 ### 二、PAT (Top Level) Practice
 
