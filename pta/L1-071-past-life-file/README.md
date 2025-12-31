@@ -77,6 +77,6 @@ N 个问题的判断树有 2^N 个从左到右编号的结论，回答 `y` 走�
 
 ```
 README.md  题面、思路、实现要点与验证记录
-sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.cpp    题解（由本人在 PTA 的 Python AC 提交改写为 C++）
 samples/   官方样例 1 组（official1）
 ```

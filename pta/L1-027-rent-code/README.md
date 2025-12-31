@@ -67,6 +67,6 @@ int[] index = new int[]{3,0,4,3,1,0,2,4,3,4,4};
 
 ```
 README.md  题面、思路、实现要点与验证记录
-sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.cpp    题解（由本人在 PTA 的 Python AC 提交改写为 C++）
 samples/   官方样例 1 组（official1）
 ```

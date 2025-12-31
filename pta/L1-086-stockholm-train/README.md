@@ -90,6 +90,6 @@ goto_url('www.multisoft.se/' + s)
 
 ```
 README.md  题面、思路、实现要点与验证记录
-sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.cpp    题解（由本人在 PTA 的 Python AC 提交改写为 C++）
 samples/   官方样例 2 组（official1、official2）
 ```

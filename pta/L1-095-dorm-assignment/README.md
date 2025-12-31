@@ -76,6 +76,6 @@ n₀ 名女生、n₁ 名男生分到 n 间寝室，同性合住、每间不能�
 
 ```
 README.md  题面、思路、实现要点与验证记录
-sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.cpp    题解（由本人在 PTA 的 Python AC 提交改写为 C++）
 samples/   官方样例 2 组（official1、official2）
 ```

@@ -74,6 +74,6 @@
 
 ```
 README.md  题面、思路、实现要点与验证记录
-sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.cpp    题解（本人自写，PTA 无历史提交）
 samples/   官方样例 1 组（official1）
 ```
