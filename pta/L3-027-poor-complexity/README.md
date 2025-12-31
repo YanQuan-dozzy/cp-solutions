@@ -118,14 +118,6 @@ n 个 [1,m] 中的随机整数 yᵢ，并把 xᵢ 修改为 m·xᵢ + yᵢ。
 n = 100 时实际可达状态最多 321 个，因此 `MAXST = 336`。C/Rust 版与 C++ 版使用
 同一套状态转移和 DP 顺序。
 
-## 编译
-
-```bash
-g++ -O2 -std=c++17 -o sol_opt sol_opt.cpp
-gcc -O2 -std=c11 -o sol_opt_c sol_opt.c
-rustc -O sol_opt.rs -o sol_opt_rs
-```
-
 ## 验证
 
 * 官方样例 4/4；
@@ -148,4 +140,12 @@ brute_subset.cpp      原始子集枚举版（TLE 基线，便于对照）
 brute_full.cpp        完全穷举版（枚举 m^n 个 y，n 很小时用）
 samples/official1.in   官方样例（4 组）
 samples/official1.out  36 / 44 / 404 / 44616
+```
+
+三个版本的编译方式：
+
+```bash
+g++ -O2 -std=c++17 -o sol_opt sol_opt.cpp
+gcc -O2 -std=c11 -o sol_opt_c sol_opt.c
+rustc -O sol_opt.rs -o sol_opt_rs
 ```

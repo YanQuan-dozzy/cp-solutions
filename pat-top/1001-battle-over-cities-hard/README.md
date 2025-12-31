@@ -1,8 +1,9 @@
-# PAT Top 1001 Battle Over Cities - Hard Version
+# 1001 Battle Over Cities - Hard Version
 
 | 项目 | 内容 |
 | --- | --- |
-| 来源 | PAT (Top Level) 1001 |
+| 题集 | PAT (Top Level) Practice |
+| 题号 | 1001（35 分） |
 | 考点 | 最小生成树、Kruskal、枚举 |
 | 代码 | `sol.cpp` |
 | 复杂度 | O(N M α(N) + M log M) |
