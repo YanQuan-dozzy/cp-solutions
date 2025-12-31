@@ -3,8 +3,9 @@
 个人算法题解集。每道题一个目录，包含**题意整理、思路推导、复杂度、实现细节与踩坑、
 验证方式、可编译的代码和样例**，方便日后复习，也希望对路过的同学有用。
 
-代码以 C++17 为主（L3-024 另附 Rust 等价实现），在本机 GCC 16.2（MinGW-w64）下以
-`-O2` 编译、通过样例与随机对拍验证。
+代码以 C++17 为主（L3-024 另附 Rust 等价实现，2020 L3-3 另附 C/Rust 对照实现）。
+C++ 代码在本机 GCC 16.2（MinGW-w64）下以 `-O2` 编译、通过样例与随机对拍验证；
+C/Rust 对照实现的编译方式见对应题目录的 README。
 
 ## 题目索引
 
@@ -20,7 +21,7 @@
 | L3-036 血染钟楼 | 计数 / 线段树 | 并集签名唯一 ⇔ 二维偏序，吉司机线段树 + BIT | [`pta/L3-036-blood-clocktower`](pta/L3-036-blood-clocktower) |
 | L3-039 攀岩 | 计算几何 / 瓶颈路 | 三点最小覆盖圆 + min-max Dijkstra + MST 下界剪枝 | [`pta/L3-039-climbing`](pta/L3-039-climbing) |
 | L3-040 人生就像一场旅行 | 最短路 | Floyd 维护 (最小旅费, 最大心情) 双关键字 | [`pta/L3-040-travel`](pta/L3-040-travel) |
-| 2020 L3-3 可怜的复杂度 | 期望 / 容斥 | 子串容斥 + 按出现顺序的划分 DP（状态 interning） | [`pta/2020-L3-3-poor-complexity`](pta/2020-L3-3-poor-complexity) |
+| 2020 L3-3 可怜的复杂度 | 期望 / 容斥 | 子串容斥 + 划分 DP；优化版复用状态自动机 + 前缀和 | [`pta/2020-L3-3-poor-complexity`](pta/2020-L3-3-poor-complexity) |
 | 夺宝大赛 | BFS | 大本营反向 BFS + 按时间分桶，同刻 ≥2 支全灭 | [`pta/duobao-dasai`](pta/duobao-dasai) |
 | L1-116 普及赛排名 | 简单计数 | 统计评级分 < 1700 的人数 | [`pta/L1-116-pujisai-rank`](pta/L1-116-pujisai-rank) |
 | L1-120 智慧文本编辑器 | 字符串模拟 | 查找前 3 次 / 整串插入 / 区间翻转 | [`pta/L1-120-smart-editor`](pta/L1-120-smart-editor) |
@@ -46,6 +47,8 @@
 pta/<题号>-<slug>/
   README.md        题意、思路、复杂度、坑点、验证
   sol.cpp          题解（若有多个版本会加后缀，如 sol_opt / sol_sweep）
+  sol_opt.c        可选的 C 对照实现
+  sol_opt.rs       可选的 Rust 对照实现
   brute.cpp        暴力 / 对拍程序（部分题目）
   gen.cpp          数据生成器（部分题目）
   samples/         sample*.in / sample*.out
@@ -56,6 +59,10 @@ pta/<题号>-<slug>/
 ```bash
 g++ -O2 -std=c++17 -o sol sol.cpp
 ./sol < samples/sample1.in
+
+# 可选的 C / Rust 对照实现
+gcc -O2 -std=c11 -o sol_opt_c sol_opt.c
+rustc -O sol_opt.rs -o sol_opt_rs
 ```
 
 个别题目（如 L3-033）需要 C++17 的结构化绑定；L3-021 的两个版本分别对应
