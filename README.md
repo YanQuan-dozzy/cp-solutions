@@ -57,11 +57,6 @@ C/Rust 对照实现的编译方式见对应题目录的 README。
 | L3-015 球队食物链 | 状压 DP | 固定起点 1，g[mask][last] 可达性 + 逐位贪心 | [`pta/L3-015-team-food-chain`](pta/L3-015-team-food-chain) |
 | L3-017 森森快递 | 贪心 / 线段树 | 右端点排序，区间取 min 后区间减 | [`pta/L3-017-sensen-express`](pta/L3-017-sensen-express) |
 | L3-020 至多删三个字符 | DP / 去重 | f[i][j] 删 j 个的本质不同串，按上次出现去重 | [`pta/L3-020-delete-three`](pta/L3-020-delete-three) |
-
-### PTA L2
-
-| 题目 | 考点 | 一句话思路 | 目录 |
-| --- | --- | --- | --- |
 | L2-007 家庭房产 | 并查集 | 合并亲属，按根汇总人口、房产和面积 | [`pta/L2-007-family-property`](pta/L2-007-family-property) |
 | L2-010 排座位 | 并查集 | 朋友传递用并查集，敌对关系单独存 | [`pta/L2-010-seating-arrangement`](pta/L2-010-seating-arrangement) |
 | L2-012 关于堆的判断 | 小顶堆 | 插入建堆，利用完全二叉树下标关系判断 | [`pta/L2-012-heap-judgment`](pta/L2-012-heap-judgment) |
