@@ -1,8 +1,7 @@
 # C · 取模
 
-> 2022 国赛 C/C++ C 组 · 编程 · ★★★ · 洛谷 [P8807](https://www.luogu.com.cn/problem/P8807)
+> 2022 国赛 C/C++ C 组 · 编程 · ★★★ · 数论 / 公倍数前缀 · 洛谷 [P8807](https://www.luogu.com.cn/problem/P8807)
 > 组别：C/C++ C 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -49,22 +48,39 @@ Yes
 
 对于所有评测用例, $1 \leq T \leq 10^{5}, 1 \leq n \leq 10^{9}, 2 \leq m \leq 10^{9}$ 。
 
+## 题意
+
+每组询问给出 n、m，判断是否存在 $1\le x<y\le m$ 使 $n\bmod x=n\bmod y$。
+
 ## 思路
 
-（待补）
+若所有余数两两不同，则 $n\bmod i$ 只能依次取 $0,1,\dots,i-1$，等价于对所有 $i\le m$ 都有 $i\mid(n+1)$，即 $\operatorname{lcm}(1,\dots,m)\mid(n+1)$。预处理 lcm 前缀（超过 $10^9+1$ 即停止）：能整除则 No，否则 Yes。
 
 ## 实现要点
 
-（待补）
+- `lc[k] = lcm(1..k)`，下标从 1 开始。
+- lcm 增长很快，前缀超过上界即可停止；`m ≥ 前缀长度` 时一定不能整除，输出 Yes。
 
 ## 坑点
 
-（待补）
+- lcm 相乘前先除 gcd，并防止中间乘积溢出。
+- 判定方向不要反：lcm 整除 n+1 才是 No。
 
 ## 验证
 
-（待补）
+官方样例 1/1 通过：
+
+```bash
+g++ -O2 -std=c++17 -o sol sol.cpp
+./sol < samples/official1.in
+# No
+# No
+# Yes
+```
+
+三组询问 `(1,2) (5,2) (999,99)` 程序依次输出 `No No Yes`，与样例一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`：lcm 前缀整除判定。
+- `samples/official1.in` / `.out`：三组询问 → No / No / Yes。
