@@ -79,6 +79,19 @@ C/Rust 对照实现的编译方式见对应题目录的 README。
 | L2-052 吉利矩阵 | DFS / 回溯 | 枚举前 N-1 行，最后一行由列和唯一确定 | [`pta/L2-052-lucky-matrix`](pta/L2-052-lucky-matrix) |
 | L2-054 三点共线 | 枚举 / 哈希 | 三层各取一点，`a+c=2b`，枚举最小的两层 | [`pta/L2-054-three-collinear`](pta/L2-054-three-collinear) |
 | 折纸打孔（三次折叠） | 几何变换 | 反向展开三次折叠，收集原坐标去重 | [`pta/paper-folding-punch`](pta/paper-folding-punch) |
+| L1-107 高温补贴 | 条件判断 | T≥35 且 t≥33 分露天/室内，否则不热/舒适 | [`pta/L1-107-heat-subsidy`](pta/L1-107-heat-subsidy) |
+| L1-108 零头就抹了吧 | 位运算 / 枚举 | 不超过 N 的最大 2 的幂 | [`pta/L1-108-round-off`](pta/L1-108-round-off) |
+| L1-109 这是字符串题 | 字符串 / 计数 | 统计 26 字母频次并加权求和 | [`pta/L1-109-string-problem`](pta/L1-109-string-problem) |
+| L1-110 这不是字符串题 | 模拟 / KMP | 查找替换 + 插入平均数 + 区间翻转 | [`pta/L1-110-not-string-problem`](pta/L1-110-not-string-problem) |
+| L1-111 大幂数 | 枚举 / 幂和 | 从大幂次枚举连续幂和是否为 n | [`pta/L1-111-big-power-sum`](pta/L1-111-big-power-sum) |
+| L1-113 一行代码 | 输出 | 直接输出指定句子 | [`pta/L1-113-one-line-code`](pta/L1-113-one-line-code) |
+| L1-114 要刷多少题 | 简单计算 | 年数 × 15 | [`pta/L1-114-how-many-problems`](pta/L1-114-how-many-problems) |
+| L1-115 就挺突然的 | 条件判断 | 寿命 = B−A，按上下限分类 | [`pta/L1-115-sudden-lifespan`](pta/L1-115-sudden-lifespan) |
+| L1-117 做什么都被骂怎么办 | 标记 / 排序 | 输出从未被夸过（记录全为被骂）的编号 | [`pta/L1-117-do-nothing`](pta/L1-117-do-nothing) |
+| L1-118 钓鱼佬专用挪车电话 | 字符串 / 计数 | 每行 m 的个数即一位数字 | [`pta/L1-118-fishing-phone`](pta/L1-118-fishing-phone) |
+| L1-119 网络流量监测 | 统计 / 排序 | 最值、均值，标出超 2.9 倍均值的点 | [`pta/L1-119-network-traffic`](pta/L1-119-network-traffic) |
+| L2-003 月饼 | 贪心 / 分数背包 | 按单价降序取库存 | [`pta/L2-003-mooncake`](pta/L2-003-mooncake) |
+| L2-004 这是二叉搜索树吗？ | 二叉树 / 递归 | 前序校验 BST/镜像并输出后序 | [`pta/L2-004-is-bst`](pta/L2-004-is-bst) |
 
 ### PAT / 其他
 
