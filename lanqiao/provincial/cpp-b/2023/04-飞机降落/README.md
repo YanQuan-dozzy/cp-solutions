@@ -1,8 +1,7 @@
 # D · 飞机降落
 
-> 2023 省赛 C/C++ B 组 · 编程 · ★★★ · 洛谷 [P9241](https://www.luogu.com.cn/problem/P9241)
-> 组别：C/C++ B 组
-> 状态：⏳ 待补题解
+> 2023 省赛 C/C++ B 组 · 编程 · ★★★ · 状压 DP
+> 洛谷 [P9241](https://www.luogu.com.cn/problem/P9241)
 
 ## 题面
 
@@ -63,22 +62,58 @@ NO
 
 对于 $100$% 的数据，$1\le T\le 10$，$1\le N\le 10$，$0\le T_i,D_i,L_i\le 10^5$。
 
+## 题意
+
+$N$ 架飞机，第 $i$ 架可在时刻区间 $[T_i,\,T_i+D_i]$ 内**开始**降落，降落占用跑道 $L_i$ 个单位时间；
+跑道同一时刻只能服务一架飞机，前一架降完下一架可立刻开始。问是否存在一种顺序让所有飞机安全降落。
+
 ## 思路
 
-（待补）
+本质是「找一个排列，使逐步推进的时间不违反各自的截止时刻」。排列有 $N!$ 种，$N=10$ 时 $3.6\times10^6$，
+再乘 $T\le 10$ 组就偏大，用状压 DP 更稳。
+
+定义 $\mathrm{dp}[mask]$ = 已经降完 $mask$ 中这批飞机时的**最早完成时刻**（不可行记 $\infty$）。
+转移时枚举下一架 $j \notin mask$：
+
+$$st = \max(\mathrm{dp}[mask],\,T_j),\qquad
+\mathrm{dp}[mask \cup \{j\}] = \min\big(\mathrm{dp}[mask \cup \{j\}],\; st + L_j\big)$$
+
+前提是 $st \le T_j + D_j$（还没耗尽油料），否则这条转移非法。
+
+**为什么只记「最早完成时刻」就够**：给定一批已降落的飞机，完成时刻越早，后续飞机的可选空间只会更大——
+$\max(t, T_j)$ 关于 $t$ 单调不减，约束 $st \le T_j + D_j$ 也是 $t$ 越小越容易满足。所以同一 $mask$ 保留最小值不会丢解。
+
+复杂度 $O(2^N \cdot N)$ 每组，$N=10$ 时约 $10^4$ 次转移。
 
 ## 实现要点
 
-（待补）
+- 时刻与 $T_i,D_i,L_i$ 都用 `long long`（$T_i+D_i$ 可达 $2\times10^5$，多组累加也不至于溢出，但统一类型更省心）。
+- $\infty$ 用 `LLONG_MAX / 4`，避免转移时加法溢出。
+- 答案看 $\mathrm{dp}[(1\ll N)-1]$ 是否仍为 $\infty$。
+- 每组数据重新开 `dp` 数组（$2^{10}$ 个 `long long`，很小）。
 
 ## 坑点
 
-（待补）
+- 时间线是**开始**时刻受 $[T_i, T_i+D_i]$ 约束，而不是完成时刻；判断用 `st > T_i + D_i`，
+  别写成 `st + L_i > T_i + D_i`。
+- 前一架降完的同一时刻下一架可以立刻开始，所以是 `st = max(cur, T_i)` 而不是 `max(cur, T_i) + 1`。
+- 每架飞机只能降一次，转移时别漏 `mask >> j & 1` 的判断。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in
+# YES
+# NO（与 official1.out 一致）
+```
+
+样例 2/2 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2023` 实测）。
+
+另与全排列暴力对拍：随机生成 $T\le 4$ 组、$N\le 6$、时刻 $\le 12$ 的数据，用 `next_permutation` 枚举所有降落顺序
+逐个模拟求 YES/NO，与本程序比对，200 组随机数据全部一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`

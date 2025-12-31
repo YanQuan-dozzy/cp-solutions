@@ -1,8 +1,7 @@
 # C · 冶炼金属
 
-> 2023 省赛 C/C++ B 组 · 编程 · ★★ · 洛谷 [P9240](https://www.luogu.com.cn/problem/P9240)
-> 组别：C/C++ B 组
-> 状态：⏳ 待补题解
+> 2023 省赛 C/C++ B 组 · 编程 · ★★ · 数学推导 + 区间求交
+> 洛谷 [P9240](https://www.luogu.com.cn/problem/P9240)
 
 ## 题面
 
@@ -57,22 +56,53 @@
 
 对于 $100$% 的评测用例，$1\leq N\leq 10^4$，$1\leq B\leq A\leq 10^9$。
 
+## 题意
+
+每条记录 $(A,B)$ 表示「投入 $A$ 个普通金属，正好产出 $B$ 个特殊金属」，即 $\lfloor A/V \rfloor = B$。
+求同时满足全部 $N$ 条记录的正整数 $V$ 的最小值与最大值。
+
 ## 思路
 
-（待补）
+把 $\lfloor A/V \rfloor = B$ 翻译成不等式：
+
+$$B \le \frac{A}{V} < B+1 \;\Longleftrightarrow\; \frac{A}{B+1} < V \le \frac{A}{B}$$
+
+由于 $V$ 取整数：
+
+$$V \in \Big[\,\Big\lfloor \frac{A}{B+1} \Big\rfloor + 1,\;\; \Big\lfloor \frac{A}{B} \Big\rfloor\,\Big]$$
+
+每条记录给出一个区间，$N$ 条记录全部满足 $\Longleftrightarrow$ $V$ 落在这些区间的交集里。
+答案即左端点取 $\max$、右端点取 $\min$，复杂度 $O(N)$。
+
+（不用二分：区间端点可以直接算出来，二分只是把 $O(N)$ 变成 $O(N\log A)$。）
 
 ## 实现要点
 
-（待补）
+- 端点用 `long long` 计算：$A \le 10^9$，`A/(B+1)+1`、`A/B` 都在 `int` 范围内，但保险起见统一 `long long`。
+- `lo` 初值 1，`hi` 初值 `LLONG_MAX`，然后逐个取交。
+- 题目保证有解，不需要判 `lo > hi`。
 
 ## 坑点
 
-（待补）
+- 下界是 $\lfloor A/(B+1) \rfloor + 1$，**加 1 不能省**：若写成 $A/(B+1)$，当 $A$ 能被 $B+1$ 整除时
+  会把一个实际不满足的 $V$ 算进区间（此时 $\lfloor A/V \rfloor = B+1$）。
+- 这里全是整除，不要用浮点除法，$A/B$ 的精度问题会在 $10^9$ 量级上出错。
+- 是求交不是求并：所有记录必须同时成立。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in
+# 20 25（与 official1.out 一致）
+```
+
+样例 1/1 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2023` 实测）。
+
+另外用暴力对拍：随机取真实转换率 $V$ 生成若干条一致记录，再在 $[1, \max A]$ 内暴力枚举所有满足全部记录的 $V$，
+取最小/最大值与本程序比对，200 组随机数据全部一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`

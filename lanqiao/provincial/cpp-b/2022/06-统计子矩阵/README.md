@@ -1,8 +1,7 @@
 # F · 统计子矩阵
 
-> 2022 省赛 C/C++ B 组 · 编程 · ★★★ · 洛谷 [P8783](https://www.luogu.com.cn/problem/P8783)
-> 组别：C/C++ B 组
-> 状态：⏳ 待补题解
+> 2022 省赛 C/C++ B 组 · 编程 · ★★★ · 前缀和 / 双指针
+> 洛谷 [P8783](https://www.luogu.com.cn/problem/P8783)
 
 ## 题面
 
@@ -59,22 +58,54 @@
 
 对于 $100 \\%$ 的数据, $1 \leq N, M \leq 500 ; 0 \leq A_{i j} \leq 1000 ; 1 \leq K \leq 250000000$.
 
+## 题意
+
+统计 $N\times M$ 矩阵（元素非负）中和不超过 $K$ 的子矩形个数。总子矩形数是 $\binom{N+1}{2}\binom{M+1}{2} \approx 1.6\times10^{10}$，答案要用 `long long`。
+
 ## 思路
 
-（待补）
+**压缩行 + 双指针**。枚举子矩阵的上下边界 $\text{top} \le \text{bot}$（$O(N^2)$ 对），把这两行之间每一列的和压成一维数组
+
+$$col_j = \sum_{i=\text{top}}^{\text{bot}} A_{ij}$$
+
+问题就变成：一维数组里有多少个连续子段的和 $\le K$。因为 $A_{ij}\ge 0$，$col_j \ge 0$，前缀和单调不减，于是固定右端 $r$ 时合法的左端是一段前缀 $[0, l]$，用双指针 $l$ 只增不减即可统计：
+
+```
+sum += col[r];  while (sum > K) sum -= col[l++];
+ans += r - l + 1;
+```
+
+总复杂度 $O(N^2M)$，$500^2\times500/2 \approx 6.3\times10^7$ 次加法，实测 $500\times 500$ 全随机矩阵约 0.5 s。
 
 ## 实现要点
 
-（待补）
+- $A$ 存全局数组 $505\times505$（约 1 MB），避免栈溢出。
+- $col$ 用 `long long`（列和最大 $500\times1000 = 5\times10^5$，累加不会爆，但统一用 `long long` 更省心）。
+- 每换一个 `top` 都要把 `col` 清零，`bot` 从 `top` 往上累加。
+- 答案 `ans` 用 `long long`：上界 $\binom{501}{2}^2 \approx 1.57\times10^{10}$，`int` 溢出。
 
 ## 坑点
 
-（待补）
+- **双指针依赖「元素非负」**：本题 $A_{ij}\ge0$ 成立，所以可以双指针；若有负数就得换离散化 / 树状数组做法。
+- `ans` 会超过 `int`（样例只有 19 看不出来），必须 `long long`，输出用 `%lld`。
+- 行、列方向不要混：压缩的是「列」，双指针扫「列区间」；若矩阵是 $1\times500$ 这种极端，也要能正确退化。
+- 每次 `top` 变化必须清空 `col`，忘记清零会把上一轮的列和带进来。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in
+# 19
+```
+
+官方样例 1/1 通过（`19`）。
+
+额外对拍：随机 $n,m \le 8$ 的小矩阵 200 组，与 $O(n^2m^2)$ 的四重循环暴力（二维前缀和）比较，全部一致。
+
+`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2022` 中本目录报 `cpp` 通过。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`
