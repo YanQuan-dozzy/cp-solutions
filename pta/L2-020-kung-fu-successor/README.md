@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L2-020 |
 | 考点 | 树、BFS、浮点数 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N) |
 
 ## 题面
@@ -70,10 +70,14 @@ K_i ID[1] ID[2] ⋯ ID[K_i]
 
 官方样例通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（long double + BFS（CSR 存孩子））
+sol.py     Python 3 实现（Decimal 高精度 + deque BFS）
 samples/   官方样例 1 组（official1）；自测样例 1 组（sample1）
 ```

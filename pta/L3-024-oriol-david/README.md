@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-024 |
 | 考点 | 启发式搜索 / 双人路径规划 / 局部搜索 |
-| 代码 | `sol.cpp`（C++17 主实现）、`sol.rs`（Rust 等价实现） |
+| 代码 | `sol.cpp`（C++17 主实现）/ `sol.c`（C11）/ `sol.py`（Python 3）、`sol.rs`（Rust 等价实现） |
 | 复杂度 | 每组 32 次随机重启 + 32 次 ILS；n=20 时 T=1 约 0.02 s |
 
 ## 题面
@@ -109,10 +109,17 @@ David 从 (8,8) 出发，两人速度均为 2。按组依次处理：一组内�
   其中 `sample1.out` 是其中一种合法方案，非唯一；
 * 多次重启与不同随机种子下单组 makespan 趋于稳定。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+注意：三版与 `samples/official1.out` 不同（`sol.cpp` 固定输出 20 组，官方输出只是 SPJ 下的另一种方案），
+属于本目录**预存**的差异，C/Python 版完全照抄 `sol.cpp` 的搜索轨迹（含 mt19937 与 libstdc++ `std::shuffle` 的复刻），
+保证三版互相逐字节一致。
+
 ## 文件
 
 ```
 sol.cpp              C++17 主实现（2-opt* + ILS）
+sol.c                C11 实现（复刻 mt19937 + libstdc++ shuffle，定点数组）
+sol.py               Python 3 实现（复刻同一随机轨迹，距离表加速）
 sol.rs               Rust 等价实现
 samples/sample1.in   自测数据：T=1，20 组×20 点，坐标 [0,16]
 samples/sample1.out  上述数据的一组合法输出（SPJ，非唯一）

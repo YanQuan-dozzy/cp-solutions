@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-116 |
 | 考点 | 简单计数 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n) |
 
 ## 题面
@@ -60,10 +60,14 @@
 
 样例通过：输入 5 个数输出 3。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp             题解
+sol.c               C11 实现（逐个比较 1700 计数）
+sol.py              Python 3 实现（逐个比较 1700 计数）
 samples/sample1.in  题目样例
 samples/sample1.out 3
 ```

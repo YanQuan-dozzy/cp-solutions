@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L2-032 |
 | 考点 | 栈、模拟 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N) 每组 |
 
 ## 题面
@@ -95,10 +95,14 @@ for v in 发货序列:
 
 * 官方样例：`YES / NO / NO` 全部通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在全部样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（数组栈模拟）
+sol.py     Python 3 实现（list 作栈模拟）
 samples/   官方样例 1 组（official1）；自测样例 1 组（sample1）
 ```

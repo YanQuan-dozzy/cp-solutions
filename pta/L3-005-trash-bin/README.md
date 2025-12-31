@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-005 |
 | 考点 | 最短路（Dijkstra）、多关键字比较 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(M · (K log(N+M))) |
 
 ## 题面
@@ -104,10 +104,14 @@ N 个居民点（1..N）与 M 个垃圾箱候选点（G1..GM）。给出 K 条�
 * 官方样例 1 通过：`G1` / `2.0 3.3`；
 * 官方样例 2 通过：`No Solution`。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（前向星 + 手写二叉堆 Dijkstra）
+sol.py     Python 3 实现（heapq Dijkstra）
 samples/   官方样例 2 组（official1…2）；自测样例 2 组（sample1…2）
 ```

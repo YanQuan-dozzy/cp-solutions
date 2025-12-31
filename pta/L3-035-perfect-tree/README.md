@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-035 完美树 |
 | 考点 | 树形 DP、贪心选择、线性选择（nth_element） |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 期望 O(N)，N ≤ 1e5 |
 
 ## 题面
@@ -119,10 +119,14 @@ t = ⌊s/2⌋ - base + k - b
 * N = 1e5 进程内实测：基线 226.3 ms → 19.4 ms（11.7×），
   链/菊/二叉/随机/毛毛虫五种形状均 8–15×。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp              题解（CSR + 静态数组 + nth_element）
+sol.c      C11 实现（CSR 孩子表 + 全局数组 + 手写 quickselect）
+sol.py     Python 3 实现（迭代后序 + 排序取前缀和）
 samples/official1.in   官方样例（N = 10）
 samples/official1.out  15
 ```

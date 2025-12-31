@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-022 地铁一日游 |
 | 考点 | Floyd 全源最短路、图的传递闭包、题意细节 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N³/64 + N²·M) 预处理，单次询问 O(N)，N ≤ 200 |
 
 ## 题面
@@ -111,10 +111,14 @@
 * 1000 组随机小数据与"逐起点 BFS + 按定义判出站"的暴力逐字节一致；
 * N = 200、M = 1500、Q = 200 的随机最大数据约 0.05 s。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp               题解
+sol.c                 C11 实现（邻接矩阵 Floyd + 64 位字 bitset 传递闭包）
+sol.py                Python 3 实现（Floyd + 大整数当 bitset）
 samples/sample1.in    自测样例（3 站 1 线，K=10，查询 1、2）
 samples/sample1.out   1 2 3 / 1 2 3
 samples/official1.in  官方样例（6 站 2 线，K=6，查询 2、3、4、5）

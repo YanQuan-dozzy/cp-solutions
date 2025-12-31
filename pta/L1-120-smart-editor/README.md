@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-120 |
 | 考点 | 字符串模拟 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N·|T|·|s1|)，N≤50、|T|≤10^3 级别 |
 
 ## 题面
@@ -108,10 +108,14 @@ YbMabaaX
 
 样例 10 条操作逐行与期望输出一致。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp             题解
+sol.c               C11 实现（`strncmp` 找前 3 次出现，`memmove` 插入与翻转）
+sol.py              Python 3 实现（`str.find` 定位，切片插入与翻转）
 samples/sample1.in  题目样例
 samples/sample1.out 对应输出
 ```

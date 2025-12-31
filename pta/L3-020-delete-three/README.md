@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-020 |
 | 考点 | 动态规划、去重（本质不同子序列） |
-| 代码 | `sol.cpp`、`brute.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`brute.cpp` |
 | 复杂度 | O(4n)，n ≤ 10^6 |
 
 ## 题面
@@ -76,11 +76,15 @@ f[i][j] = f[i-1][j-1] + f[i-1][j] - f[q][q-i+j+1]   (重复项在满足条件时
 * 官方样例通过：`ababcc` → `25`；
 * `brute.cpp` 枚举所有删除方案去重，与 `sol.cpp` 在小字符串上随机对拍一致。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 brute.cpp  暴力 / 对拍程序
 sol.cpp    题解
+sol.c      C11 实现（滚动 4 状态 DP，只记最近一次同字符的行）
+sol.py     Python 3 实现（展开 j=0..3，10^6 规模约 0.6 s）
 samples/   官方样例 1 组（official1）；自测样例 1 组（sample1）
 ```

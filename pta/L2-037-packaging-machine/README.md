@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L2-037 |
 | 考点 | 模拟、栈、队列 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N + 操作数) |
 
 ## 题面
@@ -72,10 +72,14 @@ MATA
 
 官方样例通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在全部样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（字符栈模拟）
+sol.py     Python 3 实现（list 作栈模拟）
 samples/   官方样例 1 组（official1）；自测样例 1 组（sample1）
 ```

@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-026 传送门 |
 | 考点 | 置换的环分解、动态序列维护、带翻转 Treap |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O((n + q) log n)，n, q ≤ 1e5 |
 
 ## 题面
@@ -128,10 +128,14 @@ Treap** 维护每个环的线性序列，每个结点聚合：
   与暴力（逐 x 按高度扫传送门）全部一致；
 * n = q = 1e5 实测约 0.45 s。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致；n = q = 1e5 时 C 版 0.42 s、Python 版约 5.9 s（规模上限可能超时）。
+
 ## 文件
 
 ```
 sol.cpp              题解（半边节点 + 环 + Treap）
+sol.c                C11 实现（同算法，有序集合改为键压缩 + 树状数组）
+sol.py               Python 3 实现（同算法，递归 Treap + 树状数组定位前驱后继）
 samples/sample1.in   自测样例：n=2，加入再删除一个传送门
 samples/sample1.out  4 / 5
 samples/official1.in  官方样例：n=5、q=4

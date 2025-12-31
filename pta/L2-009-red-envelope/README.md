@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L2-009 |
 | 考点 | 模拟、排序 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N + ΣK + N log N) |
 
 ## 题面
@@ -84,10 +84,14 @@ N 个人互相发/抢红包。第 i 行描述编号 i 的人发出的红包：`K
 
 * 官方样例通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（qsort 多关键字排序）
+sol.py     Python 3 实现（cmp_to_key 多关键字排序）
 samples/   官方样例 1 组（official1）；自测样例 1 组（sample1）
 ```

@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-028 |
 | 考点 | 最短路 / 双向 Dijkstra / 线段树 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O((n+m) log n + q log n) |
 
 ## 题面
@@ -97,10 +97,14 @@ Z 省政府会根据每个城市参与活动的情况调整汇率（即调整在
 
 本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.c      C11 实现（CSR 双图 + 手写堆 Dijkstra + 懒删除小顶堆）
+sol.py     Python 3 实现（heapq 双向 Dijkstra + 懒删除）
 samples/   官方样例 1 组（official1）
 ```

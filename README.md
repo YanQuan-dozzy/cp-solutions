@@ -8,8 +8,9 @@
 
 每题一个目录，内容固定为 **题面 → 题意 → 思路 → 实现要点 → 验证 → 文件**，
 附带可编译代码、官方样例、必要的暴力/对拍程序和随机数据生成器。
-代码以 C++17 为主（个别题目另附 C / Rust 对照实现），在本机 GCC 16.2
-（MinGW-w64）下以 `-O2` 编译。
+每题都提供三版实现：**C++17**（`sol.cpp`）、**C11**（`sol.c`）、**Python 3**（`sol.py`），
+三版输出逐行一致；C++ 在本机 GCC 16.2（MinGW-w64）下以 `-O2` 编译，C 用同版本 `gcc -std=c11`，
+Python 为 CPython 3.13。个别题目另有 Rust / 优化版对照实现。
 
 ## 题目索引
 
@@ -273,7 +274,9 @@
 ```
 <题集>/<题号>-<slug>/
   README.md        题面、题意、思路、实现要点、验证、文件清单
-  sol.cpp          题解（多版本加后缀：sol_opt / sol_sweep / sol_polar）
+  sol.cpp          题解（C++17；多版本加后缀：sol_opt / sol_sweep / sol_polar）
+  sol.c            同题 C11 实现（手写数组结构，无 C++ 依赖）
+  sol.py          同题 Python 3 实现（独立实现，不转发编译产物）
   brute.cpp        暴力 / 对拍程序（部分题目）
   gen.cpp          数据生成器（部分题目）
   samples/
@@ -293,12 +296,17 @@ README 固定六节：
 ## 编译与运行
 
 ```bash
-g++ -O2 -std=c++17 -o sol sol.cpp
+g++ -O2 -std=c++17 -o sol sol.cpp     # C++17
+gcc -O2 -std=c11   -o sol_c sol.c     # C11
+python sol.py                         # Python 3
 ./sol < samples/official1.in
 ```
 
-个别题目需要 C++17 的结构化绑定；L3-021 的两个版本分别对应"PTA 数据可 AC"和
-"严格正确"；L3-027 另附 C / Rust 对照实现，编译方式见该题目录。
+个别题目需要 C++17 的结构化绑定；L3-021 没有 `sol.cpp`，两版 C++ 实现分别是
+`sol_polar.cpp`（"PTA 数据可 AC"）和 `sol_sweep.cpp`（"严格正确"），C / Python 版按极角版实现；
+L3-027 另附 C / Rust 优化版对照实现，编译方式见该题目录。
+Python 版定位是「同算法的可读参考实现」，个别 O(n²) 或常数大的题在规模上限会超时，
+各题目录的「验证」一节已逐题注明。
 
 ## 说明
 

@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1013 Image Segmentation（35 分） |
 | 考点 | 最小生成树、Kruskal、并查集 |
-| 代码 | `sol.cpp`、`brute.cpp`（独立实现 + 逐边校验）、`gen.cpp`（环面 8 邻域随机图） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`brute.cpp`（独立实现 + 逐边校验）、`gen.cpp`（环面 8 邻域随机图） |
 | 复杂度 | O(E log E)，E ≤ 4·Nv |
 
 ## 题面
@@ -148,10 +148,14 @@ H(new)   = Int(new) + c / |new|
 * 边界：Nv = 1 无边、全孤立点、`w = c` 的临界合并/拒绝；
 * Nv = 4096、约 1.6 万条边的极限数据 57 ms。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp      Kruskal + 并查集
+sol.c        C11 实现（Kruskal + 并查集，分量按最小顶点排序）
+sol.py       Python 3 实现（排序 + 并查集，输出顺序按最小顶点）
 brute.cpp    暴力 / 校验器
 gen.cpp      环面 8 邻域随机图生成器
 samples/official1.in / .out   官方样例 1（10 点 21 边）

@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1010 Lehmer Code（35 分） |
 | 考点 | 树状数组、离散化 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n log n) |
 
 ## 题面
@@ -65,10 +65,14 @@ For each test case, output in a line the corresponding Lehmer code. The numbers 
 * 样例 `3 1 4 2 5` → `2 0 1 0 0`；
 * 与 O(n²) 双重循环在随机数据上对拍一致。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组与自测样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp       树状数组 + 离散化
+sol.c         C11 实现（树状数组 + sort/bsearch 离散化）
+sol.py        Python 3 实现（手写树状数组 + bisect 离散化）
 samples/sample1.in / .out   自测样例：5 个数 → 2 0 1 0 0
 samples/official1.in / .out 官方样例：6 个数 → 3 3 1 0 1 0
 ```

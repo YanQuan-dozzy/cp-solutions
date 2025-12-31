@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-025 |
 | 考点 | 字符串解析 / 校验 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(len) |
 
 ## 题面
@@ -77,10 +77,14 @@
 
 本地 `g++ -O2 -std=c++17` 编译通过，官方样例 3 组全部通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 3 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.c      C11 实现（getchar 读到空格再 fgets 读后半段，逐字符校验）
+sol.py     Python 3 实现（按首个空格切分两段，int 溢出按 32 位回绕复刻）
 samples/   官方样例 3 组（official1、official2、official3）
 ```

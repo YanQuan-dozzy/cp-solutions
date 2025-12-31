@@ -1,8 +1,8 @@
 #include <stdio.h>
+int a[1000000];  // 4 MB：放全局，避免 Windows 1 MB 栈溢出
 int main()
 {
     int l,m,n,o,b,t=0;
-    int a[1000000]={0};
     scanf("%d",&m);
     for(int i=1;i<=m;i++)
     {

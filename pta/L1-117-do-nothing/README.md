@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-117 |
 | 考点 | 标记 / 排序 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n + 100000) |
 
 ## 题面
@@ -92,10 +92,14 @@ NONE
 
 两组官方样例通过：`2 5555 23333`、`NONE`。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（`memset 0xFF` 初始化标记数组，按 id 升序扫描）
+sol.py     Python 3 实现（`dict` 记录标记，`sorted` 输出）
 samples/   官方样例 2 组（official1…2）；自测样例 2 组（sample1…2）
 ```

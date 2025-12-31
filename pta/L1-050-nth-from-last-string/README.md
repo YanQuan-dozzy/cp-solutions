@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-050 |
 | 考点 | 进制转换 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(L) |
 
 ## 题面
@@ -53,12 +53,14 @@ pat
 
 ## 验证
 
-本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。
+本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
 
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.c      C11 实现（逐位 pow 取商，与 C++ 同样的 double 截断）
+sol.py     Python 3 实现（math.pow 复刻同一浮点运算与截断）
 samples/   官方样例 1 组（official1）
 ```

@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1011 Cut Rectangles（35 分） |
 | 考点 | 多边形凸性判定、旋转/翻转枚举、拼接合法性 |
-| 代码 | `sol.cpp`、`gen.cpp`（正例/反例生成器） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`gen.cpp`（正例/反例生成器） |
 | 复杂度 | O(8 · n · m · (n + m)) |
 
 ## 题面
@@ -110,10 +110,14 @@ YES
   2 个 `NO`（缺口无法补齐、拼出的不是矩形）；
 * `gen.cpp` 生成随机正例（矩形随机切一刀）与随机反例，跑 `pos_*` / `neg_*` 数据集全部符合预期。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组（内含 8 个用例）上输出逐行一致。
+
 ## 文件
 
 ```
-sol.cpp              题解
+sol.cpp              题解（C++17）
+sol.c                C11 实现（枚举 8 种变换 × 一条反向贴合边，暴力判定）
+sol.py               Python 3 实现（同算法的纯枚举，规模 ≤ 20 足够）
 gen.cpp              正例/反例生成器
 samples/official1.in    官方样例 8 组
 samples/official1.out   YES NO YES YES YES YES NO YES

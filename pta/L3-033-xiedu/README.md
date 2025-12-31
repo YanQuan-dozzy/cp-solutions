@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-033 教科书般的亵渎 |
 | 考点 | 概率转化、状压 DP、剪枝、组合计数 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | 与状态数相关，n = K = 50 最坏约 8–26 ms |
 
 ## 题面
@@ -180,10 +180,14 @@ a × b⁹⁹⁸²⁴⁴³⁵¹ mod 998244353。
 * 384 组 n = 3 全穷举；120+ 组与**完全不剪枝**的 `(mask, num)` 精确 DP 对拍；
 * 80 组在 `-D_GLIBCXX_DEBUG` 下运行，无越界；`-Wall -Wextra` 零警告。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 4 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp               题解（状压 DP + 剪枝 + 上述优化）
+sol.c      C11 实现（手写开放寻址哈希 + 64 位位图筛 num + minCost 剪枝）
+sol.py     Python 3 实现（dict 按掩码分组 + minCost 记忆化）
 samples/sample1.in    自测样例：2 个敌人、2 血、K=1
 samples/sample1.out   1
 samples/official1..4.in/.out  官方四组样例（答案 665496236 / 776412275 / 367353922 / 452061016）

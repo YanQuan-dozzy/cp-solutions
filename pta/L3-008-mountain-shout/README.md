@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-008 |
 | 考点 | BFS |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(K · (n + m)) |
 
 ## 题面
@@ -75,10 +75,14 @@ n 个山头、m 条可互相听到的边。每次询问一个山头，求它呼�
 
 * 官方样例通过：`2 / 6 / 4 / 0`。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（CSR 邻接表 + BFS 数组队列）
+sol.py     Python 3 实现（deque BFS）
 samples/   官方样例 1 组（official1）；自测样例 1 组（sample1）
 ```

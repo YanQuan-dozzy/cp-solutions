@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-021 神坛 |
 | 考点 | 计算几何、极角排序、旋转扫描、精度 |
-| 代码 | `sol_polar.cpp`（极角排序，PTA 数据可 AC）、`sol_sweep.cpp`（旋转扫描，严格正确） |
+| 代码 | `sol_polar.cpp`（C++17 极角排序，PTA 数据可 AC）/ `sol.c`（C11 极角版）/ `sol.py`（Python 3 极角版）、`sol_sweep.cpp`（旋转扫描，严格正确） |
 | 复杂度 | O(n² log n)，n ≤ 5000 |
 
 ## 题面
@@ -107,10 +107,14 @@
 * n = 5000、`-O2` 实测：极角版 1.12 s（随机）/ 0.27 s（圆周）/ 0.02 s（全共线），
   扫描版约 1.62 s。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。Python 版为参考实现，n = 5000 约 26 s，规模上限可能超时。
+
 ## 文件
 
 ```
-sol_polar.cpp   极角排序版（短、快，PTA 数据可 AC，但理论上不严格）
+sol.c           C11 实现（手写 introsort 排序向量，long long 叉积）
+sol.py          Python 3 实现（atan2 角度键 + 相邻对求最小叉积）
+sol_polar.cpp   极角排序版（短、快，PTA 数据可 AC，但理论上不严格；三版对照的 C++ 基准）
 sol_sweep.cpp   旋转扫描版（严格正确，代码更长）
 samples/sample1.in   自测样例：单位正方形四个顶点
 samples/sample1.out  0.500

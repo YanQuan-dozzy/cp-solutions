@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1009 Triple Inversions（35 分） |
 | 考点 | 树状数组、前后缀统计 |
-| 代码 | `sol.cpp`、`verify.cpp`（暴力校验） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`verify.cpp`（暴力校验） |
 | 复杂度 | O(n log n) |
 
 ## 题面
@@ -71,10 +71,14 @@ For each case, print in a line the number of triple inversions in the list.
 * 样例 `5 3 4 1 2` → 4（(5,3,1) (5,3,2) (5,4,1) (5,4,2)）；
 * `verify.cpp` 自带 2000 组随机对拍（n ∈ [3,14]，暴力 O(n³) 对树状数组），全部通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在样例 2 组（official1、sample1）上输出逐行一致，另在 25 组随机排列上与 O(n³) 暴力对拍零失败。
+
 ## 文件
 
 ```
 sol.cpp       树状数组题解
+sol.c         C11 实现（数组版树状数组）
+sol.py        Python 3 实现（数组版树状数组，O(n log n)）
 verify.cpp    O(n³) 暴力
 samples/sample1.in / .out   自测样例：5 个数的排列 → 4
 samples/official1.in / .out 官方样例：22 个数的排列 → 8

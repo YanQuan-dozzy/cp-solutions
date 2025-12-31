@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-037 夺宝大赛 |
 | 考点 | 多源最短路、按时间分桶、常数优化 |
-| 代码 | `sol.cpp`（可读版）、`sol_opt.cpp`（优化版，约 29×） |
+| 代码 | `sol.cpp`（可读版）、`sol_opt.cpp`（优化版，约 29×）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(mn + k) |
 
 ## 题面
@@ -122,10 +122,14 @@ No winner.
 * 边界：队伍站在大本营（答案 `1 0`）、两支队伍同格、不可达；
 * `-Wall -Wextra` 零警告；m = n = 100、k = 4999 时进程内均值 0.065 ms。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp        可读版
+sol.c      C11 实现（二维静态网格 + 手写 BFS 队列 + 计数桶）
+sol.py     Python 3 实现（deque BFS + 计数桶）
 sol_opt.cpp    优化版（29×）
 samples/official1.in / .out   官方样例 1（答案 7 6）
 samples/official2.in / .out   官方样例 2（No winner.）

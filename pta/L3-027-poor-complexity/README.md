@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-027 可怜的复杂度（2020 年总决赛 L3-3） |
 | 考点 | 期望的线性性、容斥、本质不同子串、状态压缩 DP |
-| 代码 | `sol.cpp`（官方 DP 正解）、`sol_opt.cpp`（优化版 C++17）、`sol_opt.c`（C11 对照）、`sol_opt.rs`（Rust 对照）、`brute_subset.cpp`（用户原始子集枚举版）、`brute_full.cpp`（完全穷举） |
+| 代码 | `sol.cpp`（官方 DP 正解）/ `sol.c`（C11，照抄官方 DP）/ `sol.py`（Python 3，照抄官方 DP）、`sol_opt.cpp`（优化版 C++17）、`sol_opt.c`（C11 对照）、`sol_opt.rs`（Rust 对照）、`brute_subset.cpp`（用户原始子集枚举版）、`brute_full.cpp`（完全穷举） |
 | 复杂度 | 官方 DP O(Σ_z |occ(z)|² · #states)，n = 100 最坏 < 0.4 s；优化版 n = 100 极限约 0.10~0.11 s |
 
 ## 题面
@@ -134,10 +134,16 @@ n = 100 时实际可达状态最多 321 个，因此 `MAXST = 336`。C/Rust 版�
 * 5 组 n = 100 全 1 极限数据：C++/C 约 0.10 s，Rust 约 0.11 s；
 * 优化版 C 实现额外通过 ASan/UBSan。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+其中 `sol.c` / `sol.py` 对应 `sol.cpp` 的官方 DP 正解（interning + 转移缓存），不是 `sol_opt.*` 那套优化写法；
+n = 100 全 1 的极限数据（5 组）C 版约 1.0 s、Python 版约 17 s（规模上限可能超时）。
+
 ## 文件
 
 ```
 sol.cpp               官方 DP 正解（interning + 转移缓存）
+sol.c                 同一算法的 C11 实现（手写哈希表 + 划分 interning）
+sol.py                同一算法的 Python 3 实现（dict 做状态表）
 sol_opt.cpp           优化版 C++17（自动机复用 + 前缀和 + 幂次抵消）
 sol_opt.c             优化版 C11 对照
 sol_opt.rs            优化版 Rust 对照

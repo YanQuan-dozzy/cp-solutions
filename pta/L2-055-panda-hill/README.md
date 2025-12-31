@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L2-055 |
 | 考点 | 扫描线 / 差分 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N log N) |
 
 ## 题面
@@ -37,10 +37,14 @@
 
 官方题面未提供样例，本地仅验证编译通过（g++ -O2 -std=c++17）。
 
+自测样例 6 组（自造，`samples/sample1…6`）在三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
-samples/   （官方未提供样例）
+sol.c      C11 实现（事件数组 qsort 扫描线）
+sol.py     Python 3 实现（事件元组排序扫描线）
+samples/   自测样例 6 组（自造，sample1…6）.in/.out
 ```

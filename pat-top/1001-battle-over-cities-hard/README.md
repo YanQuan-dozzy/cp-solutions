@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1001（35 分） |
 | 考点 | 最小生成树、Kruskal、枚举 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N M α(N) + M log M) |
 
 ## 题面
@@ -82,12 +82,14 @@ In case there is more than one city to be printed, output them in increasing ord
 
 ## 验证
 
-官方样例通过。
+官方样例通过。三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在样例 4 组（official1–2、sample1–2）上输出逐行一致。
 
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（手写并查集 + qsort 边表，同 Kruskal 枚举）
+sol.py     Python 3 实现（快速 IO、列表并查集，同算法）
 samples/   官方样例 2 组（official1…2）；自测样例 2 组（sample1…2）
 ```

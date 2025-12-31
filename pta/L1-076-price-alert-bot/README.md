@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-076 |
 | 考点 | 循环 / 浮点比较 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N) |
 
 ## 题面
@@ -62,10 +62,14 @@ On Sale! 98.9
 
 本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.c      C11 实现（float 读价，逐行 printf 一位小数）
+sol.py     Python 3 实现（struct 收窄 float32，%.1f 格式化）
 samples/   官方样例 1 组（official1）
 ```

@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1007 Red-black Tree（35 分） |
 | 考点 | 树形 DP、黑高分层、卷积 |
-| 代码 | `sol.cpp`（C++，O(N² log N)）、`sol.py`（同 DP 的 Python 互验版）、`brute.cpp`（暴力） |
+| 代码 | `sol.cpp`（C++，O(N² log N)）/ `sol.c`（C11）/ `sol.py`（同 DP 的 Python 互验版）、`brute.cpp`（暴力） |
 | 复杂度 | O(N² log N)，N ≤ 500 |
 
 ## 题面
@@ -85,10 +85,13 @@ h 的上界是 O(log N)（每层至少翻倍结点数），每层做两次 O(N²
   `1, 2, 2, 4, 8, 16, 33, 56, 90, 164`；
 * N = 500 → 905984258，C++ 与 Python 版本结果一致。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致，且 N = 1…500 逐值三版结果相同。
+
 ## 文件
 
 ```
 sol.cpp        C++ 题解
+sol.c          C11 实现（同 DP，全局滚动数组）
 sol.py         同 DP 的 Python 版（互验）
 brute.cpp      暴力（n ≤ 10）
 samples/official1.in / .out   官方样例 5 → 8

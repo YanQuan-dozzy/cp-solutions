@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-091 |
 | 考点 | 条件判断 / 输出 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(1) |
 
 ## 题面
@@ -82,10 +82,14 @@ K 等于 N 说明没看到卖 X 的；K 等于 M 说明看到了；其他情况�
 
 本地 `g++ -O2 -std=c++17` 编译通过，官方样例 3 组全部通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 3 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.c      C11 实现（同 C++：`printf` 按三种情况拼字符串）
+sol.py     Python 3 实现（`read().split()` 分词后按三种情况拼接）
 samples/   官方样例 3 组（official1、official2、official3）
 ```

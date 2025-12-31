@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-032 关于深度优先搜索和逆序对的题应该不会很难吧这件事 |
 | 考点 | 组合计数、Euler 序、树状数组 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(n log n)，n ≤ 3e5 |
 
 ## 题面
@@ -192,10 +192,14 @@ B    = C(n,2) - Σ depth(v)
 * n ≤ 7 的随机树，枚举全部 DFS 序暴力对拍 240 组全过；
 * n = 3e5 实测：链 0.088 s、菊花 0.063 s、随机树 0.112 s。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组与自测样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 sol.cpp              题解
+sol.c      C11 实现（全局静态数组 + 前向星 + 树状数组）
+sol.py     Python 3 实现（迭代 DFS + 树状数组 + 快速 IO）
 samples/sample1.in   自测样例：4 个点、根为 1 的小树
 samples/sample1.out  2
 samples/official1.in / .out  官方样例 1（5 点）→ 24

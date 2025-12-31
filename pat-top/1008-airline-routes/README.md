@@ -5,7 +5,7 @@
 | 题集 | PAT (Top Level) Practice |
 | 题号 | 1008 Airline Routes（35 分） |
 | 考点 | 强连通分量、Tarjan、迭代写法 |
-| 代码 | `sol.cpp`（迭代 Tarjan）、`brute.cpp`（每查询双向 BFS）、`gen.cpp`（数据生成） |
+| 代码 | `sol.cpp`（迭代 Tarjan，C++17）/ `sol.c`（C11，前向星）/ `sol.py`（Python 3）、`brute.cpp`（每查询双向 BFS）、`gen.cpp`（数据生成） |
 | 复杂度 | O(N + M + K) |
 
 ## 题面
@@ -127,10 +127,14 @@ A 能到 B 且 B 能到 A ⟺ **A、B 在同一个强连通分量（SCC）里**�
 * 500 组随机小图与"每查询两次 BFS"的暴力对拍零失败；
 * N = 1e4、M = 6N、K = 1e4 的极限数据 62 ms，且输出与暴力在极限数据上一致。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致，另与 `brute.cpp` 在 30 组随机小图上对拍零失败。
+
 ## 文件
 
 ```
 sol.cpp      迭代 Tarjan + O(1) 询问
+sol.c        C11 实现（前向星 + 迭代 Tarjan）
+sol.py       Python 3 实现（迭代 Tarjan + O(1) 询问）
 brute.cpp    暴力（每查询两次 BFS）
 gen.cpp      随机小图 / 1e4 大环极限数据生成器
 samples/official1.in / .out   官方样例（12 城 19 边，20 次询问）

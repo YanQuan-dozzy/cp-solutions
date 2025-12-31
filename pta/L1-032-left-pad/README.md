@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-032 |
 | 考点 | 字符串 / 模拟 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N) |
 
 ## 题面
@@ -65,12 +65,14 @@ this is a sample for cut
 
 ## 验证
 
-本地 `g++ -O2 -std=c++17` 编译通过，官方样例 2 组全部通过。
+本地 `g++ -O2 -std=c++17` 编译通过，官方样例 2 组全部通过。三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
 
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.c      C11 实现（fgets 整行读，输出逐字节对齐 C++）
+sol.py     Python 3 实现（按字节切行，bytes 直接写出）
 samples/   官方样例 2 组（official1、official2）
 ```

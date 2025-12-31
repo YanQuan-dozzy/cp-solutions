@@ -1,8 +1,9 @@
 #include<stdio.h>
+int arr[1000005];   // 4 MB，放到全局避免 Windows 栈溢出
+
 int main()
 {
     int N, i, j, score, max = 0, min = 1000000;
-    int arr[1000005] = { 0 };
     scanf("%d", &N);
     for (i = 0; i < N; i++)
     {

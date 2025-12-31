@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-071 |
 | 考点 | 进制转换 / 模拟 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N·M) |
 
 ## 题面
@@ -73,10 +73,14 @@ N 个问题的判断树有 2^N 个从左到右编号的结论，回答 `y` 走�
 
 本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（由本人在 PTA 的 Python AC 提交改写为 C++）
+sol.c      C11 实现（二进制串转 long long，逐位移位）
+sol.py     Python 3 实现（python 大整数直接累乘右移）
 samples/   官方样例 1 组（official1）
 ```

@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-007 |
 | 考点 | 带双关键字的最短路、路径还原 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(2 · (N+M) log N) |
 
 ## 题面
@@ -110,10 +110,14 @@ Distance = 3: 5 => 1 => 3
 * 官方样例 1：`Time = 6: 5 => 4 => 8 => 3` / `Distance = 3: 5 => 1 => 3`；
 * 官方样例 2：`Time = 3; Distance = 4: 3 => 2 => 5`。
 
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
+
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解
+sol.c      C11 实现（手写堆的双关键字 Dijkstra）
+sol.py     Python 3 实现（heapq 双关键字 Dijkstra）
 samples/   官方样例 1 组（official1）；自测样例 2 组（sample1…2）
 ```

@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L1-031 |
 | 考点 | 简单计算 / 浮点比较 |
-| 代码 | `sol.cpp` |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
 | 复杂度 | O(N) |
 
 ## 题面
@@ -58,12 +58,14 @@ You are tai pang le!
 
 ## 验证
 
-本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。
+本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
 
 ## 文件
 
 ```
 README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
+sol.c      C11 实现（直接过程式，int 截断与浮点比较照抄 C++）
+sol.py     Python 3 实现（快速 IO，int() 截断复刻 C 版）
 samples/   官方样例 1 组（official1）
 ```
