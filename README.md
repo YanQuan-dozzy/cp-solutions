@@ -30,6 +30,7 @@ C/Rust 对照实现的编译方式见对应题目录的 README。
 | L3-036 血染钟楼 | 计数 / 线段树 | 并集签名唯一 ⇔ 二维偏序，吉司机线段树 + BIT | [`pta/L3-036-blood-clocktower`](pta/L3-036-blood-clocktower) |
 | L3-039 攀岩 | 计算几何 / 瓶颈路 | 三点最小覆盖圆 + min-max Dijkstra + MST 下界剪枝 | [`pta/L3-039-climbing`](pta/L3-039-climbing) |
 | L3-040 人生就像一场旅行 | 最短路 | Floyd 维护 (最小旅费, 最大心情) 双关键字 | [`pta/L3-040-travel`](pta/L3-040-travel) |
+| L3-042 污染大亨 | 树 / 状压 DP | 反向枚举 + 同构子树压缩，按状态缓存整条天数向量 | [`pta/L3-042-pollution-tycoon`](pta/L3-042-pollution-tycoon) |
 | 2020 L3-3 可怜的复杂度 | 期望 / 容斥 | 子串容斥 + 划分 DP；优化版复用状态自动机 + 前缀和 | [`pta/2020-L3-3-poor-complexity`](pta/2020-L3-3-poor-complexity) |
 | 夺宝大赛 | BFS | 大本营反向 BFS + 按时间分桶，同刻 ≥2 支全灭 | [`pta/duobao-dasai`](pta/duobao-dasai) |
 | L1-116 普及赛排名 | 简单计数 | 统计评级分 < 1700 的人数 | [`pta/L1-116-pujisai-rank`](pta/L1-116-pujisai-rank) |
