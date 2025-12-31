@@ -77,6 +77,7 @@ int main() {
         const char c = p[1];
         if (c == 'u') {                                // Push key
             p += 5;
+            while (*p && *p <= ' ') ++p;               // 容忍 "Push" 与 key 之间多打空白
             int key = 0;
             while (*p >= '0') key = key * 10 + (*p++ - '0');
             stk[top++] = key;

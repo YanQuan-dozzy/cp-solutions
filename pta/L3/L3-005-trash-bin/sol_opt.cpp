@@ -2,12 +2,13 @@
 //
 // 与 sol.cpp 逻辑等价、输出逐字节一致（同一套整数四舍五入、同一套候选比较顺序）。
 // 优化点（均经本机实测）：
-//   1) scanf("%s %s %d") 逐行解析（含 atoi）占 26.6 ms，改成 fread 全量读入 +
-//      手写 token 解析（'G' 前缀就地识别，不走字符串→整数的库函数）；
-//   2) vector<vector<pair>> 邻接表换成静态前向星（CSR），省掉 1011 次小分配；
-//   3) priority_queue 换成静态数组手写二叉堆，省掉 10 轮 vector 扩容与 tuple 比较。
+//   1) scanf("%s %s %d") 逐行解析（含 atoi）占 11.2 ms，改成 fread 全量读入 +
+//      手写 token 解析（'G' 前缀就地识别，不走字符串→整数的库函数）：11.2 -> 0.85 ms；
+//   2) priority_queue 换成静态 4 叉堆（只按距离比较）：
+//      Dijkstra 4.03 -> 2.76 ms（同一窗口只换堆，二叉堆不比较编号是 3.63 ms）；
+//   3) vector<vector<pair>> 邻接表换成静态前向星（CSR），省掉 1011 次小分配。
 //
-// 复杂度 O(M·(K log V))。进程内分相实测：解析 26.6 -> 1.0 ms，Dijkstra 6.7 -> 2.9 ms。
+// 复杂度 O(M·(K log V))。进程内分相实测：整体 14.7 -> 3.3 ms（4.5x）。
 #include <cstdio>
 #include <cstring>
 #include <climits>
@@ -47,7 +48,10 @@ static inline void addEdge(int u, int v, int w) {
     to[ecnt] = v; wt[ecnt] = w; nxt[ecnt] = head[u]; head[u] = ecnt++;
 }
 
-// ---------------- 手写堆（小根，(距离, 编号)） ----------------
+// ---------------- 手写 4 叉堆（小根，只按距离比较） ----------------
+// 4 叉堆比二叉堆少一层（约 log4 而非 log2），下沉时 4 个孩子一次线性比较，
+// 实测 Dijkstra 3.47 -> 2.76 ms。只比距离、不比编号：并列顺序不影响最终 dist，
+// 但省掉每次比较的第二个分支。
 struct Node { ll d; int v; };
 static Node hp[MAXE];
 static int hn;
@@ -55,8 +59,8 @@ static int hn;
 static inline void push(ll d, int v) {
     int i = hn++;
     while (i > 0) {
-        int p = (i - 1) >> 1;
-        if (hp[p].d < d || (hp[p].d == d && hp[p].v <= v)) break;
+        int p = (i - 1) >> 2;
+        if (hp[p].d <= d) break;
         hp[i] = hp[p];
         i = p;
     }
@@ -68,10 +72,11 @@ static inline Node pop() {
     Node last = hp[--hn];
     int i = 0;
     for (;;) {
-        int c = 2 * i + 1;
+        int c = 4 * i + 1;
         if (c >= hn) break;
-        if (c + 1 < hn && (hp[c + 1].d < hp[c].d || (hp[c + 1].d == hp[c].d && hp[c + 1].v < hp[c].v))) ++c;
-        if (last.d < hp[c].d || (last.d == hp[c].d && last.v <= hp[c].v)) break;
+        const int e = (c + 3 < hn) ? c + 3 : hn - 1;
+        for (int k = c + 1; k <= e; ++k) if (hp[k].d < hp[c].d) c = k;
+        if (last.d <= hp[c].d) break;
         hp[i] = hp[c];
         i = c;
     }

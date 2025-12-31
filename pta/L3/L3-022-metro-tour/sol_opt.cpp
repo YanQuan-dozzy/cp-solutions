@@ -5,11 +5,12 @@
 // 查询按编号升序输出。
 //
 // 优化点（均为实测有收益）：
-//   1) 逐行 getline + string + nextInt 换成 fread 全量 + 指针扫描（按行尾判断线路结束）
-//   2) 每点排序找"组内最远"改成一遍扫描记每组最大距离（去掉 200 次 std::sort + lambda）
-//   3) Floyd 内层用三目 min + #pragma GCC ivdep 让 GCC 向量化
-//   4) bitset<205> 换裸 uint64_t[4] 行，闭包用整字 OR
-//   5) 输出走静态缓冲，to_string 换手写十进制
+//   1) 逐行 getline + string + nextInt 换成 256KB 流式 fread + 指针扫描（按行尾判断线路结束）；
+//      缓冲只留 256KB（而不是一次读满整个输入），工作集驻留 L2，省掉 3MB 缓冲的缺页；
+//   2) 每点排序找"组内最远"改成一遍哈希扫描记每组最大距离（去掉 200 次 std::sort + lambda）；
+//   3) Floyd 内层用三目 min + #pragma GCC ivdep 让 GCC 向量化；
+//   4) bitset<205> 换裸 uint64_t[4] 行，闭包用整字 OR；
+//   5) 输出走 8KB 缓冲，to_string 换手写十进制。
 #include <cstdio>
 #include <cstring>
 #include <cstdint>
@@ -17,30 +18,49 @@
 static const int MAXN = 204;
 static const int INF = 1000000000;
 
-static char IN[8 << 20];
-static char* pIn;
+// ---------- 流式输入：一次只驻留 256KB ----------
+static const int ICHUNK = 1 << 18;
+static char IB[ICHUNK + 128];
+static char* pIn = IB;
+static char* eIn = IB;
+static bool eofFlag = false;
+
+static void refill() {
+    if (eofFlag) return;
+    size_t rem = (size_t)(eIn - pIn);
+    if (rem) memmove(IB, pIn, rem);
+    size_t want = ICHUNK - rem;
+    size_t got = fread(IB + rem, 1, want, stdin);
+    if (got < want) {                   // 到底：尾部补 0，解析器见到 '\0' 即停
+        eofFlag = true;
+        memset(IB + rem + got, 0, 16);
+    }
+    pIn = IB;
+    eIn = IB + rem + got;
+}
+
+// 保证后续至少 64 字节可用（一个整数最多 7 位，够任何 token 读完）
+static inline void need() { if (eIn - pIn < 64) refill(); }
+
+static inline int rd() {
+    need();
+    while (*pIn && (unsigned char)*pIn <= ' ') ++pIn;
+    if (!*pIn) return 0;
+    int x = *pIn++ - '0';
+    while (*pIn >= '0') x = x * 10 + (*pIn++ - '0');
+    return x;
+}
 
 static int  d[MAXN][MAXN];
 static bool isEnd[MAXN];
 static uint64_t R[MAXN][4];          // 每行 (N+63)/64 ≤ 4 个字
 static int  hk[512], hmx[512], hst[512], ver;   // 车费分组 -> 组内最大距离（开放寻址）
 
-static char OUT[1 << 20];
+static char OUT[1 << 13];
 static char* pOut = OUT;
-
-static inline int rd() {
-    while (*pIn && *pIn <= ' ') ++pIn;
-    int x = 0;
-    do { x = x * 10 + (*pIn - '0'); } while (*++pIn >= '0');
-    return x;
-}
+static char* const OUT_END = OUT + sizeof(OUT) - 64;
 
 int main() {
-    size_t len = 0, got;
-    while ((got = fread(IN + len, 1, sizeof(IN) - 64 - len, stdin)) > 0) len += got;
-    memset(IN + len, 0, 64);
-    pIn = IN;
-
     int N = rd(), M = rd(), K = rd();
 
     for (int i = 0; i < N; ++i) {
@@ -54,10 +74,11 @@ int main() {
         int first = rd() - 1;
         int prev = first, last = first;
         for (;;) {
-            while (*pIn == ' ' || *pIn == '\t') ++pIn;
-            if (*pIn == '\r') ++pIn;
-            if (*pIn == '\n') { ++pIn; break; }
-            if (*pIn == '\0') break;
+            need();
+            char c = *pIn;
+            if (c == ' ' || c == '\t' || c == '\r') { ++pIn; continue; }
+            if (c == '\n') { ++pIn; break; }
+            if (c == '\0') break;
             int w = rd();
             int cur = rd() - 1;
             if (w < d[prev][cur]) { d[prev][cur] = w; d[cur][prev] = w; }
@@ -106,7 +127,8 @@ int main() {
             if (dv >= INF) continue;
             unsigned g = (unsigned)(dv / K);
             int h = (int)(g * 2654435761u) & 511;
-            while (hst[h] != ver) h = (h + 1) & 511;
+            // 必须连 key 一起比：线性探测路上可能先撞到别的车费组的槽位
+            while (hst[h] != ver || hk[h] != (int)g) h = (h + 1) & 511;
             if (dv == hmx[h] || isEnd[v]) ru[v >> 6] |= 1ULL << (v & 63);
         }
     }
@@ -131,6 +153,7 @@ int main() {
         bool first = true;
         for (int v = 0; v < N; ++v) {
             if (!((rs[v >> 6] >> (v & 63)) & 1)) continue;
+            if (pOut > OUT_END) { fwrite(OUT, 1, (size_t)(pOut - OUT), stdout); pOut = OUT; }
             if (!first) *pOut++ = ' ';
             first = false;
             int x = v + 1;
@@ -139,6 +162,7 @@ int main() {
             do { t[k++] = char('0' + x % 10); x /= 10; } while (x);
             while (k) *pOut++ = t[--k];
         }
+        if (pOut > OUT_END) { fwrite(OUT, 1, (size_t)(pOut - OUT), stdout); pOut = OUT; }
         *pOut++ = '\n';
     }
     fwrite(OUT, 1, (size_t)(pOut - OUT), stdout);
