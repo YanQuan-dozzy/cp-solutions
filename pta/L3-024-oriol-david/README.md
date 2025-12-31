@@ -109,7 +109,7 @@ David 从 (8,8) 出发，两人速度均为 2。按组依次处理：一组内�
   其中 `sample1.out` 是其中一种合法方案，非唯一；
 * 多次重启与不同随机种子下单组 makespan 趋于稳定。
 
-三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 2 组上输出逐行一致。
+三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组与自测样例 1 组上输出逐行一致。
 注意：三版与 `samples/official1.out` 不同（`sol.cpp` 固定输出 20 组，官方输出只是 SPJ 下的另一种方案），
 属于本目录**预存**的差异，C/Python 版完全照抄 `sol.cpp` 的搜索轨迹（含 mt19937 与 libstdc++ `std::shuffle` 的复刻），
 保证三版互相逐字节一致。
