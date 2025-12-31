@@ -17,3 +17,6 @@ Thumbs.db
 
 # 本地临时脚本与抓取缓存
 .tmp*
+
+# 工作区工具缓存（WorkBuddy）
+.workbuddy/
