@@ -3,8 +3,8 @@
 个人算法题解集。每道题一个目录，包含**题意整理、思路推导、复杂度、实现细节与踩坑、
 验证方式、可编译的代码和样例**，方便日后复习，也希望对路过的同学有用。
 
-代码全部用 C++17 编写，在本机 GCC 16.2（MinGW-w64）下以 `-O2` 编译、通过样例与
-随机对拍验证。
+代码以 C++17 为主（L3-024 另附 Rust 等价实现），在本机 GCC 16.2（MinGW-w64）下以
+`-O2` 编译、通过样例与随机对拍验证。
 
 ## 题目索引
 
@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | L3-021 神坛 | 计算几何 | 枚举极点 + 极角排序；另有严格正确的旋转扫描版 | [`pta/L3-021-min-area-triangle`](pta/L3-021-min-area-triangle) |
 | L3-022 地铁一日游 | 最短路 / 闭包 | Floyd + 每个点的可下车集合 + bitset 传递闭包 | [`pta/L3-022-metro-tour`](pta/L3-022-metro-tour) |
+| L3-024 Oriol和David | 启发式搜索 / 双人路径规划 | 随机重启 + 2-opt\\* 后缀交换 + ILS，最小化双人 makespan | [`pta/L3-024-oriol-david`](pta/L3-024-oriol-david) |
 | L3-033 教科书般的亵渎 | 概率 / 状压 DP | 转化为"剩余血量恰为 1..M" + 掩码 DP + 贪心剪枝 | [`pta/L3-033-xiedu`](pta/L3-033-xiedu) |
 | L3-034 超能力者大赛 | 模拟 / 最短路 | 按题意逐日模拟，(时间, 边数) 字典序 Floyd | [`pta/L3-034-superpower`](pta/L3-034-superpower) |
 | L3-036 血染钟楼 | 计数 / 线段树 | 并集签名唯一 ⇔ 二维偏序，吉司机线段树 + BIT | [`pta/L3-036-blood-clocktower`](pta/L3-036-blood-clocktower) |
@@ -21,6 +22,8 @@
 | L3-040 人生就像一场旅行 | 最短路 | Floyd 维护 (最小旅费, 最大心情) 双关键字 | [`pta/L3-040-travel`](pta/L3-040-travel) |
 | 2020 L3-3 可怜的复杂度 | 期望 / 容斥 | 子串容斥 + 按出现顺序的划分 DP（状态 interning） | [`pta/2020-L3-3-poor-complexity`](pta/2020-L3-3-poor-complexity) |
 | 夺宝大赛 | BFS | 大本营反向 BFS + 按时间分桶，同刻 ≥2 支全灭 | [`pta/duobao-dasai`](pta/duobao-dasai) |
+| L1-116 普及赛排名 | 简单计数 | 统计评级分 < 1700 的人数 | [`pta/L1-116-pujisai-rank`](pta/L1-116-pujisai-rank) |
+| L1-120 智慧文本编辑器 | 字符串模拟 | 查找前 3 次 / 整串插入 / 区间翻转 | [`pta/L1-120-smart-editor`](pta/L1-120-smart-editor) |
 
 ### PAT / 其他
 
@@ -35,6 +38,7 @@
 | DFS 序逆序对之和 | 组合计数 | 答案 = P·(A + B/2)，A 用 Euler 序 + BIT | [`misc/dfs-order-inversions`](misc/dfs-order-inversions) |
 | 传送门 | 动态序列 | 半边节点拆环 + 带翻转 Treap 维护相邻乘积 | [`misc/portal`](misc/portal) |
 | Lehmer 码 | 树状数组 | 从右往左扫，查询名次前缀和 | [`misc/lehmer-code`](misc/lehmer-code) |
+| 国际关系模型（切比雪夫距离和） | 闭式求和 | 正方形层计数 + min 多项式求和，O(nm) | [`misc/influence-chebyshev-distance`](misc/influence-chebyshev-distance) |
 
 ## 目录结构
 
