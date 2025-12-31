@@ -10,7 +10,7 @@
 | D | 覆盖 | 结果填空 | ★★★★ | [P8758](https://www.luogu.com.cn/problem/P8758) | [04-覆盖](./04-覆盖) | ✅ 已写 |
 | E | 123 | 编程 | ★★★ | [P8762](https://www.luogu.com.cn/problem/P8762) | [05-123](./05-123) | ✅ 已写 |
 | F | 异或变换 | 编程 | ★★★ | [P8763](https://www.luogu.com.cn/problem/P8763) | [06-异或变换](./06-异或变换) | ✅ 已写 |
-| G | 冰山 | 编程 | ★★★★ | [P8767](https://www.luogu.com.cn/problem/P8767) | [07-冰山](./07-冰山) | ✅ 已写 |
+| G | 冰山 | 编程 | ★★★★ | [P8767](https://www.luogu.com.cn/problem/P8767) | [07-冰山](./07-冰山) | ✅ 已写 · OJ 10% 待攻克 |
 | H | 翻转括号序列 | 编程 | ★★★★ | [P8765](https://www.luogu.com.cn/problem/P8765) | [08-翻转括号序列](./08-翻转括号序列) | ✅ 已写 |
 | I | 异或三角 | 编程 | ★★★★ | [P8766](https://www.luogu.com.cn/problem/P8766) | [09-异或三角](./09-异或三角) | ✅ 已写 |
 | J | 积木 | 编程 | ★★★ | [P8768](https://www.luogu.com.cn/problem/P8768) | [10-积木](./10-积木) | ✅ 已写 |

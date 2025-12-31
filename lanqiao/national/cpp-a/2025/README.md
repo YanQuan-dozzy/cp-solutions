@@ -7,10 +7,10 @@
 | A | OCR 校正 | 编程 | ★★★ | [P12840](https://www.luogu.com.cn/problem/P12840) | [01-OCR-校正](./01-OCR-校正) | ✅ 已写 |
 | B | 小蓝的生日礼物 | 编程 | ★★★ | [P12841](https://www.luogu.com.cn/problem/P12841) | [02-小蓝的生日礼物](./02-小蓝的生日礼物) | ✅ 已写 |
 | C | 土地整平计划 | 编程 | ★★★ | [P12842](https://www.luogu.com.cn/problem/P12842) | [03-土地整平计划](./03-土地整平计划) | ✅ 已写 |
-| D | 生日相遇问题 | 编程 | ★★★ | [P12843](https://www.luogu.com.cn/problem/P12843) | [04-生日相遇问题](./04-生日相遇问题) | ✅ 已写 |
+| D | 生日相遇问题 | 编程 | ★★★ | [P12843](https://www.luogu.com.cn/problem/P12843) | [04-生日相遇问题](./04-生日相遇问题) | ✅ 已写 · OJ 100% |
 | E | 树 | 编程 | ★★★★ | [P12844](https://www.luogu.com.cn/problem/P12844) | [05-树](./05-树) | ✅ 已写 |
 | F | 连锁反应 | 编程 | ★★★★★★★ | [P12845](https://www.luogu.com.cn/problem/P12845) | [06-连锁反应](./06-连锁反应) | ✅ 已写 |
 | G | 翻转硬币 | 编程 | ★★★★★ | [P12846](https://www.luogu.com.cn/problem/P12846) | [07-翻转硬币](./07-翻转硬币) | ✅ 已写 |
 | H | 斐波那契数列 | 编程 | ★★★★★ | [P12847](https://www.luogu.com.cn/problem/P12847) | [08-斐波那契数列](./08-斐波那契数列) | ✅ 已写 |
 | I | 游戏 | 编程 | ★★★★★ | [P12848](https://www.luogu.com.cn/problem/P12848) | [09-游戏](./09-游戏) | ✅ 已写 |
-| J | 公路 | 编程 | ★★★★★ | [P12849](https://www.luogu.com.cn/problem/P12849) | [10-公路](./10-公路) | ✅ 已写 |
+| J | 公路 | 编程 | ★★★★★ | [P12849](https://www.luogu.com.cn/problem/P12849) | [10-公路](./10-公路) | ✅ 已写 · OJ 100% |

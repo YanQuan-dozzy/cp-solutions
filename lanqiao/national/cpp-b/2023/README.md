@@ -9,9 +9,9 @@
 | C | 班级活动 | 编程 | ★★ | [P9421](https://www.luogu.com.cn/problem/P9421) | [03-班级活动](./03-班级活动) | ✅ 已写 |
 | D | 合并数列 | 编程 | ★★★ | [P9422](https://www.luogu.com.cn/problem/P9422) | [04-合并数列](./04-合并数列) | ✅ 已写 |
 | E | 数三角 | 编程 | ★★★★ | [P9423](https://www.luogu.com.cn/problem/P9423) | [05-数三角](./05-数三角) | ✅ 已写 |
-| F | 删边问题 | 编程 | ★★★★★ | [P9424](https://www.luogu.com.cn/problem/P9424) | [06-删边问题](./06-删边问题) | ✅ 已写 |
+| F | 删边问题 | 编程 | ★★★★★ | [P9424](https://www.luogu.com.cn/problem/P9424) | [06-删边问题](./06-删边问题) | ✅ 已写 · OJ 100% |
 | G | AB路线 | 编程 | ★★★ | [P9425](https://www.luogu.com.cn/problem/P9425) | [07-AB路线](./07-AB路线) | ✅ 已写 |
 | H | 抓娃娃 | 编程 | ★★★ | [P9426](https://www.luogu.com.cn/problem/P9426) | [08-抓娃娃](./08-抓娃娃) | ✅ 已写 |
-| I | 拼数字 | 编程 | ★★★★★ | [P9427](https://www.luogu.com.cn/problem/P9427) | [09-拼数字](./09-拼数字) | ⚠️ 部分分 |
-| J | 逃跑 | 编程 | ★★★★★★★ | [P9428](https://www.luogu.com.cn/problem/P9428) | [10-逃跑](./10-逃跑) | ✅ 已写 |
+| I | 拼数字 | 编程 | ★★★★★ | [P9427](https://www.luogu.com.cn/problem/P9427) | [09-拼数字](./09-拼数字) | ⚠️ 部分分 · OJ 100% |
+| J | 逃跑 | 编程 | ★★★★★★★ | [P9428](https://www.luogu.com.cn/problem/P9428) | [10-逃跑](./10-逃跑) | ✅ 已写 · OJ 100% |
 | K | 子 2023 / 双子数 | 编程 | ★★ | [P9420](https://www.luogu.com.cn/problem/P9420) | [11-子-2023-双子数](./11-子-2023-双子数) | ✅ 已写 |

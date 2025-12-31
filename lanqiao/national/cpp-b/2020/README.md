@@ -9,8 +9,8 @@
 | C | 阶乘约数 | 结果填空 | ★★★ | [P8728](https://www.luogu.com.cn/problem/P8728) | [03-阶乘约数](./03-阶乘约数) | ✅ 已写 |
 | D | 玩具蛇 | 结果填空 | ★★★ | [P8728](https://www.luogu.com.cn/problem/P8728) | [04-玩具蛇](./04-玩具蛇) | ✅ 已写 |
 | E | 皮亚诺曲线距离 | 编程 | ★★★ | [P8730](https://www.luogu.com.cn/problem/P8730) | [05-皮亚诺曲线距离](./05-皮亚诺曲线距离) | ✅ 已写 |
-| F | 游园安排 | 编程 | ★★★ | [P8736](https://www.luogu.com.cn/problem/P8736) | [06-游园安排](./06-游园安排) | ✅ 已写 |
+| F | 游园安排 | 编程 | ★★★ | [P8736](https://www.luogu.com.cn/problem/P8736) | [06-游园安排](./06-游园安排) | ✅ 已写 · OJ 100% |
 | G | 答疑 | 编程 | ★★★ | [P8732](https://www.luogu.com.cn/problem/P8732) | [07-答疑](./07-答疑) | ✅ 已写 |
 | H | 出租车 | 编程 | ★★★★★ | [P8731](https://www.luogu.com.cn/problem/P8731) | [08-出租车](./08-出租车) | ✅ 已写 |
-| I | 质数行者 | 编程 | ★★★★★ | [P8737](https://www.luogu.com.cn/problem/P8737) | [09-质数行者](./09-质数行者) | ✅ 已写 |
+| I | 质数行者 | 编程 | ★★★★★ | [P8737](https://www.luogu.com.cn/problem/P8737) | [09-质数行者](./09-质数行者) | ✅ 已写 · OJ 100% |
 | J | 本质上升序列 | 结果填空 | ★★★ | [P8728](https://www.luogu.com.cn/problem/P8728) | [10-本质上升序列](./10-本质上升序列) | ✅ 已写 |
