@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 玩具青蛙 | 编程 | ★★ | [P16793](https://www.luogu.com.cn/problem/P16793) | [01-玩具青蛙](./01-玩具青蛙) | ✅ 已写 |
-| B | 生成派生码 | 编程 | ★★★ | [P16794](https://www.luogu.com.cn/problem/P16794) | [02-生成派生码](./02-生成派生码) | ✅ 已写 |
-| C | 奇偶校验排列 | 编程 | ★★ | [P16795](https://www.luogu.com.cn/problem/P16795) | [03-奇偶校验排列](./03-奇偶校验排列) | ✅ 已写 |
-| D | 灯带修补 | 编程 | ★★★ | [P16796](https://www.luogu.com.cn/problem/P16796) | [04-灯带修补](./04-灯带修补) | ✅ 已写 |
-| E | 密码提取 | 编程 | ★★★ | [P16797](https://www.luogu.com.cn/problem/P16797) | [05-密码提取](./05-密码提取) | ✅ 已写 |
-| F | Token 词元 | 编程 | ★★★ | [P16798](https://www.luogu.com.cn/problem/P16798) | [06-Token-词元](./06-Token-词元) | ✅ 已写 |
-| G | 实验数据 | 编程 | ★★★★★ | [P16799](https://www.luogu.com.cn/problem/P16799) | [07-实验数据](./07-实验数据) | ✅ 已写 |
-| H | 方和质数 | 编程 | ★★★ | [P16800](https://www.luogu.com.cn/problem/P16800) | [08-方和质数](./08-方和质数) | ✅ 已写 |
-| I | 货架换签 | 编程 | ★★★★★★ | [P16801](https://www.luogu.com.cn/problem/P16801) | [09-货架换签](./09-货架换签) | ✅ 已写 |
+| A | 玩具青蛙 | 编程 | ★★ | [P16793](https://www.luogu.com.cn/problem/P16793) | [01-玩具青蛙](./01-玩具青蛙) | ✅ 已写 · OJ 100% |
+| B | 生成派生码 | 编程 | ★★★ | [P16794](https://www.luogu.com.cn/problem/P16794) | [02-生成派生码](./02-生成派生码) | ✅ 已写 · OJ 100% |
+| C | 奇偶校验排列 | 编程 | ★★ | [P16795](https://www.luogu.com.cn/problem/P16795) | [03-奇偶校验排列](./03-奇偶校验排列) | ✅ 已写 · OJ 100% |
+| D | 灯带修补 | 编程 | ★★★ | [P16796](https://www.luogu.com.cn/problem/P16796) | [04-灯带修补](./04-灯带修补) | ✅ 已写 · OJ 100% |
+| E | 密码提取 | 编程 | ★★★ | [P16797](https://www.luogu.com.cn/problem/P16797) | [05-密码提取](./05-密码提取) | ✅ 已写 · OJ 100% |
+| F | Token 词元 | 编程 | ★★★ | [P16798](https://www.luogu.com.cn/problem/P16798) | [06-Token-词元](./06-Token-词元) | ✅ 已写 · OJ 100% |
+| G | 实验数据 | 编程 | ★★★★★ | [P16799](https://www.luogu.com.cn/problem/P16799) | [07-实验数据](./07-实验数据) | ✅ 已写 · OJ 100% |
+| H | 方和质数 | 编程 | ★★★ | [P16800](https://www.luogu.com.cn/problem/P16800) | [08-方和质数](./08-方和质数) | ✅ 已写 · OJ 100% |
+| I | 货架换签 | 编程 | ★★★★★★ | [P16801](https://www.luogu.com.cn/problem/P16801) | [09-货架换签](./09-货架换签) | ✅ 已写 · OJ 100% |
 | J | 运动会【疑似错题】 | 编程 | — | [P16802](https://www.luogu.com.cn/problem/P16802) | [10-运动会【疑似错题】](./10-运动会【疑似错题】) | ⚠️ 存疑 |

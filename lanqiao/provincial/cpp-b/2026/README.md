@@ -4,11 +4,11 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 青春常数 | 编程 | ★ | [P16232](https://www.luogu.com.cn/problem/P16232) | [01-青春常数](./01-青春常数) | ✅ 已写 |
-| B | 双碳战略 | 编程 | ★★★★★ | [P16233](https://www.luogu.com.cn/problem/P16233) | [02-双碳战略](./02-双碳战略) | ✅ 已写 |
-| C | 循环右移 | 编程 | ★ | [P16234](https://www.luogu.com.cn/problem/P16234) | [03-循环右移](./03-循环右移) | ✅ 已写 |
-| D | 蓝桥竞技 | 编程 | ★★ | [P16235](https://www.luogu.com.cn/problem/P16235) | [04-蓝桥竞技](./04-蓝桥竞技) | ✅ 已写 |
-| E | LQ 聚合 | 编程 | ★★★ | [P16236](https://www.luogu.com.cn/problem/P16236) | [05-LQ-聚合](./05-LQ-聚合) | ✅ 已写 |
-| F | 应急布线 | 编程 | ★★★ | [P16237](https://www.luogu.com.cn/problem/P16237) | [06-应急布线](./06-应急布线) | ✅ 已写 |
-| G | 理想温度 | 编程 | ★★★ | [P16238](https://www.luogu.com.cn/problem/P16238) | [07-理想温度](./07-理想温度) | ✅ 已写 |
-| H | 足球训练 | 编程 | ★★★★ | [P16239](https://www.luogu.com.cn/problem/P16239) | [08-足球训练](./08-足球训练) | ✅ 已写 |
+| A | 青春常数 | 编程 | ★ | [P16232](https://www.luogu.com.cn/problem/P16232) | [01-青春常数](./01-青春常数) | ✅ 已写 · OJ 100% |
+| B | 双碳战略 | 编程 | ★★★★★ | [P16233](https://www.luogu.com.cn/problem/P16233) | [02-双碳战略](./02-双碳战略) | ✅ 已写 · OJ 100% |
+| C | 循环右移 | 编程 | ★ | [P16234](https://www.luogu.com.cn/problem/P16234) | [03-循环右移](./03-循环右移) | ✅ 已写 · OJ 100% |
+| D | 蓝桥竞技 | 编程 | ★★ | [P16235](https://www.luogu.com.cn/problem/P16235) | [04-蓝桥竞技](./04-蓝桥竞技) | ✅ 已写 · OJ 100% |
+| E | LQ 聚合 | 编程 | ★★★ | [P16236](https://www.luogu.com.cn/problem/P16236) | [05-LQ-聚合](./05-LQ-聚合) | ✅ 已写 · OJ 100% |
+| F | 应急布线 | 编程 | ★★★ | [P16237](https://www.luogu.com.cn/problem/P16237) | [06-应急布线](./06-应急布线) | ✅ 已写 · OJ 100% |
+| G | 理想温度 | 编程 | ★★★ | [P16238](https://www.luogu.com.cn/problem/P16238) | [07-理想温度](./07-理想温度) | ✅ 已写 · OJ 100% |
+| H | 足球训练 | 编程 | ★★★★ | [P16239](https://www.luogu.com.cn/problem/P16239) | [08-足球训练](./08-足球训练) | ✅ 已写 · OJ 100% |

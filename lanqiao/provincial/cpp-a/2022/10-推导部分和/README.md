@@ -110,6 +110,11 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 查询 $[1,5]\Rightarrow pre_5-pre_0=15$；$[1,3]\Rightarrow pre_3-pre_0=15-9=6$；
 $[1,2]\Rightarrow pre_2-pre_0$，而 $pre_2$ 没有出现在任何已知条件中（孤立点），与 $pre_0$ 不在同一块，故 `UNKNOWN`，与输出一致。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `2094` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp`

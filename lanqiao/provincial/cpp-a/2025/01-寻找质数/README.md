@@ -89,6 +89,11 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 
 `python .tmp_lanqiao/check.py lanqiao/provincial/cpp-a/2025` 对本目录报 `NO SAMPLE`（官方无样例，按规范跳过），编译无错。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `20557` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp`

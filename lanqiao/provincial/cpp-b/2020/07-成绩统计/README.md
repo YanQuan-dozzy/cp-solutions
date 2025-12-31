@@ -92,6 +92,11 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 手算：$5/7=71.428\ldots\%\to71\%$，$3/7=42.857\ldots\%\to43\%$，与样例一致。
 官方样例 1/1 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2020` 实测）。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `502` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp` —— 一趟扫描 + 百分比四舍五入

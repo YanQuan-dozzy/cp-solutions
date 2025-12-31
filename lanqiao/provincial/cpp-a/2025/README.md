@@ -4,11 +4,11 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 寻找质数 | 编程 | ★ | [P12138](https://www.luogu.com.cn/problem/P12138) | [01-寻找质数](./01-寻找质数) | ✅ 已写 |
-| B | 黑白棋 | 编程 | ★★ | [P12139](https://www.luogu.com.cn/problem/P12139) | [02-黑白棋](./02-黑白棋) | ✅ 已写 |
-| C | 抽奖 | 编程 | ★★ | [P12140](https://www.luogu.com.cn/problem/P12140) | [03-抽奖](./03-抽奖) | ✅ 已写 |
-| D | 红黑树 | 编程 | ★★ | [P12141](https://www.luogu.com.cn/problem/P12141) | [04-红黑树](./04-红黑树) | ✅ 已写 |
-| E | 黑客 | 编程 | ★★★★ | [P12142](https://www.luogu.com.cn/problem/P12142) | [05-黑客](./05-黑客) | ✅ 已写 |
-| F | 好串的数目 | 编程 | ★★★ | [P12143](https://www.luogu.com.cn/problem/P12143) | [06-好串的数目](./06-好串的数目) | ✅ 已写 |
-| G | 地雷阵 | 编程 | ★★★★ | [P12144](https://www.luogu.com.cn/problem/P12144) | [07-地雷阵](./07-地雷阵) | ✅ 已写 |
-| H | 扫地机器人 | 编程 | ★★★★★ | [P12145](https://www.luogu.com.cn/problem/P12145) | [08-扫地机器人](./08-扫地机器人) | ✅ 已写 |
+| A | 寻找质数 | 编程 | ★ | [P12138](https://www.luogu.com.cn/problem/P12138) | [01-寻找质数](./01-寻找质数) | ✅ 已写 · OJ 100% |
+| B | 黑白棋 | 编程 | ★★ | [P12139](https://www.luogu.com.cn/problem/P12139) | [02-黑白棋](./02-黑白棋) | ✅ 已写 · OJ 100% |
+| C | 抽奖 | 编程 | ★★ | [P12140](https://www.luogu.com.cn/problem/P12140) | [03-抽奖](./03-抽奖) | ✅ 已写 · OJ 100% |
+| D | 红黑树 | 编程 | ★★ | [P12141](https://www.luogu.com.cn/problem/P12141) | [04-红黑树](./04-红黑树) | ✅ 已写 · OJ 100% |
+| E | 黑客 | 编程 | ★★★★ | [P12142](https://www.luogu.com.cn/problem/P12142) | [05-黑客](./05-黑客) | ✅ 已写 · OJ 100% |
+| F | 好串的数目 | 编程 | ★★★ | [P12143](https://www.luogu.com.cn/problem/P12143) | [06-好串的数目](./06-好串的数目) | ✅ 已写 · OJ 100% |
+| G | 地雷阵 | 编程 | ★★★★ | [P12144](https://www.luogu.com.cn/problem/P12144) | [07-地雷阵](./07-地雷阵) | ✅ 已写 · OJ 100% |
+| H | 扫地机器人 | 编程 | ★★★★★ | [P12145](https://www.luogu.com.cn/problem/P12145) | [08-扫地机器人](./08-扫地机器人) | ✅ 已写 · OJ 100% |

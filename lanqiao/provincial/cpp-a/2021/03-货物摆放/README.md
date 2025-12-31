@@ -75,6 +75,11 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 用题面的小例子自检：同一份代码算 $n=4$ 得 $6$，与题面列举的 $1\times1\times4$、$1\times2\times2$、$1\times4\times1$、
 $2\times1\times2$、$2\times2\times1$、$4\times1\times1$ 共 6 种一致。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `1463` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp` —— 约数双枚举，直接输出本题答案

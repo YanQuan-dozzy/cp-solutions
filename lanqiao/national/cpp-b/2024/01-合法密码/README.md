@@ -55,6 +55,11 @@ kfdhtshmrw4nxg#f44ehlbn33ccto#mwfn2waebry#3qd1ubwyhcyuavuajb#vyecsycuzsmwp31ipza
 
 两条路径结果均为 **400**；本地编译运行 `sol.cpp` 输出 `400`。公开题解（博客园同卷题解）答案同为 400，交叉印证一致。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `20124` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp`（本题无 samples）

@@ -69,6 +69,11 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 
 `python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2026` 对本目录报 `NO SAMPLE`（填空题无输入，脚本按通过计）。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `21647` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp` —— 按 $(N+1)/2$ 输出答案 1013101260121012

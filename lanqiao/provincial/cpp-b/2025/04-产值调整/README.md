@@ -97,6 +97,11 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 
 `python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2025` 中本目录报 `cpp` 通过。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `20538` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp`

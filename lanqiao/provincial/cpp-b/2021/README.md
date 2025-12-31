@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 空间 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [01-空间](./01-空间) | ✅ 已写 |
-| B | 卡片 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [02-卡片](./02-卡片) | ✅ 已写 |
-| C | 直线 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [03-直线](./03-直线) | ✅ 已写 |
-| D | 货物摆放 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [04-货物摆放](./04-货物摆放) | ✅ 已写 |
-| E | 路径 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [05-路径](./05-路径) | ✅ 已写 |
-| F | 时间显示 | 编程 | ★★ | [P8748](https://www.luogu.com.cn/problem/P8748) | [06-时间显示](./06-时间显示) | ✅ 已写 |
-| G | 砝码称重 | 编程 | ★★ | [P8742](https://www.luogu.com.cn/problem/P8742) | [07-砝码称重](./07-砝码称重) | ✅ 已写 |
-| H | 杨辉三角形 | 编程 | ★★★ | [P8749](https://www.luogu.com.cn/problem/P8749) | [08-杨辉三角形](./08-杨辉三角形) | ✅ 已写 |
-| I | 双向排序 | 编程 | ★★★★★★ | [P8747](https://www.luogu.com.cn/problem/P8747) | [09-双向排序](./09-双向排序) | ✅ 已写 |
-| J | 括号序列 | 编程 | ★★★★★ | [P8745](https://www.luogu.com.cn/problem/P8745) | [10-括号序列](./10-括号序列) | ✅ 已写 |
+| A | 空间 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [01-空间](./01-空间) | ✅ 已写 · OJ 100% |
+| B | 卡片 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [02-卡片](./02-卡片) | ✅ 已写 · OJ 100% |
+| C | 直线 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [03-直线](./03-直线) | ✅ 已写 · OJ 100% |
+| D | 货物摆放 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [04-货物摆放](./04-货物摆放) | ✅ 已写 · OJ 100% |
+| E | 路径 | 结果填空 | ★★★★ | [P8741](https://www.luogu.com.cn/problem/P8741) | [05-路径](./05-路径) | ✅ 已写 · OJ 100% |
+| F | 时间显示 | 编程 | ★★ | [P8748](https://www.luogu.com.cn/problem/P8748) | [06-时间显示](./06-时间显示) | ✅ 已写 · OJ 100% |
+| G | 砝码称重 | 编程 | ★★ | [P8742](https://www.luogu.com.cn/problem/P8742) | [07-砝码称重](./07-砝码称重) | ✅ 已写 · OJ 100% |
+| H | 杨辉三角形 | 编程 | ★★★ | [P8749](https://www.luogu.com.cn/problem/P8749) | [08-杨辉三角形](./08-杨辉三角形) | ✅ 已写 · OJ 100% |
+| I | 双向排序 | 编程 | ★★★★★★ | [P8747](https://www.luogu.com.cn/problem/P8747) | [09-双向排序](./09-双向排序) | ✅ 已写 · OJ 100% |
+| J | 括号序列 | 编程 | ★★★★★ | [P8745](https://www.luogu.com.cn/problem/P8745) | [10-括号序列](./10-括号序列) | ✅ 已写 · OJ 100% |

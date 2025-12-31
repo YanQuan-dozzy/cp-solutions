@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 圆上的连线 | 编程 | ★★★ | [P10413](https://www.luogu.com.cn/problem/P10413) | [01-圆上的连线](./01-圆上的连线) | ✅ 已写 |
-| B | 2023次方 | 编程 | ★★★★ | [P10414](https://www.luogu.com.cn/problem/P10414) | [02-2023次方](./02-2023次方) | ✅ 已写 |
-| C | 切割 | 编程 | ★★ | [P10415](https://www.luogu.com.cn/problem/P10415) | [03-切割](./03-切割) | ✅ 已写 |
-| D | XYZ | 编程 | ★★★ | [P10416](https://www.luogu.com.cn/problem/P10416) | [04-XYZ](./04-XYZ) | ✅ 已写 |
-| E | 第K小的和 | 编程 | ★★★ | [P10417](https://www.luogu.com.cn/problem/P10417) | [05-第K小的和](./05-第K小的和) | ✅ 已写 |
-| F | 相连的边 | 编程 | ★★★★ | [P10418](https://www.luogu.com.cn/problem/P10418) | [06-相连的边](./06-相连的边) | ✅ 已写 |
-| G | 01游戏 | 编程 | ★★★★ | [P10419](https://www.luogu.com.cn/problem/P10419) | [07-01游戏](./07-01游戏) | ✅ 已写 |
-| H | 子串 | 编程 | ★★★★★★★ | [P10420](https://www.luogu.com.cn/problem/P10420) | [08-子串](./08-子串) | ✅ 已写 |
+| A | 圆上的连线 | 编程 | ★★★ | [P10413](https://www.luogu.com.cn/problem/P10413) | [01-圆上的连线](./01-圆上的连线) | ✅ 已写 · OJ 100% |
+| B | 2023次方 | 编程 | ★★★★ | [P10414](https://www.luogu.com.cn/problem/P10414) | [02-2023次方](./02-2023次方) | ✅ 已写 · OJ 100% |
+| C | 切割 | 编程 | ★★ | [P10415](https://www.luogu.com.cn/problem/P10415) | [03-切割](./03-切割) | ✅ 已写 · OJ 100% |
+| D | XYZ | 编程 | ★★★ | [P10416](https://www.luogu.com.cn/problem/P10416) | [04-XYZ](./04-XYZ) | ✅ 已写 · OJ 100% |
+| E | 第K小的和 | 编程 | ★★★ | [P10417](https://www.luogu.com.cn/problem/P10417) | [05-第K小的和](./05-第K小的和) | ✅ 已写 · OJ 100% |
+| F | 相连的边 | 编程 | ★★★★ | [P10418](https://www.luogu.com.cn/problem/P10418) | [06-相连的边](./06-相连的边) | ✅ 已写 · OJ 100% |
+| G | 01游戏 | 编程 | ★★★★ | [P10419](https://www.luogu.com.cn/problem/P10419) | [07-01游戏](./07-01游戏) | ✅ 已写 · OJ 100% |
+| H | 子串 | 编程 | ★★★★★★★ | [P10420](https://www.luogu.com.cn/problem/P10420) | [08-子串](./08-子串) | ✅ 已写 · OJ 100% |
 | I | 树上的路径 | 编程 | ★★★★★★ | [P10421](https://www.luogu.com.cn/problem/P10421) | [09-树上的路径](./09-树上的路径) | ✅ 已写 · OJ 100% |
-| J | 迷宫探险 | 编程 | ★★★★★ | [P10422](https://www.luogu.com.cn/problem/P10422) | [10-迷宫探险](./10-迷宫探险) | ✅ 已写 |
+| J | 迷宫探险 | 编程 | ★★★★★ | [P10422](https://www.luogu.com.cn/problem/P10422) | [10-迷宫探险](./10-迷宫探险) | ✅ 已写 · OJ 100% |

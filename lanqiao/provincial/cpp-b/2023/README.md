@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 日期统计 | 结果填空 | ★★ | [P9239](https://www.luogu.com.cn/problem/P9239) | [01-日期统计](./01-日期统计) | ✅ 已写 |
-| B | 01串的熵 | 结果填空 | ★★ | [P9239](https://www.luogu.com.cn/problem/P9239) | [02-01串的熵](./02-01串的熵) | ✅ 已写 |
-| C | 冶炼金属 | 编程 | ★★ | [P9240](https://www.luogu.com.cn/problem/P9240) | [03-冶炼金属](./03-冶炼金属) | ✅ 已写 |
-| D | 飞机降落 | 编程 | ★★★ | [P9241](https://www.luogu.com.cn/problem/P9241) | [04-飞机降落](./04-飞机降落) | ✅ 已写 |
-| E | 接龙数列 | 编程 | ★★★ | [P9242](https://www.luogu.com.cn/problem/P9242) | [05-接龙数列](./05-接龙数列) | ✅ 已写 |
-| F | 岛屿个数 | 编程 | ★★★ | [P9243](https://www.luogu.com.cn/problem/P9243) | [06-岛屿个数](./06-岛屿个数) | ✅ 已写 |
-| G | 子串简写 | 编程 | ★★ | [P9244](https://www.luogu.com.cn/problem/P9244) | [07-子串简写](./07-子串简写) | ✅ 已写 |
-| H | 整数删除 | 编程 | ★★★★ | [P12085](https://www.luogu.com.cn/problem/P12085) | [08-整数删除](./08-整数删除) | ✅ 已写 |
-| I | 景区导游 | 编程 | ★★★★ | [P9245](https://www.luogu.com.cn/problem/P9245) | [09-景区导游](./09-景区导游) | ✅ 已写 |
-| J | 砍树 | 编程 | ★★★★ | [P9246](https://www.luogu.com.cn/problem/P9246) | [10-砍树](./10-砍树) | ✅ 已写 |
+| A | 日期统计 | 结果填空 | ★★ | [P9239](https://www.luogu.com.cn/problem/P9239) | [01-日期统计](./01-日期统计) | ✅ 已写 · OJ 100% |
+| B | 01串的熵 | 结果填空 | ★★ | [P9239](https://www.luogu.com.cn/problem/P9239) | [02-01串的熵](./02-01串的熵) | ✅ 已写 · OJ 100% |
+| C | 冶炼金属 | 编程 | ★★ | [P9240](https://www.luogu.com.cn/problem/P9240) | [03-冶炼金属](./03-冶炼金属) | ✅ 已写 · OJ 100% |
+| D | 飞机降落 | 编程 | ★★★ | [P9241](https://www.luogu.com.cn/problem/P9241) | [04-飞机降落](./04-飞机降落) | ✅ 已写 · OJ 100% |
+| E | 接龙数列 | 编程 | ★★★ | [P9242](https://www.luogu.com.cn/problem/P9242) | [05-接龙数列](./05-接龙数列) | ✅ 已写 · OJ 100% |
+| F | 岛屿个数 | 编程 | ★★★ | [P9243](https://www.luogu.com.cn/problem/P9243) | [06-岛屿个数](./06-岛屿个数) | ✅ 已写 · OJ 100% |
+| G | 子串简写 | 编程 | ★★ | [P9244](https://www.luogu.com.cn/problem/P9244) | [07-子串简写](./07-子串简写) | ✅ 已写 · OJ 100% |
+| H | 整数删除 | 编程 | ★★★★ | [P12085](https://www.luogu.com.cn/problem/P12085) | [08-整数删除](./08-整数删除) | ✅ 已写 · OJ 100% |
+| I | 景区导游 | 编程 | ★★★★ | [P9245](https://www.luogu.com.cn/problem/P9245) | [09-景区导游](./09-景区导游) | ✅ 已写 · OJ 100% |
+| J | 砍树 | 编程 | ★★★★ | [P9246](https://www.luogu.com.cn/problem/P9246) | [10-砍树](./10-砍树) | ✅ 已写 · OJ 100% |

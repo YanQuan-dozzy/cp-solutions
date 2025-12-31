@@ -149,6 +149,11 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 
 官方样例 2/2 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2020` 实测）。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `348` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp` —— 枚举年份反推月日 + 合法性校验

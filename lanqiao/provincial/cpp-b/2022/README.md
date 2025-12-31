@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 九进制转十进制 | 结果填空 | ★★ | [P8771](https://www.luogu.com.cn/problem/P8771) | [01-九进制转十进制](./01-九进制转十进制) | ✅ 已写 |
-| B | 顺子日期 | 结果填空 | ★★ | [P8771](https://www.luogu.com.cn/problem/P8771) | [02-顺子日期](./02-顺子日期) | ✅ 已写 |
-| C | 刷题统计 | 编程 | ★ | [P8780](https://www.luogu.com.cn/problem/P8780) | [03-刷题统计](./03-刷题统计) | ✅ 已写 |
-| D | 修剪灌木 | 编程 | ★★ | [P8781](https://www.luogu.com.cn/problem/P8781) | [04-修剪灌木](./04-修剪灌木) | ✅ 已写 |
-| E | X 进制减法 | 编程 | ★★★ | [P8782](https://www.luogu.com.cn/problem/P8782) | [05-X-进制减法](./05-X-进制减法) | ✅ 已写 |
-| F | 统计子矩阵 | 编程 | ★★★ | [P8783](https://www.luogu.com.cn/problem/P8783) | [06-统计子矩阵](./06-统计子矩阵) | ✅ 已写 |
-| G | 积木画 | 编程 | ★★★ | [P8784](https://www.luogu.com.cn/problem/P8784) | [07-积木画](./07-积木画) | ✅ 已写 |
-| H | 扫雷 | 编程 | ★★★ | [P8785](https://www.luogu.com.cn/problem/P8785) | [08-扫雷](./08-扫雷) | ✅ 已写 |
-| I | 李白打酒加强版 | 编程 | ★★★ | [P8786](https://www.luogu.com.cn/problem/P8786) | [09-李白打酒加强版](./09-李白打酒加强版) | ✅ 已写 |
-| J | 砍竹子 | 编程 | ★★★ | [P8787](https://www.luogu.com.cn/problem/P8787) | [10-砍竹子](./10-砍竹子) | ✅ 已写 |
+| A | 九进制转十进制 | 结果填空 | ★★ | [P8771](https://www.luogu.com.cn/problem/P8771) | [01-九进制转十进制](./01-九进制转十进制) | ✅ 已写 · OJ 100% |
+| B | 顺子日期 | 结果填空 | ★★ | [P8771](https://www.luogu.com.cn/problem/P8771) | [02-顺子日期](./02-顺子日期) | ✅ 已写 · OJ 100% |
+| C | 刷题统计 | 编程 | ★ | [P8780](https://www.luogu.com.cn/problem/P8780) | [03-刷题统计](./03-刷题统计) | ✅ 已写 · OJ 100% |
+| D | 修剪灌木 | 编程 | ★★ | [P8781](https://www.luogu.com.cn/problem/P8781) | [04-修剪灌木](./04-修剪灌木) | ✅ 已写 · OJ 100% |
+| E | X 进制减法 | 编程 | ★★★ | [P8782](https://www.luogu.com.cn/problem/P8782) | [05-X-进制减法](./05-X-进制减法) | ✅ 已写 · OJ 100% |
+| F | 统计子矩阵 | 编程 | ★★★ | [P8783](https://www.luogu.com.cn/problem/P8783) | [06-统计子矩阵](./06-统计子矩阵) | ✅ 已写 · OJ 100% |
+| G | 积木画 | 编程 | ★★★ | [P8784](https://www.luogu.com.cn/problem/P8784) | [07-积木画](./07-积木画) | ✅ 已写 · OJ 100% |
+| H | 扫雷 | 编程 | ★★★ | [P8785](https://www.luogu.com.cn/problem/P8785) | [08-扫雷](./08-扫雷) | ✅ 已写 · OJ 100% |
+| I | 李白打酒加强版 | 编程 | ★★★ | [P8786](https://www.luogu.com.cn/problem/P8786) | [09-李白打酒加强版](./09-李白打酒加强版) | ✅ 已写 · OJ 100% |
+| J | 砍竹子 | 编程 | ★★★ | [P8787](https://www.luogu.com.cn/problem/P8787) | [10-砍竹子](./10-砍竹子) | ✅ 已写 · OJ 100% |

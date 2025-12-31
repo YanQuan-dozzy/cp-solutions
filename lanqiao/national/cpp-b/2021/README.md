@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 带宽 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [01-带宽](./01-带宽) | ✅ 已写 |
-| B | 纯质数 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [02-纯质数](./02-纯质数) | ✅ 已写 |
-| C | 完全日期 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [03-完全日期](./03-完全日期) | ✅ 已写 |
-| D | 最小权值 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [04-最小权值](./04-最小权值) | ✅ 已写 |
-| E | 大写 | 编程 | ★ | [P8761](https://www.luogu.com.cn/problem/P8761) | [05-大写](./05-大写) | ✅ 已写 |
-| F | 123 | 编程 | ★★★ | [P8762](https://www.luogu.com.cn/problem/P8762) | [06-123](./06-123) | ✅ 已写 |
-| G | 异或变换 | 编程 | ★★★★ | [P8763](https://www.luogu.com.cn/problem/P8763) | [07-异或变换](./07-异或变换) | ✅ 已写 |
-| H | 二进制问题 | 编程 | ★★★★ | [P8764](https://www.luogu.com.cn/problem/P8764) | [08-二进制问题](./08-二进制问题) | ✅ 已写 |
-| I | 翻转括号序列 | 编程 | ★★★★★ | [P8765](https://www.luogu.com.cn/problem/P8765) | [09-翻转括号序列](./09-翻转括号序列) | ✅ 已写 |
-| J | 异或三角 | 编程 | ★★★★★ | [P8766](https://www.luogu.com.cn/problem/P8766) | [10-异或三角](./10-异或三角) | ✅ 已写 |
+| A | 带宽 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [01-带宽](./01-带宽) | ✅ 已写 · OJ 100% |
+| B | 纯质数 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [02-纯质数](./02-纯质数) | ✅ 已写 · OJ 100% |
+| C | 完全日期 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [03-完全日期](./03-完全日期) | ✅ 已写 · OJ 100% |
+| D | 最小权值 | 结果填空 | ★★★ | [P8759](https://www.luogu.com.cn/problem/P8759) | [04-最小权值](./04-最小权值) | ✅ 已写 · OJ 100% |
+| E | 大写 | 编程 | ★ | [P8761](https://www.luogu.com.cn/problem/P8761) | [05-大写](./05-大写) | ✅ 已写 · OJ 100% |
+| F | 123 | 编程 | ★★★ | [P8762](https://www.luogu.com.cn/problem/P8762) | [06-123](./06-123) | ✅ 已写 · OJ 100% |
+| G | 异或变换 | 编程 | ★★★★ | [P8763](https://www.luogu.com.cn/problem/P8763) | [07-异或变换](./07-异或变换) | ✅ 已写 · OJ 100% |
+| H | 二进制问题 | 编程 | ★★★★ | [P8764](https://www.luogu.com.cn/problem/P8764) | [08-二进制问题](./08-二进制问题) | ✅ 已写 · OJ 100% |
+| I | 翻转括号序列 | 编程 | ★★★★★ | [P8765](https://www.luogu.com.cn/problem/P8765) | [09-翻转括号序列](./09-翻转括号序列) | ✅ 已写 · OJ 100% |
+| J | 异或三角 | 编程 | ★★★★★ | [P8766](https://www.luogu.com.cn/problem/P8766) | [10-异或三角](./10-异或三角) | ✅ 已写 · OJ 100% |

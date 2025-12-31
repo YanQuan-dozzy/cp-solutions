@@ -81,6 +81,11 @@ n:      1  2  3  4  5  6  7  8
 
 `python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2025` 中本目录报 `NO SAMPLE`（无样例数据，判为通过）。
 
+## OJ 实测
+
+- 蓝桥云课 OJ：**100% 通过**
+- 实测对象：题号 `20550` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
+
 ## 文件
 
 - `sol.cpp`

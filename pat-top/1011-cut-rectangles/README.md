@@ -119,6 +119,6 @@ sol.cpp              题解（C++17）
 sol.c                C11 实现（枚举 8 种变换 × 一条反向贴合边，暴力判定）
 sol.py               Python 3 实现（同算法的纯枚举，规模 ≤ 20 足够）
 gen.cpp              正例/反例生成器
-samples/official1.in    官方样例 8 组
+samples/official1.in    官方样例（1 个文件含 8 个用例）
 samples/official1.out   YES NO YES YES YES YES NO YES
 ```

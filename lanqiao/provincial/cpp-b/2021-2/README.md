@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 求余 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [01-求余](./01-求余) | ✅ 已写 |
-| B | 双阶乘 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [02-双阶乘](./02-双阶乘) | ✅ 已写 |
-| C | 格点 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [03-格点](./03-格点) | ✅ 已写 |
-| D | 整数分解 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [04-整数分解](./04-整数分解) | ✅ 已写 |
-| E | 城邦 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [05-城邦](./05-城邦) | ✅ 已写 |
-| F | 特殊年份 | 编程 | ★ | [P8752](https://www.luogu.com.cn/problem/P8752) | [06-特殊年份](./06-特殊年份) | ✅ 已写 |
-| G | 小平方 | 编程 | ★ | [P8753](https://www.luogu.com.cn/problem/P8753) | [07-小平方](./07-小平方) | ✅ 已写 |
-| H | 完全平方数 | 编程 | ★★ | [P8754](https://www.luogu.com.cn/problem/P8754) | [08-完全平方数](./08-完全平方数) | ✅ 已写 |
+| A | 求余 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [01-求余](./01-求余) | ✅ 已写 · OJ 100% |
+| B | 双阶乘 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [02-双阶乘](./02-双阶乘) | ✅ 已写 · OJ 100% |
+| C | 格点 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [03-格点](./03-格点) | ✅ 已写 · OJ 100% |
+| D | 整数分解 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [04-整数分解](./04-整数分解) | ✅ 已写 · OJ 100% |
+| E | 城邦 | 结果填空 | ★★★ | [P8751](https://www.luogu.com.cn/problem/P8751) | [05-城邦](./05-城邦) | ✅ 已写 · OJ 100% |
+| F | 特殊年份 | 编程 | ★ | [P8752](https://www.luogu.com.cn/problem/P8752) | [06-特殊年份](./06-特殊年份) | ✅ 已写 · OJ 100% |
+| G | 小平方 | 编程 | ★ | [P8753](https://www.luogu.com.cn/problem/P8753) | [07-小平方](./07-小平方) | ✅ 已写 · OJ 100% |
+| H | 完全平方数 | 编程 | ★★ | [P8754](https://www.luogu.com.cn/problem/P8754) | [08-完全平方数](./08-完全平方数) | ✅ 已写 · OJ 100% |
 | I | 负载均衡 | 编程 | ★★★ | [P8755](https://www.luogu.com.cn/problem/P8755) | [09-负载均衡](./09-负载均衡) | ✅ 已写 |
 | J | 国际象棋 | 编程 | ★★★★★ | [P8756](https://www.luogu.com.cn/problem/P8756) | [10-国际象棋](./10-国际象棋) | ✅ 已写 |

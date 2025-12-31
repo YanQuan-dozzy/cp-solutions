@@ -4,13 +4,13 @@
 
 | # | 题目 | 题型 | 难度 | 洛谷 | 目录 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 下一次相遇 | 编程 | ★ | [P10575](https://www.luogu.com.cn/problem/P10575) | [01-下一次相遇](./01-下一次相遇) | ✅ 已写 |
+| A | 下一次相遇 | 编程 | ★ | [P10575](https://www.luogu.com.cn/problem/P10575) | [01-下一次相遇](./01-下一次相遇) | ✅ 已写 · OJ 100% |
 | B | 儿童节快乐 | 编程 | ★★ | [P10576](https://www.luogu.com.cn/problem/P10576) | [02-儿童节快乐](./02-儿童节快乐) | ✅ 已写 · OJ 0% 待攻克 |
-| C | 兔子集结 | 编程 | ★★★ | [P10577](https://www.luogu.com.cn/problem/P10577) | [03-兔子集结](./03-兔子集结) | ✅ 已写 |
-| D | 旋转九宫格 | 编程 | ★★★ | [P10578](https://www.luogu.com.cn/problem/P10578) | [04-旋转九宫格](./04-旋转九宫格) | ✅ 已写 |
-| E | 最长子段 | 编程 | ★★★ | [P10579](https://www.luogu.com.cn/problem/P10579) | [05-最长子段](./05-最长子段) | ✅ 已写 |
-| F | gcd与lcm | 编程 | ★★★★ | [P10580](https://www.luogu.com.cn/problem/P10580) | [06-gcd与lcm](./06-gcd与lcm) | ✅ 已写 |
-| G | 重复的串 | 编程 | ★★★★★★ | [P10581](https://www.luogu.com.cn/problem/P10581) | [07-重复的串](./07-重复的串) | ✅ 已写 |
-| H | 最强策略家 | 编程 | ★★★★ | [P10582](https://www.luogu.com.cn/problem/P10582) | [08-最强策略家](./08-最强策略家) | ✅ 已写 |
-| I | 异或路径 | 编程 | ★★★★★★★ | [P10583](https://www.luogu.com.cn/problem/P10583) | [09-异或路径](./09-异或路径) | ✅ 已写 |
+| C | 兔子集结 | 编程 | ★★★ | [P10577](https://www.luogu.com.cn/problem/P10577) | [03-兔子集结](./03-兔子集结) | ✅ 已写 · OJ 100% |
+| D | 旋转九宫格 | 编程 | ★★★ | [P10578](https://www.luogu.com.cn/problem/P10578) | [04-旋转九宫格](./04-旋转九宫格) | ✅ 已写 · OJ 100% |
+| E | 最长子段 | 编程 | ★★★ | [P10579](https://www.luogu.com.cn/problem/P10579) | [05-最长子段](./05-最长子段) | ✅ 已写 · OJ 100% |
+| F | gcd与lcm | 编程 | ★★★★ | [P10580](https://www.luogu.com.cn/problem/P10580) | [06-gcd与lcm](./06-gcd与lcm) | ✅ 已写 · OJ 100% |
+| G | 重复的串 | 编程 | ★★★★★★ | [P10581](https://www.luogu.com.cn/problem/P10581) | [07-重复的串](./07-重复的串) | ✅ 已写 · OJ 100% |
+| H | 最强策略家 | 编程 | ★★★★ | [P10582](https://www.luogu.com.cn/problem/P10582) | [08-最强策略家](./08-最强策略家) | ✅ 已写 · OJ 100% |
+| I | 异或路径 | 编程 | ★★★★★★★ | [P10583](https://www.luogu.com.cn/problem/P10583) | [09-异或路径](./09-异或路径) | ✅ 已写 · OJ 100% |
 | J | 数学题 | 编程 | ★★★★★★★ | [P10584](https://www.luogu.com.cn/problem/P10584) | [10-数学题](./10-数学题) | ✅ 已写 · OJ 85% 待攻克 |
