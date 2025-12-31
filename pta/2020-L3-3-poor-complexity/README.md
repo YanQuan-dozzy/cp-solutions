@@ -4,8 +4,8 @@
 | --- | --- |
 | 来源 | PTA 2020 团体程序设计天梯赛 L3 压轴题 |
 | 考点 | 期望的线性性、容斥、本质不同子串、状态压缩 DP |
-| 代码 | `sol.cpp`（正解）、`brute_subset.cpp`（用户原始子集枚举版）、`brute_full.cpp`（完全穷举） |
-| 复杂度 | O(Σ_z |occ(z)|² · #states)，n = 100 最坏 < 0.4 s |
+| 代码 | `sol.cpp`（官方 DP 正解）、`sol_opt.cpp`（优化版 C++17）、`sol_opt.c`（C11 对照）、`sol_opt.rs`（Rust 对照）、`brute_subset.cpp`（用户原始子集枚举版）、`brute_full.cpp`（完全穷举） |
+| 复杂度 | 官方 DP O(Σ_z |occ(z)|² · #states)，n = 100 最坏 < 0.4 s；优化版 n = 100 极限约 0.10~0.11 s |
 
 ## 题意
 
@@ -50,17 +50,50 @@
    `unordered_map` 的引用会失效，必须重新索引（这是一个真实的段错误来源）；
 3. 组合数的符号与幂次直接用 `m^{-Δcov} · m^{-merged}` 表示，全程模意义下无除法。
 
+### 优化版 `sol_opt.*`
+
+保持同一套容斥公式，把瓶颈从"每组重新建自动机 + 哈希 DP"改成：
+
+1. **按窗口长度分组**：长度为 k 的窗口排序后按内容分组；只出现一次的窗口对答案
+   固定贡献 `m^n`，直接跳过。
+2. **状态自动机复用**：`to[d][state]` 按 k 在多个测试点之间共享，`d ≥ k` 时状态不变。
+3. **不重叠转移前缀和**：`d ≥ k` 时转移权值只和起点有关，按 j 递增维护前缀和，
+   从 O(t²·S) 降到 O(t·S)。
+4. **幂次连乘抵消**：沿一条路径
+   `∏ m^{-merged} = m^{-(k - 最终等价类数)}`，DP 内层不再乘 `invpow[merged]`，
+   最后按最终状态修正一次。
+5. **固定 DP 数组**：`dp / seen / active` 用定长数组 + epoch 标记，避免每组清空
+   哈希表；状态编号用 `unsigned short`。
+
+n = 100 时实际可达状态最多 321 个，因此 `MAXST = 336`。C/Rust 版与 C++ 版使用
+同一套状态转移和 DP 顺序。
+
+## 编译
+
+```bash
+g++ -O2 -std=c++17 -o sol_opt sol_opt.cpp
+gcc -O2 -std=c11 -o sol_opt_c sol_opt.c
+rustc -O sol_opt.rs -o sol_opt_rs
+```
+
 ## 验证
 
 * 官方样例 4/4；
 * 300 组与"枚举全部 m^n 个 y、set 去重"的完全穷举对拍；
 * 200 组与原 `brute_subset.cpp`（2^t 容斥，n ≤ 22）对拍；
-* n = 100 的最坏数据（5 组，含 de Bruijn 序列）均 ≤ 0.35 s（时限 8 s）。
+* n = 100 的最坏数据（5 组，含 de Bruijn 序列）均 ≤ 0.35 s（时限 8 s）；
+* 优化版 C++/C/Rust 均通过官方样例；
+* 优化版在 105 组随机小数据（n ≤ 7，m ≤ 3）上与完全穷举对拍；
+* 5 组 n = 100 全 1 极限数据：C++/C 约 0.10 s，Rust 约 0.11 s；
+* 优化版 C 实现额外通过 ASan/UBSan。
 
 ## 文件
 
 ```
-sol.cpp               正解（官解 DP + interning + 转移缓存）
+sol.cpp               官方 DP 正解（interning + 转移缓存）
+sol_opt.cpp           优化版 C++17（自动机复用 + 前缀和 + 幂次抵消）
+sol_opt.c             优化版 C11 对照
+sol_opt.rs            优化版 Rust 对照
 brute_subset.cpp      原始子集枚举版（TLE 基线，便于对照）
 brute_full.cpp        完全穷举版（枚举 m^n 个 y，n 很小时用）
 samples/sample.in     官方样例（4 组）
