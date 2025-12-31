@@ -1,0 +1,72 @@
+# 1010 Lehmer Code · Lehmer 码
+
+| 项目 | 内容 |
+| --- | --- |
+| 题集 | PAT (Top Level) Practice |
+| 题号 | 1010 Lehmer Code（35 分） |
+| 考点 | 树状数组、离散化 |
+| 代码 | `sol.cpp` |
+| 复杂度 | O(n log n) |
+
+## 题面
+
+> 官方入口：<https://pintia.cn/problem-sets/994805148990160896>（题号 1010，作者 LIU, Yaoting；400 ms / 64 MB）
+> 原文为英文，此处照录；题面版权归 PTA 及出题人所有。
+
+### 题目描述
+
+According to Wikipedia: "In mathematics and in particular in combinatorics, the **Lehmer code** is a
+particular way to encode each possible permutation of a sequence of numbers." To be more specific,
+for a given permutation of items {A₁, A₂, …, A_N}, Lehmer code is a sequence of numbers {L₁, L₂, …, L_N}
+such that L_i is the total number of items from A_i to A_N which are less than A_i. For example, given
+{ 24, 35, 12, 1, 56, 23 }, the second Lehmer code is 3 since from 35 to 23 there are three items,
+{ 12, 1, 23 }, less than the second item, 35.
+
+### 输入格式
+
+Each input file contains one test case. For each case, the first line gives a positive integer N.
+Then N distinct numbers are given in the next line.
+
+> 注：镜像页把 N 的上限吃掉了，按题解实现的数据规模为 N ≤ 10⁵。
+
+### 输出格式
+
+For each test case, output in a line the corresponding Lehmer code. The numbers must be separated by
+exactly one space, and there must be no extra space at the beginning or the end of the line.
+
+### 样例
+
+```
+输入：
+6
+24 35 12 1 56 23
+
+输出：3 3 1 0 1 0
+```
+
+## 题意
+
+给定长度为 n 的序列（数值可能很大），对每个 i 输出 `L_i`：
+从 `a_i` 到 `a_n` 中小于 `a_i` 的元素个数，即"右边比它小的数的个数"。
+这组数就是排列的 Lehmer 码。
+
+## 思路
+
+从右往左扫描，用树状数组维护已经出现（即在 i 右侧）的元素名次：
+
+* 离散化把任意值域压到 `1..n`；
+* 对每个 `a_i`，查询名次严格小于它的已插入元素个数 → `L_i`；
+* 再把 `a_i` 插入树状数组。
+
+## 验证
+
+* 样例 `3 1 4 2 5` → `2 0 1 0 0`；
+* 与 O(n²) 双重循环在随机数据上对拍一致。
+
+## 文件
+
+```
+sol.cpp       树状数组 + 离散化
+samples/sample1.in / .out   自测样例：5 个数 → 2 0 1 0 0
+samples/official1.in / .out 官方样例：6 个数 → 3 3 1 0 1 0
+```
