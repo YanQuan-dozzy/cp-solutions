@@ -1,0 +1,8 @@
+REPEAT 2:
+    A=A+4
+    REPEAT 5:
+        REPEAT 6:
+            A=A+5
+        A=A+7
+    A=A+8
+A=A+9
