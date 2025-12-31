@@ -3,7 +3,6 @@
 > 2025 省赛第二场 C/C++ B 组 · 编程 · ★★ · 洛谷 [P12344](https://www.luogu.com.cn/problem/P12344)
 > 组别：C/C++ B 组 · Python B 组
 > 同题也出现在：Python B 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -16,22 +15,55 @@
 
 现在，请你从字符串 $S$ 中，找出字典序最大的回文子序列，帮助小蓝解开这段来自星际文明的信息。
 
+## 题意
+
+求 $S$ 的字典序最大的回文子序列。
+
 ## 思路
 
-（待补）
+设 $c=\max(S)$（最大字符），$S$ 中 $c$ 出现 $\mathrm{cnt}$ 次。**答案就是 $\mathrm{cnt}$ 个 $c$，即 $c^{\mathrm{cnt}}$。**
+
+证明分三步：
+
+1. $c^{\mathrm{cnt}}$ 是回文，而且它确实是 $S$ 的子序列——把所有出现的 $c$ 按原顺序取出即可。
+2. 任何回文子序列 $p$ 的首字符 $\le c$。若首字符 $<c$，则 $c^{\mathrm{cnt}}$ 在比较第 0 位时就更大。
+3. 设 $p$ 首字符是 $c$，且前面连续的 $c$ 有 $j$ 个。若 $j<\mathrm{cnt}$，则 $c^{\mathrm{cnt}}$ 在第 $j$ 位仍是 $c$，而 $p$ 在该位不是 $c$（或已经结束，结束则 $p$ 更小），故 $c^{\mathrm{cnt}}$ 更大。若 $j=\mathrm{cnt}$，即 $p$ 以 $c^{\mathrm{cnt}}$ 为前缀：$p$ 是回文，则末尾 $\mathrm{cnt}$ 个字符也必须全是 $c$，于是 $p$ 中 $c$ 的个数 $\ge 2\,\mathrm{cnt}>\mathrm{cnt}$，与「$S$ 中只有 $\mathrm{cnt}$ 个 $c$」矛盾——除非 $p=c^{\mathrm{cnt}}$。
+
+所以 $c^{\mathrm{cnt}}$ 是字典序最大的回文子序列，只需一遍扫描求出最大字符和它的出现次数，复杂度 $O(|S|)$。
+
+样例：`abcd` → 最大字符 `d`、1 个 → `d`；`abab` → 最大字符 `b`、2 个 → `bb`。
 
 ## 实现要点
 
-（待补）
+- 一次扫描同时维护 `mx`（最大字符）与 `cnt`：遇到更大的字符就 `mx = c, cnt = 1`，遇到相等的就 `++cnt`。
+- 输出用 `cout << string(cnt, mx) << '\n';` 一次写出，避免逐字符 IO。
+- 读入用 `cin >> s`（字符串无空格、无前导空行问题）。
 
 ## 坑点
 
-（待补）
+- **不是「最长回文子序列」**（那是 LCS 型 DP）。本题目标是字典序，长度是次要的：`abab` 的最长回文子序列是 `aba`/`bab`（长 3），但答案 `bb` 更小更长都算不上，字典序更大。
+- 不要贪心地「取最大字符 + 两侧夹最小字符」，例如把 `abab` 做成 `baab` 就不合法（只有一个 `a` 在中间不行，且字典序比 `bb` 小）。
+- 字典序比较中「较短的更小」，所以同前缀时越长越大；但超过 $\mathrm{cnt}$ 个 $c$ 的回文在 $S$ 里不存在。
+- $S$ 的长度可能很大，别用 $O(|S|^2)$ 的 DP 或逐个输出字符。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in
+# d（与 official1.out 一致）
+./sol < samples/official2.in
+# bb（与 official2.out 一致）
+```
+
+官方样例 2/2 通过：`abcd` → `d`，`abab` → `bb`。
+
+`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-b/2025-2` 中本目录报 `cpp` 通过（PASS）。
+
+另与暴力对拍：枚举全部 $2^{|S|}-1$ 个子序列、筛出回文取字典序最大，随机 200 组数据（$|S|\le10$，字母表 `abcd`）结果全部一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`
