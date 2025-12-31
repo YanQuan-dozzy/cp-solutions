@@ -5,7 +5,7 @@
 | 题集 | 团体程序设计天梯赛 · 练习集 |
 | 题号 | L3-028 |
 | 考点 | 最短路 / 双向 Dijkstra / 线段树 |
-| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3） |
+| 代码 | `sol.cpp`（C++17）/ `sol.c`（C11）/ `sol.py`（Python 3）、`sol_opt.cpp`（深度优化版，约 4.7×） |
 | 复杂度 | O((n+m) log n + q log n) |
 
 ## 题面
@@ -93,9 +93,30 @@ Z 省政府会根据每个城市参与活动的情况调整汇率（即调整在
 - 也允许全程用现金，等价于在 n 城兑换（gold 贡献为 0），要一并考虑；
 - q、n 都是 10⁵ 级，答案要用线段树或多重集维护最小值，不能每次 O(n) 重扫。
 
+### 优化（`sol_opt.cpp`）
+
+先量后改。`n = 10⁵, m = 2×10⁵, q = 10⁵` 的最坏数据（`.tmp_pta/fuzz/L3-028-sensen-travel/big01.in`，
+8.8 MB）上，原版进程内 CPU 时钟分相（`std::clock`，两次运行取小）：
+**读入+建图 510 ms、两遍 Dijkstra 146 ms、建 `set` 118 ms、查询循环 383 ms**。
+读入和查询两段就占了 78%，所以优先打它们：
+
+1. `cin` 换 `fread` 全量 + 手写整数解析（1.2×10⁶ 个数）：510 → 57 ms（含 CSR 建图）；
+2. 查询循环：`std::set` 换懒删除小顶堆（`std::set` 每次 3 次树操作 + 3 次分配），
+   输出从 10⁵ 次 `cout <<` 改为攒进 2 MB 缓冲一次 `fwrite`：383 + 118 → 20 ms；
+3. `vector<vector<Edge>>` 换 CSR（`head` + 邻接数组）+ 手写二叉堆：
+   Dijkstra 146 → 120 ms（省掉 2×10⁵ 次 `vector` 增长和 `priority_queue` 的节点管理，收益偏小）。
+
+进程级 wall（两版**交替**跑，best-of-9）：**986 ms → 212 ms，4.7×**。
+Dijkstra 这段已接近本机内存延迟下限（1.07×10⁵ 次出堆 / 2×10⁵ 次松弛，实测手写二叉堆与
+`std::priority_queue`、4 叉堆都在同一水平），继续压常数收益很小，故保留二叉堆。
+
 ## 验证
 
 本地 `g++ -O2 -std=c++17` 编译通过，官方样例 1 组全部通过。
+
+* `sol_opt.cpp` 官方样例逐字节一致，`-Wall -Wextra` 零警告；
+* 与 `sol.cpp` 随机对拍 300 组（含 n=1、自环、重边、汇率=1、汇率上界、1→n 需绕路等退化结构）零差异；
+* `n = 10^5, m = 2×10^5, q = 10^5` 最坏数据两版输出一致，交替 best-of-9 实测 986 ms → 212 ms。
 
 三个版本（g++ -O2 -std=c++17 / gcc -O2 -std=c11 / CPython 3.13）在官方样例 1 组上输出逐行一致。
 
@@ -106,5 +127,6 @@ README.md  题面、思路、实现要点与验证记录
 sol.cpp    题解（本人在 PTA 的 AC 提交）
 sol.c      C11 实现（CSR 双图 + 手写堆 Dijkstra + 懒删除小顶堆）
 sol.py     Python 3 实现（heapq 双向 Dijkstra + 懒删除）
+sol_opt.cpp 优化版（4.7×，逻辑等价）
 samples/   官方样例 1 组（official1）
 ```
