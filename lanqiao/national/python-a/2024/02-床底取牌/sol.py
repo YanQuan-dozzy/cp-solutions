@@ -1,13 +1,17 @@
-# 蓝桥杯 2024 国赛 Python A 组 · A · 床底取牌
-# 组别：Python A 组
-# 洛谷 P12277  https://www.luogu.com.cn/problem/P12277
-# 状态：占位骨架，待实现
+# 蓝桥杯 2024 国赛 Python A 组 · B · 床底取牌
+# 算法：最坏情况（鸽巢原理）。需要 2 张 a，以及 l、n、q、i、o 各 1 张，
+# 每种牌各有 5 张。凑不齐的最坏情形是：非 a 的五种牌全部拿齐（5×5=25 张），
+# 且 a 只拿到 1 张，此时共 26 张仍缺 1 张 a；剩下的牌全是 a，第 27 张
+# 一定是 a，从而保证凑齐。答案 27。
 import sys
 
 
 def main() -> None:
-    data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+    # 互证：枚举“缺哪一类必需牌”的最坏拿牌数，取最大值再加 1。
+    # 缺 a：最多拿 1 张 a + 5×5 张其他 = 26
+    # 缺某一 singleton（如 l）：最多拿 0 张该牌 + 5 张 a + 4×5 张其他 = 25
+    worst = max(1 + 5 * 5, 0 + 5 + 4 * 5)
+    print(worst + 1)
 
 
 if __name__ == "__main__":

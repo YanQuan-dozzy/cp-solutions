@@ -1,13 +1,20 @@
-# 蓝桥杯 2024 国赛 Python A 组 · C · 限流器
-# 组别：Python A 组
-# 洛谷 P12279  https://www.luogu.com.cn/problem/P12279
-# 状态：占位骨架，待实现
+# 蓝桥杯 2024 国赛 Python A 组 · D · 限流器
+# 算法：按时间戳所在区间 [kN,(k+1)N) 分桶计数，每个桶内最多放行 M 次，
+# 成功数 = 各桶 min(桶内次数, M) 之和。复杂度 O(L)。
 import sys
+from collections import defaultdict
 
 
 def main() -> None:
     data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+    n = int(data[0])
+    m = int(data[1])
+    length = int(data[2])
+    cnt = defaultdict(int)
+    for i in range(3, 3 + length):
+        cnt[int(data[i]) // n] += 1
+    ans = sum(min(c, m) for c in cnt.values())
+    print(ans)
 
 
 if __name__ == "__main__":

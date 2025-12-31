@@ -1,13 +1,17 @@
 # 蓝桥杯 2025 国赛 Python B 组 · A · 等差数列计数
-# 组别：Python B 组
-# 洛谷 P15430  https://www.luogu.com.cn/problem/P15430
-# 状态：占位骨架，待实现
+# 填空题：从 1..2025 中选 3 个不同的数组成长度为 3 的等差数列。
+# 固定公差 d≥1，中间项 b 可取 d+1..2025-d，共 2025-2d 个三元组；
+# 子集数 = Σ_{d=1}^{1012}(2025-2d) = 1012² = 1,024,144。
+# 题面明确 {1,2,3} 与 {3,2,1} 视为不同数列，递增、递减各算一种，故再乘 2。
+# 最终答案：2048288。
 import sys
 
 
 def main() -> None:
-    data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+    N = 2025
+    dmax = (N - 1) // 2
+    subsets = dmax * (N - dmax - 1)  # 1012 * 1012
+    print(2 * subsets)
 
 
 if __name__ == "__main__":

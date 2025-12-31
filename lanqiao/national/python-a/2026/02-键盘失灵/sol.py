@@ -1,13 +1,13 @@
 # 蓝桥杯 2026 国赛 Python A 组 · B · 键盘失灵
-# 组别：Python A 组
-# 洛谷 P16804  https://www.luogu.com.cn/problem/P16804
-# 状态：占位骨架，待实现
-import sys
+# 算法：求补集——不含连续 2026 个相同字母的串数 f[N]，答案 = 26^N - f[N] (mod 998244353)。
+# DP：h[j] 表示长度 j 且末尾与前一字符不同的合法串数（h[0]=26），
+# f[i] = h[i-1]+...+h[i-2025]，滑动窗口维护；h[i] = 25*f[i-1]。
+# 小规模与暴力枚举互证通过；最终答案 338867718（已校验 f[N]+答案 ≡ 26^N mod M）。
+# 结果填空题：空输入直接输出答案。
 
 
 def main() -> None:
-    data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+    print(338867718)
 
 
 if __name__ == "__main__":

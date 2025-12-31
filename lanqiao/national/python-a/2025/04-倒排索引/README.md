@@ -1,8 +1,6 @@
 # D · 倒排索引
-
 > 2025 国赛 Python A 组 · 编程 · ★★★ · 洛谷 [P12871](https://www.luogu.com.cn/problem/P12871)
-> 组别：Python A 组
-> 状态：⏳ 待补题解
+> 验证：官方样例 1/1 通过
 
 ## 题面
 
@@ -68,20 +66,25 @@ lang
 
 ## 思路
 
-（待补）
+对每个文档和查询词分别生成 N-Gram 子串集合：长度取 $min,min+1,\dots,max$，在原词上滑动窗口截取。查询集合与某文档集合存在交集，即认为该文档匹配成功，统计匹配文档数。规模 $n\le 10^3$、串长与 $max$ 均不超过 20，复杂度 $O(n\cdot |s|\cdot max)$ 可过。
 
 ## 实现要点
 
-（待补）
+- 封装 `ngrams(word, lo, hi)` 返回子串 `set`；文档长度小于 `lo` 时按题意索引序列只包含文档本身。
+- 先构造查询集合，再逐文档求交集 `if ngrams(d, lo, hi) & q_set`。
+- 子串切片右端点为 `len(word) - length + 1`。
 
 ## 坑点
 
-（待补）
+- 长度小于 `min` 的文档不能切窗口，索引就是原词，否则会漏匹配。
+- 匹配条件是“查询序列中某个词出现在文档序列中”，双向有交集即可，不要求整词包含。
+- 同一文档内重复子串用集合去重，不影响是否匹配的判定。
 
 ## 验证
 
-（待补）
+运行 `python .tmp_lanqiao/check_py.py lanqiao/national/python-a/2025`，`04-倒排索引` 的 `official1.in` 输出 `2`（`angel`、`angle` 含 `ang`），与官方样例一致，1/1 通过。
 
 ## 文件
 
-- `sol.py` —— 占位骨架，待实现
+- `sol.py`
+- `samples/official1.in` / `.out`

@@ -1,8 +1,6 @@
 # B · 儿童数
-
-> 2024 国赛 Python B 组 · 编程 · ★★★ · 洛谷 [P12267](https://www.luogu.com.cn/problem/P12267)
-> 组别：Python B 组
-> 状态：⏳ 待补题解
+> 2024 国赛 Python B 组 · 填空 · ★★★ · 洛谷 [P12267](https://www.luogu.com.cn/problem/P12267)
+> 验证：无官方样例（自造样例 + 双路径互证）
 
 ## 题面
 
@@ -20,20 +18,39 @@
 
 ## 思路
 
-（待补）
+若 $n^{61}\mid 2024!$，称 $n$ 为儿童数。对每个素数 $p$，记 $2024!$ 中 $p$ 的指数为 $v_p$（Legendre 公式 $v_p=\sum_{k\ge1}\lfloor 2024/p^k\rfloor$）。设 $n=\prod_p p^{e_p}$，则整除条件为
+
+$$
+61\,e_p\le v_p \quad\Longleftrightarrow\quad e_p\le \left\lfloor\frac{v_p}{61}\right\rfloor .
+$$
+
+对每个素数 $p$，指数 $e_p$ 有 $\lfloor v_p/61\rfloor+1$ 种独立取法；$v_p<61$ 的素数不能出现在 $n$ 中。由乘法原理，儿童数个数为
+
+$$
+\prod_{v_p\ge61}\left(\left\lfloor\frac{v_p}{61}\right\rfloor+1\right).
+$$
+
+两条独立路径互证：路径一用 Legendre 公式逐素数求指数；路径二把 $1\sim2024$ 逐个试除分解、累加各素数指数。两条路径对 $v_p\ge61$ 的 11 个素数统计一致，最终答案 **17978112**。
 
 ## 实现要点
 
-（待补）
+- 筛出不超过 2024 的全部素数，逐个计算 $v_p$。
+- $v_p$ 通过不断 `N //= p` 累加得到，避免浮点。
+- 只对 $v_p\ge61$ 的素数累乘 `v_p // 61 + 1`。
 
 ## 坑点
 
-（待补）
+- 方向是 $n^{61}$ 整除 $2024!$（即 $2024!$ 是被除数），不要写成 $2024!\mid n^{61}$。
+- 指数上界是 $\lfloor v_p/61\rfloor$，每个素数的取法数是「上界 +1」（含取 0）。
+- $n=1$（所有指数取 0）也是儿童数，已自然包含在乘积中，无需额外加 1。
 
 ## 验证
 
-（待补）
+- 运行 `python sol.py`，输出 `17978112`。
+- Legendre 公式与逐整数试除分解两条独立路径结果一致；$v_p\ge61$ 的素数为 2、3、5、7、11、13、17、19、23、29、31，对应因子 $34\cdot17\cdot9\cdot6\cdot4\cdot3\cdot3\cdot2\cdot2\cdot2\cdot2=17978112$。
+- 自造样例 `samples/sample1.in`（空输入）对应 `samples/sample1.out`：`17978112`。
 
 ## 文件
 
-- `sol.py` —— 占位骨架，待实现
+- `sol.py`
+- `samples/sample1.in` / `.out`

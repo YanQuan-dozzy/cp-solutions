@@ -1,8 +1,8 @@
 # C · 偶串
 
-> 2023 国赛 Python B 组 · 编程 · ★ · 洛谷 [P12208](https://www.luogu.com.cn/problem/P12208)
-> 组别：Python B 组
-> 状态：⏳ 待补题解
+> 2023 国赛 Python B 组 · 编程 · ★ · 计数统计
+> 洛谷 [P12208](https://www.luogu.com.cn/problem/P12208)
+> 验证：官方样例 2/2 通过
 
 ## 题面
 
@@ -52,20 +52,31 @@ YES
 
 ## 思路
 
-（待补）
+题目要求判断字符串中每种字符是否都出现偶数次。用长度 26 的计数数组统计每个小写字母出现次数，若全部为偶数输出 `YES`，否则输出 `NO`。
 
 ## 实现要点
 
-（待补）
+- 一次性读入全部输入并取第一个 token 作为字符串，遍历字符累加计数。
+- 最后用 `all(c % 2 == 0 for c in cnt)` 判定奇偶性。
+- 复杂度 $O(n)$，字符串长度 $\le 10^6$；固定大小数组避免字典查找常数。
 
 ## 坑点
 
-（待补）
+- 输出必须是大写 `YES` / `NO`，题面样例二为 `bbnana`（`b` 两次、`n` 两次、`a` 两次）输出 `YES`，注意别把样例一 `banana` 判反。
+- 只统计小写字母，无需处理其他字符。
+- 长度可达 $10^6$，不要用反复字符串拼接或 `list.count` 逐字符扫描。
 
 ## 验证
 
-（待补）
+```bash
+python sol.py < samples/official1.in   # banana  -> NO
+python sol.py < samples/official2.in   # bbnana  -> YES
+```
+
+官方样例 2/2 通过。
 
 ## 文件
 
-- `sol.py` —— 占位骨架，待实现
+- `sol.py`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`
