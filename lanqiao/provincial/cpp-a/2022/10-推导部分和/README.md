@@ -2,7 +2,6 @@
 
 > 2022 省赛 C/C++ A 组 · 编程 · ★★★★ · 洛谷 [P8779](https://www.luogu.com.cn/problem/P8779)
 > 组别：C/C++ A 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -60,22 +59,58 @@ UNKNOWN
 
 对于所有评测用例, $1 \leq N, M, Q \leq 10^{5},-10^{12} \leq S_{i} \leq 10^{12}, 1 \leq l_{i} \leq r_{i} \leq N$, $1 \leq l \leq r \leq N$ 。数据保证没有矛盾。
 
+## 题意
+
+长度为 $N$ 的未知数列，已知 $M$ 个形如「$A_{l_i}+\cdots+A_{r_i}=S_i$」的部分和，回答 $Q$ 个区间和询问；
+能推出则输出该值，否则输出 `UNKNOWN`（数据保证已知信息无矛盾）。
+
 ## 思路
 
-（待补）
+用前缀和把区间和变成“两点之差”：令 $pre_0=0,\ pre_k=A_1+\cdots+A_k$，则
+
+$$\sum_{i=l}^{r}A_i = pre_r - pre_{l-1}$$
+
+于是每个已知条件就是一条带权无向边 $(l-1)\leftrightarrow r$，权为 $S_i$，表示 $pre_r-pre_{l-1}=S_i$；
+每个询问就是要 $pre_r-pre_{l-1}$。
+
+- 同一个连通块内，任意两点差值都能沿路径逐边累加得到（无矛盾保证结果唯一）；
+- 两个不同连通块之间没有任何约束，无法确定，输出 `UNKNOWN`。
+
+实现：对 $0..N$ 共 $N+1$ 个点建图，逐块 BFS，记 $d_v=pre_v-pre_{root}$ 与所属块号；查询时同块输出 $d_r-d_{l-1}$，否则 `UNKNOWN`。
+
+复杂度 $O(N+M+Q)$。
 
 ## 实现要点
 
-（待补）
+- **下标要建 $0..N$ 共 $N+1$ 个点**：区间 $[l,r]$ 对应边 $(l-1,r)$，漏掉 0 号点会让 `UNKNOWN` 判错。
+- 边权双向存：`l-1 -> r` 权 $+S$，`r -> l-1` 权 $-S$。
+- 用 `vector` 邻接表 + 迭代 BFS（不用递归 DFS，$N=10^5$ 会爆栈）。
+- `d`、`S` 用 `long long`：$S_i$ 可达 $10^{12}$，一条路径累加可能到 $10^{12}$ 量级甚至更大。
 
 ## 坑点
 
-（待补）
+- **连通块判定**：不能只判「有没有边」；$pre_0$ 与 $pre_r$ 若不在同一块，即便各自块内有边也只能 `UNKNOWN`（样例第 3 个询问就是这样：$pre_2$ 与 $pre_0$ 分属不同块）。
+- 下标偏移：$l-1$ 可能为 0，数组要开到 $N+1$；查询读的是 $l,r$，用的是 $l-1,r$。
+- 图里可能有环（题目说无矛盾，所以不必校验），BFS 用 `comp[]==-1` 判未访问即可，不会因为回边出错。
+- 输出 `UNKNOWN` 全大写。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in
+# 15
+# 6
+# UNKNOWN
+```
+
+官方样例 1/1 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-a/2022` 实测）。
+
+样例核对：已知条件即 $pre_5-pre_0=15$、$pre_5-pre_3=9$、$pre_3-pre_1=5$。
+查询 $[1,5]\Rightarrow pre_5-pre_0=15$；$[1,3]\Rightarrow pre_3-pre_0=15-9=6$；
+$[1,2]\Rightarrow pre_2-pre_0$，而 $pre_2$ 没有出现在任何已知条件中（孤立点），与 $pre_0$ 不在同一块，故 `UNKNOWN`，与输出一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`

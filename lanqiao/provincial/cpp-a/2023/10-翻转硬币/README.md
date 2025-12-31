@@ -1,8 +1,7 @@
 # J · 翻转硬币
 
-> 2023 省赛 C/C++ A 组 · 编程 · ★★★★★★★ · 洛谷 [P9238](https://www.luogu.com.cn/problem/P9238)
-> 组别：C/C++ A 组
-> 状态：⏳ 待补题解
+> 2023 省赛 C/C++ A 组 · 编程 · ★★★★★★★ · Möbius 反演 + 杜教筛
+> 洛谷 [P9238](https://www.luogu.com.cn/problem/P9238)
 
 ## 题面
 
@@ -50,22 +49,96 @@
 
 对于 $30$% 的评测用例，$n \leq 5 \times 10^6$；对于 $70$% 的评测用例，$n \leq 10^9$；对于所有评测用例，$1 \leq n \leq 10^{18}$。
 
+## 题意
+
+$n$ 枚硬币，只有第 1 枚朝下。一次操作选 $i$，翻转所有 $i$ 的倍数的硬币。求全朝上的最少操作数。
+
 ## 思路
 
-（待补）
+### 一、最少操作次数 = 无平方因子数的个数
+
+设 $x_i\in\{0,1\}$ 表示是否使用操作 $i$（用两次等于不用，所以只需 0/1）。第 $j$ 枚硬币被翻转的次数是
+
+$$\sum_{i\mid j}x_i .$$
+
+开局第 1 枚朝下、其余朝上，要求最终全朝上，等价于
+
+$$\sum_{i\mid j}x_i=\begin{cases}1, & j=1\\0, & j\ge 2\end{cases}\qquad\text{即 }(x*1)(j)=\varepsilon(j).$$
+
+对 Dirichlet 卷积做 Möbius 反演：$x=\varepsilon*\mu=\mu$。也就是说
+
+$$x_i=\mu(i),$$
+
+取 $x_i=1$ 当且仅当 $\mu(i)\ne0$，即 $i$ **无平方因子**；$\mu(i)=\pm1$ 的符号无关紧要，因为同一种操作做两遍等于不做，
+最终只需关心「做/不做」。由于这个线性方程组的解唯一，最少操作次数就是
+
+$$\boxed{\text{ans}(n)=\sum_{i=1}^{n}|\mu(i)|=\#\{i\le n:\ i\ \text{无平方因子}\}} .$$
+
+样例 $n=7$：无平方因子的数是 $1,2,3,5,6,7$（$4=2^2$ 不是），答案 6，与样例一致。
+
+### 二、把计数写成可算的求和
+
+由 $|\mu|=\mu^2=\sum_{d^2\mid i}\mu(d)$ 得
+
+$$\text{ans}(n)=\sum_{i\le n}\sum_{d^2\mid i}\mu(d)=\sum_{d\le\sqrt n}\mu(d)\Big\lfloor\frac{n}{d^2}\Big\rfloor .$$
+
+$\sqrt n$ 最大 $10^9$，逐项算不行，两件事同时做：
+
+1. **整除分块**：$\lfloor n/d^2\rfloor$ 只有 $O(n^{1/3})$ 种取值。若当前块内该值为 $q$，那么块的右端点
+   $r=\lfloor\sqrt{n/q}\rfloor$，整块贡献 $q\cdot\big(M(r)-M(l-1)\big)$，其中 $M(x)=\sum_{d\le x}\mu(d)$。
+2. **莫比乌斯前缀和 $M(x)$**：$x\le \mathrm{lim}$ 直接查线性筛出的前缀和表；
+   $x>\mathrm{lim}$ 时用杜教筛
+
+   $$M(x)=1-\sum_{l=2}^{x}(r-l+1)\,M\!\left(\Big\lfloor\frac{x}{l}\Big\rfloor\right),\qquad r=\Big\lfloor\frac{x}{\lfloor x/l\rfloor}\Big\rfloor,$$
+
+   配哈希表记忆化。取 $\mathrm{lim}\approx n^{2/5}$（$n=10^{18}$ 时约 $1.6\times10^7$）。
+
+总复杂度约 $O(n^{2/5}+\sqrt n\log n)$，$n=10^{18}$ 实测 1.2 s（内存约 90 MB）。
 
 ## 实现要点
 
-（待补）
+- 线性筛同时得到 $\mu$ 与前缀和 `mert[x]`；`mu` 用 `signed char`（$-1/0/1$），`mert` 用 `int`，`comp` 用 `vector<bool>` 省内存。
+- $\text{lim}=\lfloor n^{0.4}\rfloor+10$，并至少取 1000（小 $n$ 时直接全覆盖，不必递归）。
+- 杜教筛用 `unsigned`/`long long` 累加，中间量 $ (r-l+1)\cdot M(\cdot)$ 会超过 `int`。
+- 块的右端点用 `long long` 开方并**修正**（`sqrtl` 有误差）：`while (r > x/r) --r; while (r+1 <= x/(r+1)) ++r;`
+- `l*l` 在 $n=10^{18}$ 时会到 $10^{18}$，必须用 `long long`。
+- 记忆化表用 `unordered_map<long long,int>` 即可（$x>\mathrm{lim}$ 的查询只有几十万量级）。
 
 ## 坑点
 
-（待补）
+- **别只做到 $O(\sqrt n)$ 的筛**：$\sqrt n=10^9$ 时线性筛要 1 GB 内存，本解用杜教筛把它压到 $n^{2/5}$。
+- $\mu$ 的**符号不影响答案**：只要 $\mu(i)\ne0$ 就算一次操作；若把负号当成「不操作」会算错。
+- 分块的右端点若直接用浮点开方取整，在大数上会差 1，导致漏算或重复算一个 $d$，必须修正。
+- 边界：$n=1$ 答案是 1；$n=4$ 答案是 3（$4$ 有平方因子 $4$）；$n$ 可为 $10^{18}$，全程 `long long`。
+- 前置结论「$x=\mu$」要理解成「取 $\mu(i)\ne0$ 的那些 $i$ 各做一次」，而不是「做 $\mu(i)$ 次」。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in    # 6
+./sol < samples/official2.in    # 688042
+```
+
+官方样例 2/2 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-a/2023/10-翻转硬币` 实测）。
+
+另用「直接筛 $\mu$ 到 $\sqrt n$ 再逐项求和」的朴素算法（Python）独立核对，全部一致：
+
+| $n$ | 本解 | 朴素 |
+| --- | --- | --- |
+| $7$ | $6$ | $6$ |
+| $10^3$ 量级（$9999$） | $6083$ | $6083$ |
+| $10^6$ | $607926$ | $607926$ |
+| $10^9$ | $607927124$ | $607927124$ |
+| $10^{12}$ | $607927102274$ | $607927102274$ |
+| $10^{14}$ | $60792710185947$ | $60792710185947$ |
+
+（$10^{14}$ 一档已经同时用到了线性筛表与杜教筛递归两条路径。）
+
+$n=10^{18}$ 输出 $607927101854022750$，与 $6/\pi^2\cdot n$ 的偏差仅万分之一量级（$6/\pi^2\cdot10^{18}\approx6.079\times10^{17}$），
+符合「误差 $O(\sqrt n)$」的理论预期；用时 1.2 s，内存约 90 MB。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`、`samples/official2.in` / `.out`

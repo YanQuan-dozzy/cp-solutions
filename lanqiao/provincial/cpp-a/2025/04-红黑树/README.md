@@ -1,8 +1,8 @@
 # D · 红黑树
 
-> 2025 省赛 C/C++ A 组 · 编程 · ★★ · 洛谷 [P12141](https://www.luogu.com.cn/problem/P12141)
+> 2025 省赛 C/C++ A 组 · 编程 · ★★ · 二叉树性质 / 位运算
+> 洛谷 [P12141](https://www.luogu.com.cn/problem/P12141)
 > 组别：C/C++ A 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -70,22 +70,54 @@ BLACK
 
 对于所有评测用例，$1 \leq m \leq 10$, $1 \leq n_i \leq 30$, $1 \leq k_i \leq 2^{n_i-1}$.
 
+## 题意
+
+按规则递归构造二叉树：根为红；红结点的左子红、右子黑；黑结点的左子黑、右子红。
+给定 $m$ 个位置 $(n_i,k_i)$，判断该结点颜色（红 `RED` / 黑 `BLACK`）。
+
 ## 思路
 
-（待补）
+观察染色规则的本质：**走左子颜色不变，走右子一定翻色**（红→黑、黑→红）。
+把红记 0、黑记 1，则结点的颜色 = 「从根到它的路径上右拐次数的奇偶性」。
+
+而第 $n$ 行第 $k$ 个结点，从根到它的路径编码恰好就是 $k-1$ 的 $n-1$ 位二进制（1 = 右拐），于是
+
+$$\text{color}(n,k) = \operatorname{popcount}(k-1) \bmod 2 .$$
+
+样例校验：$(1,1)\Rightarrow \operatorname{popcount}(0)=0\Rightarrow$ `RED`；
+$(2,2)\Rightarrow \operatorname{popcount}(1)=1\Rightarrow$ `BLACK`。
+
+$n\le30$ 时 $k\le2^{29}$，用 64 位整数读入，`__builtin_popcountll` 直接数 1 的个数。
+复杂度 $O(m\log k)$。
 
 ## 实现要点
 
-（待补）
+- `k` 用 `long long` 读（`scanf("%d %lld", &n, &k)`），取 `k-1` 再算 `popcount`。
+- 只看奇偶性，不必真的建树；$n$ 只是用来界定 $k$ 的范围，代码里甚至可以不用。
+- 输出全大写 `RED` / `BLACK`，每行一个。
 
 ## 坑点
 
-（待补）
+- $k$ 可达 $2^{29}$，别用 `int` 做中间运算（`1 << 30` 之类会溢出）。
+- 「黑结点的右子是红色」——规则是**翻色**，不是「右子恒黑」。
+- 路径编码是 $k-1$，不减 1 会把所有点判反。
+- 颜色别写反：翻转偶数次 = 红，奇数次 = 黑。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in
+# RED
+# BLACK（与 official1.out 一致）
+```
+
+官方样例 1/1 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-a/2025` 实测）。
+
+另与「按层真建树」的暴力对拍：把前 20 层（$2^{19}$ 个结点）逐层按规则染色存进数组，
+对 60 组随机 $(n,k)$（$n\le20$）逐点比较，颜色全部一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`

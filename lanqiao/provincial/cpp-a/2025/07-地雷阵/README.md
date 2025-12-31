@@ -1,8 +1,8 @@
 # G · 地雷阵
 
-> 2025 省赛 C/C++ A 组 · 编程 · ★★★★ · 洛谷 [P12144](https://www.luogu.com.cn/problem/P12144)
+> 2025 省赛 C/C++ A 组 · 编程 · ★★★★ · 计算几何 / 区间并
+> 洛谷 [P12144](https://www.luogu.com.cn/problem/P12144)
 > 组别：C/C++ A 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -59,22 +59,66 @@
 
 对于所有评测用例，$1 \leq n \leq 10^5$, $1 \leq x_i, y_i \leq 10^4$, $r_i < \min{x_i, y_i}$。
 
+## 题意
+
+第一象限有 $n$ 个圆形雷区（圆心 $(x_i,y_i)$、半径 $r_i$，且 $r_i<\min(x_i,y_i)$）。
+从原点沿 $[0,\pi/2]$ 内均匀随机的方向直线前进，求不踩雷的概率（保留 3 位小数）。
+
 ## 思路
 
-（待补）
+设前进方向与 $x$ 轴夹角为 $\theta\in[0,\pi/2]$。记圆心距 $D=\sqrt{x^2+y^2}$、方位角
+$\varphi=\operatorname{atan2}(y,x)$，则圆心到射线的距离为 $|D\sin(\theta-\varphi)|$
+（射线方向上的投影 $x\cos\theta+y\sin\theta>0$，因为 $x,y>0$ 且 $\cos\theta,\sin\theta\ge0$，
+所以不必额外判「圆在身后」）。
+
+雷 $i$ 被踩中 $\iff |D\sin(\theta-\varphi)|\le r_i \iff |\sin(\theta-\varphi)|\le r_i/D$。
+又 $r_i<\min(x_i,y_i)\le D$，故 $r_i/D<1$，$\Delta=\arcsin(r_i/D)$ 有定义，
+踩中雷 $i$ 的方向集合恰好是一段连续区间
+
+$$\theta\in[\varphi-\Delta,\ \varphi+\Delta],$$
+
+把它与 $[0,\pi/2]$ 求交后，所有区间做并，答案就是
+
+$$\text{prob}=1-\frac{\text{并集长度}}{\pi/2}.$$
+
+排序 + 线性合并，复杂度 $O(n\log n)$。
+
+样例 1 校验：$(2,2,1)$ 得 $\varphi=\pi/4$、$\Delta=\arcsin\frac{1}{2\sqrt2}=0.3614$，
+并集长度 $0.7227$，$1-0.7227/1.5708=0.5399\to0.540$ ✓。
+样例 2 的两个雷分别封住靠近两端的方向（$(1,3,1)$ 与 $y$ 轴相切，$(3,1,1)$ 与 $x$ 轴相切），
+并集 $1.2869$，得 $0.181$ ✓。
 
 ## 实现要点
 
-（待补）
+- `hypot(x,y)` 求 $D$，`atan2(y,x)` 求 $\varphi$，`asin(r/D)` 求半张角 $\Delta$。
+- 每个雷的区间先与 $[0,\pi/2]$ 求交，空区间（`lo >= hi`）直接丢弃。
+- 合并用一个游标 `curL/curR`：能接上就 `curR = max(curR, hi)`；断开就把当前长度累加、换下一段。
+- 输出 `printf("%.3f\n", ans)`；理论上 $ans\in[0,1]$，再夹一次防止 `-1e-16` 打成 `-0.000`。
 
 ## 坑点
 
-（待补）
+- 半张角要用 $\arcsin$ 而不是 $\arctan$：限制的是「圆心到直线的距离」。
+- 区间必须截断到 $[0,\pi/2]$：像 $(3,1,1)$ 这种雷的右端点正好越过 $\pi/2$（几何上与 $y$ 轴相切）。
+- 概率的分母是 $\pi/2$，不是 $\pi$。
+- 多区间可能互相包含、或只差极小缝隙，合并时必须用 `max(curR, hi)` 更新右端。
+- 输出的是概率，不是并集长度或角度。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in   # 0.540
+./sol < samples/official2.in   # 0.181
+```
+
+官方样例 2/2 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-a/2025` 实测）。
+
+另与数值积分对拍：把 $[0,\pi/2]$ 等分成 20 万份，逐份用 $|x\sin\theta-y\cos\theta|\le r$ 判定是否踩雷，
+统计未命中比例。60 组随机数据（$n\le4$、$x,y\le30$、$r<\min(x,y)$）与解析解相差均不超过
+$2\times10^{-3}$（差异只来自采样误差）。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`

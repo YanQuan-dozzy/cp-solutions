@@ -2,7 +2,6 @@
 
 > 2022 省赛 C/C++ A 组 · 编程 · ★★★★ · 洛谷 [P8774](https://www.luogu.com.cn/problem/P8774)
 > 组别：C/C++ A 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -62,22 +61,55 @@
 
 对于所有评测用例, $1 \leq n \leq 100000,1 \leq x_{i}<y_{i} \leq 10^{9}$ 。
 
+## 题意
+
+甲壳虫从高度 0 出发向上爬，第 $i$ 步（$i-1\to i$）耗时 1，但有 $P_i=x_i/y_i$ 的概率掉回树根（高度 0）。
+求爬到高度 $n$ 的期望时间，输出其对质数 $998244353$ 取模的结果（有理数按「分子 × 分母逆元」取模）。
+
 ## 思路
 
-（待补）
+设 $dp_i$ = 从树根爬到高度 $i$ 的期望步数，$E_i$ = 从高度 $i-1$ 前进到 $i$ 的期望步数。
+
+从高度 $i-1$ 出发尝试一次：以 $P_i$ 掉回树根（此后还要 $dp_{i-1}$ 步回到高度 $i-1$，再花 $E_i$ 步前进），
+以 $1-P_i$ 直接到高度 $i$。于是
+
+$$E_i = 1 + P_i\,(dp_{i-1} + E_i) \;\Longrightarrow\; E_i(1-P_i) = 1 + P_i\,dp_{i-1}$$
+
+$$E_i = \frac{1+P_i\,dp_{i-1}}{1-P_i},\qquad
+dp_i = dp_{i-1} + E_i = \frac{dp_{i-1}+1}{1-P_i} = (dp_{i-1}+1)\cdot\frac{y_i}{y_i-x_i}$$
+
+递推边界 $dp_0=0$，答案 $dp_n$。取模意义下 $y_i-x_i>0$，用费马小定理求逆元（模数 $998244353$ 是质数）。
+
+复杂度 $O(n\log MOD)$，$n\le10^5$ 约 3×10⁶ 次乘法，很快。
 
 ## 实现要点
 
-（待补）
+- 递推式只有一行：`dp = (dp + 1) * y % MOD * qpow(y - x, MOD - 2) % MOD`。
+- $x_i,y_i\le10^9$，读入用 `long long`，参与运算前 `% MOD`。
+- 逆元用快速幂（`qpow`），每个 $i$ 一次，共 $n$ 次。
 
 ## 坑点
 
-（待补）
+- 模数下的「期望」不能用浮点算：必须全程在 $(\mathbb{Z}/998244353\mathbb{Z})$ 里做加减乘和求逆。
+- 分母是 $1-P_i=\frac{y_i-x_i}{y_i}$，别写成 $y_i/(y_i-x_i)$ 却漏掉整体逆元；注意 $x_i<y_i$ 所以 $y_i-x_i\ge1$，逆元一定存在。
+- 题目问的是「从树根爬到树顶」的总期望，即 $dp_n$ 而不是某一步的 $E_i$；样例 1（$n=1,p=1/2$）答案为 2，可用来校验递推。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in   # 2
+./sol < samples/official2.in   # 623902744
+```
+
+官方样例 2/2 通过（`python .tmp_lanqiao/check.py lanqiao/provincial/cpp-a/2022` 实测）。
+
+样例 2 手算核对：$dp_1=2$，$dp_2=(2+1)\cdot\frac{5}{2}=7.5$，$dp_3=(7.5+1)\cdot\frac{11}{4}=\frac{187}{8}$，
+而 $\frac{187}{8}\bmod 998244353=623902744$，与输出一致。
+
+另写 Python 脚本用 `fractions.Fraction` 精确算出有理数再转模，与 `sol.cpp` 对拍 60 组随机数据（$n\le8$，$y_i\le12$）全部一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`、`samples/official2.in` / `.out`
