@@ -4,9 +4,10 @@
 每道题一个目录，目录里是题解；当前状态见下表。
 
 - 题目总数：**864**
-- 已写题解：**713**（其余为占位目录，README 里标 `⏳ 待补题解`）
+- 已写题解：**733**（其余为占位目录，README 里标 `⏳ 待补题解`）
 - 已知问题：**13** 题在场次表标 ⚠️（4 题官方样例未过、6 题仅部分分、3 题存疑），
   逐题说明见对应题目 README 的「验证」「坑点」两节
+- OJ 实测：**42** 题直接提交蓝桥云课判题，**26** 题 100% 通过，逐题结果（含提交 id、判题数据）见 [OJ-VERIFIED.md](OJ-VERIFIED.md)
 - 题单口径：**有官方卷的场次一律以蓝桥云课试卷为准**（题号、题目集合、顺序），
   官方卷未上线的场次（2020 第二/三场、2021 第二场、2024/2025 第二场、2026 国赛）保留洛谷题单
 - 场次目录：**88** 个（省赛 + 国赛，含 A/B/C 组、Java、Python、研究生组）
@@ -50,9 +51,9 @@ lanqiao/
 | 国赛 | C/C++ B 组 | 71 | 71 |
 | 国赛 | C/C++ C 组 | 60 | 60 |
 | 国赛 | 研究生组 | 58 | 58 |
-| 国赛 | Java A 组 | 20 | 0 |
+| 国赛 | Java A 组 | 20 | 10 |
 | 国赛 | Java B 组 | 31 | 0 |
-| 国赛 | Java C 组 | 10 | 0 |
+| 国赛 | Java C 组 | 10 | 10 |
 | 国赛 | Python A 组 | 40 | 0 |
 | 国赛 | Python B 组 | 40 | 0 |
 | 国赛 | Python C 组 | 10 | 0 |
@@ -134,12 +135,12 @@ lanqiao/
 | 国赛 | 第十四届（2023） 国赛 · 研究生组 | 研究生组 | 16 | 16 | [./national/grad/2023/](./national/grad/2023/) |
 | 国赛 | 第十五届（2024） 国赛 · 研究生组 | 研究生组 | 23 | 23 | [./national/grad/2024/](./national/grad/2024/) |
 | 国赛 | 第十六届（2025） 国赛 · 研究生组 | 研究生组 | 19 | 19 | [./national/grad/2025/](./national/grad/2025/) |
-| 国赛 | 第十四届（2023） 国赛 · Java A 组 | Java A 组 | 10 | 0 | [./national/java-a/2023/](./national/java-a/2023/) |
+| 国赛 | 第十四届（2023） 国赛 · Java A 组 | Java A 组 | 10 | 10 | [./national/java-a/2023/](./national/java-a/2023/) |
 | 国赛 | 第十五届（2024） 国赛 · Java A 组 | Java A 组 | 10 | 0 | [./national/java-a/2024/](./national/java-a/2024/) |
 | 国赛 | 第十四届（2023） 国赛 · Java B 组 | Java B 组 | 10 | 0 | [./national/java-b/2023/](./national/java-b/2023/) |
 | 国赛 | 第十五届（2024） 国赛 · Java B 组 | Java B 组 | 11 | 0 | [./national/java-b/2024/](./national/java-b/2024/) |
 | 国赛 | 第十六届（2025） 国赛 · Java B 组 | Java B 组 | 10 | 0 | [./national/java-b/2025/](./national/java-b/2025/) |
-| 国赛 | 第十五届（2024） 国赛 · Java C 组 | Java C 组 | 10 | 0 | [./national/java-c/2024/](./national/java-c/2024/) |
+| 国赛 | 第十五届（2024） 国赛 · Java C 组 | Java C 组 | 10 | 10 | [./national/java-c/2024/](./national/java-c/2024/) |
 | 国赛 | 第十四届（2023） 国赛 · Python A 组 | Python A 组 | 10 | 0 | [./national/python-a/2023/](./national/python-a/2023/) |
 | 国赛 | 第十五届（2024） 国赛 · Python A 组 | Python A 组 | 10 | 0 | [./national/python-a/2024/](./national/python-a/2024/) |
 | 国赛 | 第十六届（2025） 国赛 · Python A 组 | Python A 组 | 10 | 0 | [./national/python-a/2025/](./national/python-a/2025/) |

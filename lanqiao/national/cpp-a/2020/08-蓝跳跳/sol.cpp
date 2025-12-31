@@ -1,73 +1,148 @@
-// 蓝桥杯 2020 国赛 C/C++ A 组 · H · 蓝跳跳
-// 做法：F_i 末步为小跳(<p)的方案数，G_i 末步为大跳(>=p)的方案数；
-//       F_i=Σ_{j<p}(F_{i-j}+G_{i-j})，G_i=Σ_{j=p..k}F_{i-j}。
-//       消去 G 得到 F 的线性递推，阶数 r=k+p-1，用 Kitamasa 多项式快速幂求第 L 项
-// 复杂度：O(r^2 log L)，r≤1999
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
 using namespace std;
-typedef long long ll;
-const ll MOD = 20201114;
 
-int k, p, r;
-ll L;
-vector<ll> coef;   // coef[t], t=1..r
-vector<ll> initF;
+const long long MOD = 20201114;
+int k, p;
+long long L;
+int M;
+vector<pair<int, long long>> non_zero_c; // 记录多项式中系数不为 0 的项
 
-vector<ll> mul(const vector<ll>& a, const vector<ll>& b) {
-    vector<ll> c(2 * r, 0);
-    for (int i = 0; i < r; ++i) if (a[i])
-        for (int j = 0; j < r; ++j) if (b[j])
-            c[i + j] = (c[i + j] + a[i] * b[j]) % MOD;
-    for (int deg = 2 * r - 1; deg >= r; --deg) {
-        if (!c[deg]) continue;
-        for (int t = 1; t <= r; ++t)
-            c[deg - t] = (c[deg - t] + c[deg] * coef[t]) % MOD;
+// 核心函数：多项式乘法与取模
+vector<long long> multiply(const vector<long long>& A, const vector<long long>& B) {
+    // 使用 unsigned long long 延迟取模，避免内层循环 % 运算拖慢速度
+    vector<unsigned long long> R(2 * M, 0);
+    
+    for (int i = 0; i < M; ++i) {
+        if (!A[i]) continue;
+        unsigned long long Ai = A[i];
+        for (int j = 0; j < M; ++j) {
+            R[i + j] += Ai * B[j];
+            // Ai * B[j] 最大为 4*10^14，累加 2000 次最大为 8*10^17
+            // 远小于 unsigned long long 的上限 1.8*10^19，绝对不会溢出！
+        }
     }
-    c.resize(r);
-    return c;
+    
+    // 累加完后再统一取模
+    vector<long long> R_final(2 * M);
+    for (int i = 0; i < 2 * M; ++i) {
+        R_final[i] = R[i] % MOD;
+    }
+
+    // 利用特征多项式 P(x) = 0 进行降次取模
+    for (int i = 2 * M - 2; i >= M; --i) {
+        if (!R_final[i]) continue;
+        // 只有 7 个非零项，O(7) 极速降次
+        for (auto& term : non_zero_c) {
+            int j = term.first;
+            long long coef = term.second;
+            R_final[i - j] = (R_final[i - j] + R_final[i] * coef) % MOD;
+        }
+    }
+    R_final.resize(M);
+    return R_final;
 }
 
-ll kitamasa(ll N) {
-    if (N < r) return initF[N];
-    vector<ll> res(r, 0), base(r, 0);
-    res[0] = 1; base[1] = 1;
-    while (N > 0) {
-        if (N & 1) res = mul(res, base);
-        base = mul(base, base);
-        N >>= 1;
+// 多项式快速幂
+vector<long long> power(long long exp) {
+    vector<long long> res(M, 0);
+    res[0] = 1; // 结果初始化为 1 (多项式 x^0)
+    vector<long long> base(M, 0);
+    base[1] = 1; // 底数初始化为 x
+    
+    while (exp > 0) {
+        if (exp % 2 == 1) res = multiply(res, base);
+        base = multiply(base, base);
+        exp /= 2;
     }
-    ll ans = 0;
-    for (int i = 0; i < r; ++i) ans = (ans + res[i] * initF[i]) % MOD;
-    return ans;
+    return res;
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin >> k >> p >> L;
+    // 极速 I/O
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    if (!(cin >> k >> p >> L)) return 0;
 
-    int R = 2 * k + 5;
-    vector<ll> F(R, 0), G(R, 0);
-    F[0] = 1;
-    for (int i = 1; i < R; ++i) {
-        for (int j = 1; j <= p - 1; ++j) if (i - j >= 0)
-            F[i] = (F[i] + F[i - j] + G[i - j]) % MOD;
-        for (int j = p; j <= k; ++j) if (i - j >= 0)
-            G[i] = (G[i] + F[i - j]) % MOD;
+    M = k + p + 1; // 递推阶数
+
+    // 1. 预处理块组合数 C[w]
+    vector<long long> C(k + p, 0);
+    for (int w = 1; w < k + p; ++w) {
+        if (w < p) C[w] = (C[w] + 1) % MOD;
+        long long min_x = max((long long)p, (long long)w - p + 1);
+        long long max_x = min((long long)k, (long long)w - 1);
+        if (min_x <= max_x) {
+            C[w] = (C[w] + (max_x - min_x + 1)) % MOD;
+        }
     }
 
-    r = max(1, k + p - 1);
-    coef.assign(r + 1, 0);
-    for (int t = 1; t <= p - 1; ++t) coef[t] = 1;
-    for (int j = 1; j <= p - 1; ++j)
-        for (int h = p; h <= k; ++h)
-            coef[j + h] = (coef[j + h] + 1) % MOD;
-    initF.assign(r, 0);
-    for (int i = 0; i < r; ++i) initF[i] = F[i];
+    // 对于很小的 L，直接 O(M) 跑基础 DP 输出即可，无需搞多项式
+    long long calc_len = (L <= 2 * M) ? L : 2 * M;
+    vector<long long> F(calc_len + 1, 0);
+    F[0] = 1;
+    for (int i = 1; i <= calc_len; ++i) {
+        for (int w = 1; w < k + p; ++w) {
+            if (i - w >= 0) {
+                F[i] = (F[i] + C[w] * F[i - w]) % MOD;
+            }
+        }
+    }
 
-    ll FL = kitamasa(L);
-    ll GL = 0;
-    for (int h = p; h <= k; ++h) if (L - h >= 0)
-        GL = (GL + kitamasa(L - h)) % MOD;
-    cout << (FL + GL) % MOD << "\n";
+    // 获取答案的公式函数：Ans = F[L] + sum(F[L-x])
+    auto get_ans = [&](long long idx) {
+        long long ans = F[idx];
+        for (int x = p; x <= k; ++x) {
+            if (idx - x >= 0) ans = (ans + F[idx - x]) % MOD;
+        }
+        return ans;
+    };
+
+    if (L <= 2 * M) {
+        cout << get_ans(L) << "\n";
+        return 0;
+    }
+
+    // 2. 提取特征多项式系数 (7 项)
+    vector<long long> c(M + 1, 0);
+    auto add_c = [&](int idx, long long val) {
+        c[idx] = (c[idx] + val % MOD + MOD) % MOD;
+    };
+    add_c(1, 3);
+    add_c(2, -2);
+    add_c(p, -1);
+    add_c(p + 1, 2);
+    add_c(2 * p, -1);
+    add_c(k + 2, -1);
+    add_c(k + p + 1, 1);
+
+    // 提取出不为 0 的项，加速后续降次过程
+    for (int i = 1; i <= M; ++i) {
+        if (c[i] > 0) non_zero_c.push_back({i, c[i]});
+    }
+
+    // 3. 构建多项式 R(x) = x^{L-k} mod P(x)
+    vector<long long> R = power(L - k);
+    
+    // 构建初始累加算子多项式 Init(x) = x^k + sum_{j=p}^k x^{k-j}
+    vector<long long> Init(M, 0);
+    Init[k] = 1;
+    for (int j = p; j <= k; ++j) {
+        Init[k - j] = (Init[k - j] + 1) % MOD;
+    }
+
+    // 4. 将 R(x) 与 Init(x) 结合
+    vector<long long> Final = multiply(R, Init);
+
+    // 5. 算出最终线性组合的结果
+    long long final_ans = 0;
+    for (int i = 0; i < M; ++i) {
+        final_ans = (final_ans + Final[i] * F[i]) % MOD;
+    }
+
+    cout << final_ans << "\n";
     return 0;
 }

@@ -78,6 +78,12 @@ $$F_i=\sum_{j=1}^{p-1}(F_{i-j}+G_{i-j}),\quad G_i=\sum_{j=p}^{k}F_{i-j},\quad F_
 
 官方样例 $1/1$ 通过。
 
+## OJ 实测
+
+- 提交蓝桥云课 OJ：**100%**
+- 本目录 `sol.cpp` 即该次通过评测的代码，可直接复跑。
+- 判题数据：`samples/judge1.in` / `judge1.out` 起共 1 组（取自提交详情页「下载输入/输出数据」）。
+
 ## 文件
 
 - `sol.cpp`：状态 DP + Kitamasa 快速求线性递推第 $L$ 项。

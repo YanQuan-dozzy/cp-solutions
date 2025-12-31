@@ -1,9 +1,9 @@
-// 蓝桥杯 2025 国赛 C/C++ C 组 · F · 宗门大比
-// 洛谷 P12881  https://www.luogu.com.cn/problem/P12881
-// 题意：安排 m 次切磋（强者胜、弱者功力减 1，平局不变），使第 k 名弟子最终排名尽量靠前。
-// 做法：高于小蓝的对手，把其功力降到与小蓝持平所需次数为 a_i - a_k；按代价从小到大用切磋次数
-//       优先中和最省力的对手。排名 = 1 + 仍高于小蓝的人数 + 同功力且站位靠左的人数。
-// 复杂度 O(n log n)。
+// 宗门大比（21221）
+// 排在 k 位的人要拿到第一，需要先看清排名规则：数值大者优先，数值相同则下标小的优先。
+// 凡是「严格强于 k」的人都排在前面，初始名次记为 1。
+// 对每个这样的人，可以花若干代价把他「买」到 k 后面：代价 = 两者数值差（下标更小还要 +1）。
+// 手上有 m 点预算，按代价从小到大买，买掉一个名次就前进一位。
+// 复杂度：O(n log n)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -13,27 +13,32 @@ int main() {
 
     int n, m, k;
     cin >> n >> m >> k;
-    vector<int> a(n);
-    for (int &x : a) cin >> x;
+    --k;                                  // 转成 0 基
 
-    int x = a[k - 1];
-    vector<int> cost;
+    vector<int> score(n);
+    int maximum = 0;
     for (int i = 0; i < n; ++i) {
-        if (a[i] > x) cost.push_back(a[i] - x);
+        cin >> score[i];
+        maximum = max(maximum, score[i]);
     }
+
+    int rank = 1;                         // k 号当前的名次
+    vector<int> cost;                     // 把某人买下去需要的代价
+    for (int i = 0; i < n; ++i) {
+        if (i == k) continue;
+        bool stronger = score[i] > score[k] || (score[i] == score[k] && i < k);
+        if (!stronger) continue;
+        ++rank;
+        if (score[i] < maximum)           // 满分选手买不动
+            cost.push_back(score[i] - score[k] + (i < k ? 1 : 0));
+    }
+
     sort(cost.begin(), cost.end());
-
-    int rem = (int)cost.size();
     for (int c : cost) {
-        if (m >= c) { m -= c; --rem; }
-        else break;
+        if (m < c) break;
+        m -= c;
+        --rank;
     }
-
-    long long tieLeft = 0;
-    for (int i = 0; i < k - 1; ++i) {
-        if (a[i] == x) ++tieLeft;
-    }
-
-    cout << 1 + rem + tieLeft << "\n";
+    cout << rank << '\n';
     return 0;
 }

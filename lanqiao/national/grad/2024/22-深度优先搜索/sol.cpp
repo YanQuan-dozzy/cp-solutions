@@ -1,15 +1,29 @@
 // 蓝桥杯 2024 国赛 研究生组 · V · 深度优先搜索
-// 合法 DFS 先序深度序列的判定：
-//   首项必须为 0；对 i≥2，新结点要么是当前结点的孩子（深度 = 上一深度+1），
-//   要么回溯到某个栈上祖先再访问其孩子，深度 d 满足 1 ≤ d ≤ 上一深度+1。
-// （深度 0 只有根结点，只能出现一次。）
-// DP：dp[d] 表示处理到当前位置、结束在深度 d 的方案数。
-// 固定值 v：dp'[v] = Σ_{e≥v-1} dp[e]；填 -1：dp'[d] = Σ_{e≥d-1} dp[e]，d=1..max+1。
-// 本实现为 O(n²) 后缀和 DP，可过 n≤300 的 50% 数据。
+// 判断序列能否成为某有根树 DFS 先序深度序列：
+//   a1=0；i≥2 时 1 ≤ a_i ≤ a_{i-1}+1（可回溯到栈上祖先再访问孩子），深度 0 仅根出现一次。
+// 朴素 DP dp[d] = 处理到当前位置结束在深度 d 的方案数，固定值/−1 做后缀和转移，
+// 是 O(n²)，n≤1e6 过不去。
+//
+// 优化：相邻两个固定锚点之间是一段连续 −1，状态在锚点处退化为单点。
+// 把 DP 转移投影成格路计数，用反射容斥得到一段（起点深度 dL、终点深度 dR、
+// 间隔 h 步，m=h+1）的方案数：
+//   C(2m-3-dR+dL, m-2) − C(2m-3-dR+dL, m-dR-2)
+// 各段方案数相乘；末尾一段全 −1 时枚举终点深度求和。
+// 预处理阶乘/逆阶乘到 2n，组合数 O(1)，整体 O(n)。
 #include <bits/stdc++.h>
 using namespace std;
 
-const long long MOD = 1000000007;
+static constexpr long long MOD = 1000000007;
+
+long long pow_mod(long long x, long long e, long long mod) {
+    long long r = 1;
+    while (e) {
+        if (e & 1) r = r * x % mod;
+        x = x * x % mod;
+        e >>= 1;
+    }
+    return r;
+}
 
 int main() {
     ios::sync_with_stdio(false);
@@ -20,34 +34,62 @@ int main() {
     vector<int> a(n);
     for (int &x : a) cin >> x;
 
-    vector<long long> dp(n + 2, 0);
-    if (a[0] == 0 || a[0] == -1) dp[0] = 1;
-    else { cout << 0 << "\n"; return 0; }
+    if (a[0] != -1 && a[0] != 0) { cout << 0 << "\n"; return 0; }
+    a[0] = 0;
+    if (n == 1) { cout << 1 << "\n"; return 0; }
+    if (a[1] != -1 && a[1] != 1) { cout << 0 << "\n"; return 0; }
+    a[1] = 1;
 
-    int maxD = 0;
     for (int i = 1; i < n; ++i) {
-        vector<long long> suf(n + 2, 0);
-        for (int d = maxD; d >= 0; --d)
-            suf[d] = (suf[d + 1] + dp[d]) % MOD;
-
-        vector<long long> ndp(n + 2, 0);
-        vector<int> targets;
-        if (a[i] == -1) {
-            for (int d = 1; d <= maxD + 1; ++d) targets.push_back(d);
-        } else {
-            targets.push_back(a[i]);
+        if (a[i] != -1) {
+            if (a[i] == 0 || a[i] > n) { cout << 0 << "\n"; return 0; }
         }
-        for (int d : targets) {
-            if (d < 1 || d > n + 1) continue;
-            int e = max(0, d - 1);
-            ndp[d] = suf[e];
+        if (i >= 2 && a[i - 1] != -1 && a[i] != -1 && a[i] > a[i - 1] + 1) {
+            cout << 0 << "\n"; return 0;
         }
-        dp.swap(ndp);
-        maxD = min(n, maxD + 1);
     }
 
-    long long ans = 0;
-    for (int d = 0; d <= maxD; ++d) ans = (ans + dp[d]) % MOD;
-    cout << ans << "\n";
+    int lim = 2 * n + 5;
+    vector<long long> fact(lim + 1), invf(lim + 1);
+    fact[0] = 1;
+    for (int i = 1; i <= lim; ++i) fact[i] = fact[i - 1] * i % MOD;
+    invf[lim] = pow_mod(fact[lim], MOD - 2, MOD);
+    for (int i = lim; i >= 1; --i) invf[i - 1] = invf[i] * i % MOD;
+
+    auto C = [&](int N, int K) -> long long {
+        if (K < 0 || K > N || N < 0) return 0;
+        return fact[N] * invf[K] % MOD * invf[N - K] % MOD;
+    };
+
+    auto runFactor = [&](int dL, int dR, int h) -> long long {
+        int m = h + 1;
+        long long v = (C(2 * m - 3 - dR + dL, m - 2)
+                     - C(2 * m - 3 - dR + dL, m - dR - 2)) % MOD;
+        if (v < 0) v += MOD;
+        return v;
+    };
+
+    long long res = 1;
+    int l = 1;
+    while (l < n) {
+        int r = l + 1;
+        while (r < n && a[r] == -1) ++r;
+
+        if (r == n) {  // 末尾一段全为 −1，枚举终点深度
+            int h = n - 1 - l;
+            if (h == 0) break;
+            long long s = 0;
+            for (int dR = 1; dR <= n; ++dR)
+                s = (s + runFactor(a[l], dR, h)) % MOD;
+            res = res * s % MOD;
+            break;
+        }
+
+        int h = r - l;
+        res = res * runFactor(a[l], a[r], h) % MOD;
+        l = r;
+    }
+
+    cout << res << "\n";
     return 0;
 }

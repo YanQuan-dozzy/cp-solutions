@@ -2,7 +2,7 @@
 
 > 2023 国赛 Java B 组 · 编程 · ★★★ · 洛谷 [P12221](https://www.luogu.com.cn/problem/P12221)
 > 组别：Java B 组
-> 状态：⏳ 待补题解
+> 验证：官方样例 1/1 通过
 
 ## 题面
 
@@ -59,20 +59,39 @@
 
 ## 思路
 
-（待补）
+不要按公差 $d$ 逐层枚举（那样是 $O(n^2)$）。固定位置 $i$，该位置对应 $b_i=i\cdot d$，条件是 $a_i\mid i\cdot d$。
+
+令 $g=\gcd(a_i,i)$，把 $a_i$ 与 $i$ 的公因子约掉：条件等价于
+
+$$\frac{a_i}{g}\ \big|\ d$$
+
+$d$ 取 $1\dots n$，其中是 $a_i/g$ 倍数的个数为
+
+$$\left\lfloor\frac{n}{a_i/g}\right\rfloor$$
+
+对所有位置 $i$ 累加，即为 $\sum_{d=1}^n S_d$。该式也等于 $n\cdot i/\operatorname{lcm}(a_i,i)$。
 
 ## 实现要点
 
-（待补）
+- 逐位置求 `gcd(a_i, i)`，`ans += n / (a_i / g)`。
+- 累加用 `long`：单项 ≤ $n$，总和上界 $n^2=10^{10}$。
+- 读入用 `BufferedReader` + `StringTokenizer`。
 
 ## 坑点
 
-（待补）
+- 整除条件是 $a_i\mid i\cdot d$，不是 $a_i\mid d$；必须先和下标 $i$ 约掉公因子，直接判断 $a_i\mid d$ 会漏算。
+- 下标 $i$ 从 1 开始，不要误用 0 下标参与 gcd。
+- $a_i\le n$，但中间的 $i\cdot d$ 可能较大，本解法不计算该乘积，规避了乘法溢出。
 
 ## 验证
 
-（待补）
+```bash
+python .tmp_lanqiao/check_java.py lanqiao/national/java-b/2023/06-序列
+```
+
+官方样例通过：`4 / 2 2 3 1` → `14`，与样例说明中 $3+4+3+4$ 一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`

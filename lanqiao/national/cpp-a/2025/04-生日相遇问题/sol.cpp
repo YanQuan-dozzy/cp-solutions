@@ -1,52 +1,44 @@
-// 蓝桥杯 2025 国赛 C/C++ A 组 · D · 生日相遇问题
-// 思路：枚举 [2025, 2025+k] 每一年，分别计算两个生日在该年的星期几，相同则输出。
-// 闰年：能被 4 整除但不能被 100 整除，或能被 400 整除；2 月 29 日在非闰年按 2 月 28 日算。
-// 复杂度：O(k)，k ≤ 50。
+// 生日相遇问题（21231）
+// 从 2025 年开始往后 k 年，问哪些年份里「m 月 d1 日」和「n 月 d2 日」落在同一个星期几。
+// 做法：把日期换算成「距 2025-01-01 的天数」，两个日期相差 7 的整数倍即同一天星期。
+// 2 月 29 日在平年按 28 日算（题目口径）。
+// 复杂度：O(k * 12)
 #include <bits/stdc++.h>
 using namespace std;
 
-int m1, d1, m2, d2, k;
-
-bool leap(int y) {
-    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+static bool isLeap(int y) {
+    return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
 }
 
-// 每月天数（平年）
-int dm[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-
-// 某年某月某日是该年的第几天；2 月 29 日遇非闰年按 2 月 28 日处理
-int dayOfYear(int y, int m, int d) {
-    if (m == 2 && d == 29 && !leap(y)) d = 28;
-    int feb = leap(y) ? 29 : 28;
-    int ans = 0;
-    for (int i = 1; i < m; ++i) ans += (i == 2 ? feb : dm[i]);
-    return ans + d;
+static int daysInMonth(int y, int m) {
+    static const int d[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    return (m == 2 && isLeap(y)) ? 29 : d[m - 1];
 }
 
-// 2025 年以来累计天数
-long long daysBefore(int y) {
-    long long res = 0;
-    for (int i = 2025; i < y; ++i) res += leap(i) ? 366 : 365;
-    return res;
-}
-
-// 星期几：返回 0..6；2025-01-01 为星期三，用样例校准偏移
-int weekday(int y, int m, int d) {
-    long long total = daysBefore(y) + dayOfYear(y, m, d) - 1;
-    return ((total % 7) + 3) % 7;
+// (y, m, d) 距 2025-01-01 的天数，d 已按平年规则修正过
+static long long dayOffset(int y, int m, int d) {
+    long long days = 0;
+    for (int yy = 2025; yy < y; ++yy) days += isLeap(yy) ? 366 : 365;
+    for (int mm = 1; mm < m; ++mm) days += daysInMonth(y, mm);
+    return days + d - 1;
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    cin >> m1 >> d1 >> m2 >> d2 >> k;
-    bool any = false;
-    for (int y = 2025; y <= 2025 + k; ++y) {
-        if (weekday(y, m1, d1) == weekday(y, m2, d2)) {
+
+    int m, d1, n, d2, k;
+    cin >> m >> d1 >> n >> d2 >> k;
+
+    bool found = false;
+    for (int y = 2025; y < 2025 + k; ++y) {
+        int a = (m == 2 && d1 == 29 && !isLeap(y)) ? 28 : d1;
+        int b = (n == 2 && d2 == 29 && !isLeap(y)) ? 28 : d2;
+        if (dayOffset(y, m, a) % 7 == dayOffset(y, n, b) % 7) {
             cout << y << '\n';
-            any = true;
+            found = true;
         }
     }
-    if (!any) cout << "No Answer\n";
+    if (!found) cout << "No Answer\n";
     return 0;
 }

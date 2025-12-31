@@ -1,9 +1,8 @@
 # C · 整数变换
 
-> 2023 国赛 Java A 组 · 编程 · ★ · 洛谷 [P10985](https://www.luogu.com.cn/problem/P10985)
-> 组别：Python A 组 · Java A 组
-> 同题也出现在：Python A 组
-> 状态：⏳ 待补题解
+> 2023 国赛 Java A 组 · 编程 · ★★ · 数位和 / 恒等式加速
+> 组别：Python A 组 · Java A 组 · 洛谷 [P10985](https://www.luogu.com.cn/problem/P10985)
+> 验证：官方样例 1/1 通过
 
 ## 题面
 
@@ -47,20 +46,30 @@
 
 ## 思路
 
-（待补）
+设 $n=10a+b$，则 $\operatorname{digitSum}(n)=\operatorname{digitSum}(a)+b$，一步之后
+
+$$n'=10a+b-\operatorname{digitSum}(a)-b=10a-\operatorname{digitSum}(a).$$
+
+也就是说**个位会被直接抵消**，每步只需要对 $n/10$ 求一次数位和。$n\le10^9$ 时数位和不超过 81，
+步数量级是 $n/\text{平均数位和}$，最坏（$n=10^9$）约 $2.56\times10^7$ 步，配合 $O(1)$ 数位和可以跑完。
 
 ## 实现要点
 
-（待补）
+- 预处理 $0\sim9999$ 的数位和表，任意 $\le10^9$ 的数 3 次查表拼出数位和。
+- 每步 `n = 10 * (n / 10) - digitSum(n / 10)`，步数用 `long`。
+- 实测 $n=10^9$ 需 25632474 步、约 0.23 s（不含 JVM 启动）。
 
 ## 坑点
 
-（待补）
+- 直接写 `n -= digitSum(n)` 也对，但每步都要现算全部数位，常数更大。
+- $n<10$ 时 $n/10=0$，一步直接到 0，别让 `digitSum(0)` 之外的逻辑参与。
+- 样例 $23\to18\to9\to0$ 是 3 分钟，循环要"先变再计数"。
 
 ## 验证
 
-（待补）
+官方样例 1/1 通过（23 → 3）。另测边界：$n=1\to1$、$n=999999999\to25632473$、$n=10^9\to25632474$。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`

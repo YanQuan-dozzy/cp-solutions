@@ -1,62 +1,71 @@
-// 蓝桥杯 2023 国赛 C/C++ B 组 · J · 逃跑
-// 编程：树上每个星球可往父结点走，或跳向根路径上最近的跳板星球；跳跃以概率 p 失败，
-//       失败则退到父结点且该跳板失效。求随机选起点到根的期望最短时间，保留两位小数。
-// 做法：按根到结点的顺序递推。pp[u] = p^(根到 u 路径上的跳板数)；
-//       若父结点是跳板：dp[u]=dp[fa]+1；否则 dp[u]=dp[fa]+pp[u]。
-//       期望 = 所有结点 dp 之和 / n。迭代 BFS 递推，避免 1e6 链状树递归爆栈。
-// 复杂度 O(n)。
+// 逃跑（17112）
+// 树上从 1 号点出发，路径上每遇到一个「标记点」就会拖慢速度：
+// 设当前路径上已经过 t 个标记点，则走到非标记儿子时这一步的耗时是 p^t，走到标记儿子固定是 1。
+// 求所有点到根路径耗时之和的平均值，再 +1 输出（保留两位小数）。
+// 做法：一次 DFS 维护 t 与 f[]（根到该点的累计耗时），非递归实现避免 1e6 深链爆栈。
+// 复杂度：O(n log n)（pow 的代价）
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+static const int MAXN = 1000005;
+static const int MAXE = 2000005;
 
+int head[MAXN], to[MAXE], nxt[MAXE], ecnt;
+static inline void addEdge(int u, int v) {
+    to[++ecnt] = v;
+    nxt[ecnt] = head[u];
+    head[u] = ecnt;
+}
+
+int main() {
     int n, m;
     double p;
-    cin >> n >> m >> p;
+    if (scanf("%d%d%lf", &n, &m, &p) != 3) return 0;
 
-    vector<vector<int>> g(n + 1);
-    for (int i = 0; i < n - 1; ++i) {
+    for (int i = 1; i < n; ++i) {
         int u, v;
-        cin >> u >> v;
-        g[u].push_back(v);
-        g[v].push_back(u);
+        scanf("%d%d", &u, &v);
+        addEdge(u, v);
+        addEdge(v, u);
     }
 
-    vector<char> flag(n + 1, 0);
+    vector<char> marked(n + 1, 0);
     for (int i = 0; i < m; ++i) {
-        int x;
-        cin >> x;
-        flag[x] = 1;
+        int v;
+        scanf("%d", &v);
+        marked[v] = 1;
     }
 
-    vector<int> parent(n + 1, 0);
-    vector<double> dp(n + 1, 0), pp(n + 1, 1.0);
-    queue<int> q;
-    q.push(1);
-    parent[1] = -1;
+    vector<double> f(n + 1, 0.0);          // 根到该点的期望代价
+    int onPath = 0;                        // 当前路径上已遇到的标记点数
 
-    double total = 0.0;
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();
-        if (u != 1) total += dp[u];
+    // 事件栈：(节点, 父节点, 阶段)  阶段 0 = 进入，1 = 退出
+    struct Event { int u, par, phase; };
+    vector<Event> st;
+    st.reserve(n * 2);
+    st.push_back({1, 0, 0});
 
-        for (int v : g[u]) {
-            if (v == parent[u]) continue;
-            parent[v] = u;
-            // pp[v] = p^(根到 v 路径上的跳板数)，父结点 u 是跳板则再乘一次 p
-            pp[v] = flag[u] ? pp[u] * p : pp[u];
-            if (flag[u]) {
-                dp[v] = dp[u] + 1.0;
-            } else {
-                dp[v] = dp[u] + pp[v];
-            }
-            q.push(v);
+    while (!st.empty()) {
+        Event e = st.back();
+        st.pop_back();
+
+        if (e.phase == 1) {                // 离开节点：撤销计数
+            if (marked[e.u]) --onPath;
+            continue;
+        }
+        if (marked[e.u]) ++onPath;         // 进入节点：先记账
+        st.push_back({e.u, e.par, 1});     // 退出事件压在儿子之后
+
+        for (int id = head[e.u]; id; id = nxt[id]) {
+            int v = to[id];
+            if (v == e.par) continue;
+            f[v] = marked[e.u] ? f[e.u] + 1.0 : f[e.u] + pow(p, onPath);
+            st.push_back({v, e.u, 0});
         }
     }
 
-    printf("%.2lf\n", total / n);
+    double total = 0;
+    for (int i = 1; i <= n; ++i) total += f[i];
+    printf("%.2lf\n", total / n + 1.0);
     return 0;
 }

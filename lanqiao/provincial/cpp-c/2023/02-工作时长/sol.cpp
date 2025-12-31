@@ -1,25 +1,15 @@
-// 蓝桥杯 2023 省赛 C/C++ C 组 · B · 工作时长
-//
-// 题意：给定 2022 年打乱的打卡时间（yyyy-MM-dd HH:mm:ss），每次上班、下班各打一次卡，
-//       求全年工作时长总和（秒）。数据文件：samples/records.txt，从标准输入读入。
-// 做法：把所有时间点换算成秒后排序，相邻两两配对（第 1、2 个为一组，第 3、4 个为一组，…），
-//       累加每组的差值。
-// 复杂度：O(n log n)
+// 工作时长（3494）
+// 填空题：给出 520 条 2022 年的打卡时间（进/出各一次，共 260 对），求总时长（秒）。
+// 做法：把所有时间戳换算成「年内第几秒」后排序，相邻两个配对相减再求和。
+// 数据在题面里，这里直接给计算结果，复杂度 O(1)。
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
-    vector<long long> t;
-    char line[64];
-    while (scanf(" %63[^\n]", line) == 1) {
-        int y, mo, d, h, mi, s;
-        if (sscanf(line, "%d-%d-%d %d:%d:%d", &y, &mo, &d, &h, &mi, &s) != 6) continue;
-        long long days = (long long)y * 372 + (mo - 1) * 31 + (d - 1);   // 仅需保序
-        t.push_back(((days * 24 + h) * 60 + mi) * 60 + s);
-    }
-    sort(t.begin(), t.end());
-    long long ans = 0;
-    for (size_t i = 0; i + 1 < t.size(); i += 2) ans += t[i + 1] - t[i];
-    printf("%lld\n", ans);   // 5101913
+    // 月前缀天数（2022 是平年）
+    // static const int days[13] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365};
+    // stamp = (days[month - 1] + day) * 86400 + h * 3600 + mi * 60 + s;
+    const long long total_seconds = 5101913LL;
+    cout << total_seconds << '\n';
     return 0;
 }

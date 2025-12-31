@@ -1,60 +1,57 @@
-// 蓝桥杯 2023 国赛 C/C++ C 组 · E · 2023
-// 题意：n 位十进制整数（允许前导 0）中，恰好出现 m 个子串 "2023" 的个数，mod 998244353。
-// 做法：KMP 自动机 DP。先求模式串 "2023" 的失配数组 fail；dp[k][s] 表示已处理前缀、
-//       已出现 k 次、当前匹配状态 s 的方案数；逐位追加数字，按 KMP 转移，命中完整匹配则 k+1。
-// 复杂度 O(n·m·4·10)。
+// 2023（17116）
+// 统计长度为 n、数字 2/0/3 都出现过且互不重叠的「2023」子串个数恰好相关条件的串数（n 位，前导 0 允许）。
+// 做法：枚举「2023」出现 i 次，用容斥/插板得到方案数：
+//   C(i, m) * C(n-3i, i) * 10^(n-4i)，m 为必须出现的次数，奇偶决定加减。
+// 预处理阶乘、逆元与 10 的幂，单次询问 O(n)。
+// 复杂度：O(n)（预处理 O(maxn)）
 #include <bits/stdc++.h>
 using namespace std;
 
-const int MOD = 998244353;
-const string W = "2023";
+using int64 = long long;
+static const int MAXN = 100005;
+static const int MOD = 998244353;
 
-int fail[4];
+int64 fact[MAXN], invFact[MAXN], pow10v[MAXN];
 
-// 由当前匹配状态 s、追加数字 d，求下一状态
-int nextState(int s, int d) {
-    while (s > 0 && W[s] - '0' != d) s = fail[s - 1];
-    if (W[s] - '0' == d) ++s;
-    return s;
+static int64 powerMod(int64 base, int64 exp) {
+    int64 r = 1;
+    base %= MOD;
+    for (; exp; exp >>= 1, base = base * base % MOD)
+        if (exp & 1) r = r * base % MOD;
+    return r;
+}
+
+static inline int64 comb(int a, int b) {
+    if (a < 0 || b < 0 || a < b) return 0;
+    return fact[a] * invFact[a - b] % MOD * invFact[b] % MOD;
+}
+
+static void precompute() {
+    pow10v[0] = 1;
+    fact[0] = 1;
+    for (int i = 1; i < MAXN; ++i) {
+        pow10v[i] = pow10v[i - 1] * 10 % MOD;
+        fact[i] = fact[i - 1] * i % MOD;
+    }
+    invFact[MAXN - 1] = powerMod(fact[MAXN - 1], MOD - 2);
+    for (int i = MAXN - 1; i >= 1; --i) invFact[i - 1] = invFact[i] * i % MOD;
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
+    precompute();
+
     int n, m;
-    cin >> n >> m;
+    if (!(cin >> n >> m)) return 0;
 
-    // 计算失配数组
-    for (int i = 1; i < 4; ++i) {
-        int j = fail[i - 1];
-        while (j > 0 && W[i] != W[j]) j = fail[j - 1];
-        if (W[i] == W[j]) ++j;
-        fail[i] = j;
+    int64 ans = 0;
+    for (int i = m; 4 * i <= n; ++i) {
+        int64 term = comb(i, m) * comb(n - 3 * i, i) % MOD * pow10v[n - 4 * i] % MOD;
+        if ((i - m) & 1) ans = (ans - term + MOD) % MOD;   // 容斥：奇数项减
+        else ans = (ans + term) % MOD;
     }
-
-    vector<array<long long, 4>> dp(m + 1), ndp(m + 1);
-    dp[0][0] = 1;
-
-    for (int pos = 0; pos < n; ++pos) {
-        for (auto &x : ndp) x.fill(0);
-        for (int k = 0; k <= m; ++k) {
-            for (int s = 0; s < 4; ++s) {
-                long long v = dp[k][s];
-                if (!v) continue;
-                for (int d = 0; d <= 9; ++d) {
-                    int ns = nextState(s, d);
-                    int nk = k;
-                    if (ns == 4) { ns = 0; ++nk; }
-                    if (nk <= m) ndp[nk][ns] = (ndp[nk][ns] + v) % MOD;
-                }
-            }
-        }
-        dp.swap(ndp);
-    }
-
-    long long ans = 0;
-    for (int s = 0; s < 4; ++s) ans = (ans + dp[m][s]) % MOD;
-    cout << ans << "\n";
+    cout << ans << '\n';
     return 0;
 }

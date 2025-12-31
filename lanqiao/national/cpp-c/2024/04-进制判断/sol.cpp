@@ -1,50 +1,47 @@
-// 蓝桥杯 2024 国赛 C/C++ C 组 · D · 进制判断
-// 题意：给定字符串 A_i 与十进制上界 B_i，分别尝试 2/4/8/16 进制解释，
-//       若合法且值 ≤ B_i 的解释唯一，输出该值；否则输出 -1。
-// 做法：枚举四种进制，先校验数位合法性，再计算数值（超界即截断），用集合去重判唯一性。
-// 复杂度 O(n·4·|A_i|)。
+// 进制判断（20130）
+// 给定字符串表示的数与上限 b，判断它能在 2/4/8/16 进制中哪些进制下合法且数值不超过 b。
+// 恰好只有一种进制成立时输出该进制下的数值，否则输出 -1。
+// 复杂度：O(T * 4 * L)
 #include <bits/stdc++.h>
 using namespace std;
 
-int digitValue(char c) {
-    if (isdigit(c)) return c - '0';
-    return c - 'A' + 10;
-}
-
-bool validDigit(const string &s, int base) {
+// 按 base 解析；有非法数字或超过 limit 返回 -1
+static long long parseIn(const string &s, int base, long long limit) {
+    long long value = 0;
     for (char c : s) {
-        if (digitValue(c) >= base) return false;
+        int digit;
+        if (c >= '0' && c <= '9') digit = c - '0';
+        else if (c >= 'A' && c <= 'Z') digit = c - 'A' + 10;
+        else return -1;
+        if (digit >= base) return -1;
+        value = value * base + digit;
+        if (value > limit) return -1;
     }
-    return true;
+    return value;
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n;
-    cin >> n;
-    int bases[4] = {2, 4, 8, 16};
-
-    while (n--) {
+    int T;
+    cin >> T;
+    while (T--) {
         string s;
-        long long B;
-        cin >> s >> B;
+        long long limit;
+        cin >> s >> limit;
 
-        set<long long> good;
-        for (int base : bases) {
-            if (!validDigit(s, base)) continue;
-            long long val = 0;
-            bool overflow = false;
-            for (char c : s) {
-                val = val * base + digitValue(c);
-                if (val > B) { overflow = true; break; }
-            }
-            if (!overflow) good.insert(val);
+        static const int BASES[4] = {2, 4, 8, 16};
+        long long value = -1;
+        int hits = 0;
+        for (int base : BASES) {
+            long long v = parseIn(s, base, limit);
+            if (v != -1) { ++hits; value = v; }
         }
 
-        if (good.size() == 1) cout << *good.begin() << "\n";
-        else cout << -1 << "\n";
+        cout << (hits == 1 ? value : -1);
+        if (T) cout << '\n';
     }
+    cout << '\n';
     return 0;
 }

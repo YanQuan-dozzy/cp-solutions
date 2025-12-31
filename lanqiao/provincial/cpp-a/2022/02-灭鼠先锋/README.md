@@ -74,6 +74,12 @@ g++ -std=c++17 -O2 -o sol sol.cpp
 
 本题为结果填空，题面无输入输出样例，`samples/` 为空，`check.py` 显示 `NO SAMPLE`（正常跳过）。
 
+## OJ 实测
+
+- 提交蓝桥云课 OJ：**100%**
+- 本目录 `sol.cpp` 即该次通过评测的代码，可直接复跑。
+- 判题数据：`samples/judge1.in` / `judge1.out` 起共 1 组（取自提交详情页「下载输入/输出数据」）。
+
 ## 文件
 
 - `sol.cpp` —— 博弈搜索，输出答案 `VVVL`

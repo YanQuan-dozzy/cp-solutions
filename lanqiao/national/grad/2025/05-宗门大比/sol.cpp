@@ -1,10 +1,9 @@
-// 蓝桥杯 2025 国赛 研究生组 · E · 宗门大比
-// 题意：安排 m 次切磋（高胜低，低者 -1，平局不变），求小蓝最优排名。
-// 思路：排在小蓝前面的是功力更高者，以及功力相同且站位更靠左者。
-//       每次切磋可让一名对手 -1（用不败的高功力弟子作胜者反复切磋）。
-//       把每名“领先者”被压到不再领先所需的次数作为代价，从低到高依次使用 m 次切磋；
-//       剩余领先者数 +1 即最优排名。功力等于全局最大值者无法被压低，记为不可达。
-// 复杂度：O(n log n)。
+// 宗门大比（21221）
+// 排在 k 位的人要拿到第一，需要先看清排名规则：数值大者优先，数值相同则下标小的优先。
+// 凡是「严格强于 k」的人都排在前面，初始名次记为 1。
+// 对每个这样的人，可以花若干代价把他「买」到 k 后面：代价 = 两者数值差（下标更小还要 +1）。
+// 手上有 m 点预算，按代价从小到大买，买掉一个名次就前进一位。
+// 复杂度：O(n log n)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -14,31 +13,32 @@ int main() {
 
     int n, m, k;
     cin >> n >> m >> k;
-    vector<int> a(n + 1);
-    int mx = 0;
-    for (int i = 1; i <= n; ++i) { cin >> a[i]; mx = max(mx, a[i]); }
+    --k;                                  // 转成 0 基
 
-    int b = a[k];
-    vector<int> costs;
-    int ahead = 0;
+    vector<int> score(n);
+    int maximum = 0;
+    for (int i = 0; i < n; ++i) {
+        cin >> score[i];
+        maximum = max(maximum, score[i]);
+    }
 
-    for (int i = 1; i <= n; ++i) {
+    int rank = 1;                         // k 号当前的名次
+    vector<int> cost;                     // 把某人买下去需要的代价
+    for (int i = 0; i < n; ++i) {
         if (i == k) continue;
-        bool lead = (a[i] > b) || (a[i] == b && i < k);
-        if (!lead) continue;
-        ++ahead;
-        if (a[i] >= mx) continue;  // 无人能胜他，无法压低
-        int cost;
-        if (a[i] > b) cost = (i < k) ? (a[i] - b + 1) : (a[i] - b);
-        else cost = 1;  // 同功力且靠左，压到 b-1
-        costs.push_back(cost);
+        bool stronger = score[i] > score[k] || (score[i] == score[k] && i < k);
+        if (!stronger) continue;
+        ++rank;
+        if (score[i] < maximum)           // 满分选手买不动
+            cost.push_back(score[i] - score[k] + (i < k ? 1 : 0));
     }
 
-    sort(costs.begin(), costs.end());
-    for (int c : costs) {
-        if (m >= c) { m -= c; --ahead; }
-        else break;
+    sort(cost.begin(), cost.end());
+    for (int c : cost) {
+        if (m < c) break;
+        m -= c;
+        --rank;
     }
-    cout << ahead + 1 << "\n";
+    cout << rank << '\n';
     return 0;
 }

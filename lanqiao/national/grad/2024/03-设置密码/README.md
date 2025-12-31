@@ -79,6 +79,13 @@ a1@R7c1h(GO*q3)
 
 官方样例 official1 对拍通过（check.py PASS）。
 
+## OJ 实测
+
+- 提交蓝桥云课 OJ：**100%**
+- 本目录 `sol.cpp` 即该次通过评测的代码，可直接复跑。
+- 判题数据：`samples/judge1.in` / `judge1.out` 起共 1 组（取自提交详情页「下载输入/输出数据」）。
+- 复杂度：O(T * L)
+
 ## 文件
 
 - `sol.cpp` —— 分类判级（C++17）

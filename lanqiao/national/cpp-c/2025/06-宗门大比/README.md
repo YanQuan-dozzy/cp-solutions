@@ -74,6 +74,13 @@ g++ -O2 -std=c++17 -Wl,--stack,268435456 -o sol sol.cpp
 
 官方样例 1/1 通过（本地 g++ 编译运行，输出与 `samples/official1.out` 一致）。
 
+## OJ 实测
+
+- 提交蓝桥云课 OJ：**100%**
+- 本目录 `sol.cpp` 即该次通过评测的代码，可直接复跑。
+- 判题数据：`samples/judge1.in` / `judge1.out` 起共 1 组（取自提交详情页「下载输入/输出数据」）。
+- 复杂度：O(n log n)
+
 ## 文件
 
 - `sol.cpp` —— C++17 单文件实现，标准输入输出。

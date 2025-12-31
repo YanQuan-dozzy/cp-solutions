@@ -1,66 +1,71 @@
-// 蓝桥杯 2025 国赛 C/C++ A 组 · J · 公路
-// 思路：对每个公司（颜色）c，删去所有 c 色公路后，原树分成若干连通块。
-// 两点路径经过至少一条 c 色公路 ⇔ 两点不在同一连通块。
-// 因此需要申请 c 通行证的有序对数 = n(n-1) - Σ s(s-1)（s 为各连通块大小）。
-// 按颜色分组并查集，处理完一种颜色即回滚并查集。总边数 n-1，复杂度 O(n α(n))。
+// 公路（21225）
+// 树上每条边有个颜色（收费站），统计「有多少对点 (u,v) 的路径上至少缺一种颜色」。
+// 反过来算：总对数 = 颜色数 * n(n-1)；对每种颜色，路径上完全没有该颜色的点对
+// 等于该颜色在树上切出来的各个连通块内部的点对数之和，用总数减掉即为答案。
+// 做法：两遍 DFS —— 先求子树大小，再按颜色维护「当前连通块大小」，回溯时结算。
+// 复杂度：O(n + 颜色数)
 #include <bits/stdc++.h>
 using namespace std;
 
-int n;
-vector<int> parent_, sz_;
+static const int MAXN = 500010;
 
-int find(int x) {
-    while (parent_[x] != x) { parent_[x] = parent_[parent_[x]]; x = parent_[x]; }
-    return x;
+int n;
+long long bad;                                  // 不需要通行证的点对数（待从总数里减掉）
+vector<pair<int, int>> g[MAXN];                 // (邻点, 边颜色)
+int subtree[MAXN];
+int blockSize[MAXN];                            // 某颜色当前所在连通块的大小
+bool colorSeen[MAXN];
+int colorCount;
+
+void calcSize(int u, int parent) {
+    subtree[u] = 1;
+    for (auto [v, w] : g[u]) {
+        if (v == parent) continue;
+        calcSize(v, u);
+        subtree[u] += subtree[v];
+    }
 }
-void unite(int a, int b) {
-    a = find(a); b = find(b);
-    if (a == b) return;
-    if (sz_[a] < sz_[b]) swap(a, b);
-    parent_[b] = a; sz_[a] += sz_[b];
+
+void solve(int u, int parent) {
+    for (auto [v, w] : g[u]) {
+        if (v == parent) continue;
+
+        int saved = blockSize[w];               // 进入 v 之前，颜色 w 的连通块大小
+        blockSize[w] = subtree[v];              // 断掉 (u,v) 后，v 侧的同色块就是整棵子树
+
+        solve(v, u);
+
+        bad += 1LL * blockSize[w] * (blockSize[w] - 1) / 2 * 2;   // 结算 v 侧残余块（无序点对 *2）
+        blockSize[w] = saved - subtree[v];      // 回到 u 后，u 侧同色块要扣掉 v 子树
+    }
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+
     cin >> n;
-    vector<vector<pair<int, int>>> edges(n + 1);
-    for (int i = 1; i < n; ++i) {
+    if (n == 1) { cout << 0 << '\n'; return 0; }
+
+    for (int i = 0; i < n - 1; ++i) {
         int u, v, w;
         cin >> u >> v >> w;
-        edges[w].push_back({u, v});
+        g[u].push_back({v, w});
+        g[v].push_back({u, w});
+        if (!colorSeen[w]) {
+            colorSeen[w] = true;
+            ++colorCount;
+        }
     }
-    parent_.resize(n + 1);
-    sz_.assign(n + 1, 1);
-    for (int i = 1; i <= n; ++i) parent_[i] = i;
+    for (int c = 1; c < MAXN; ++c)
+        if (colorSeen[c]) blockSize[c] = n;     // 起初每种颜色都把整棵树连成一块
 
-    long long ans = 0;
-    vector<int> touched, roots;
-    vector<int> stamp(n + 1, 0);
-    int cur = 0;
-    for (int c = 1; c <= n; ++c) {
-        if (edges[c].empty()) continue;
-        ++cur;
-        touched.clear();
-        for (auto [u, v] : edges[c]) {
-            unite(u, v);
-            touched.push_back(u);
-            touched.push_back(v);
-        }
-        long long avoid = 0;
-        roots.clear();
-        for (int v : touched) {
-            int r = find(v);
-            if (stamp[r] != cur) {
-                stamp[r] = cur;
-                roots.push_back(r);
-            }
-        }
-        for (int r : roots) avoid += (long long)sz_[r] * (sz_[r] - 1);
-        ans += (long long)n * (n - 1) - avoid;
-        // 回滚并查集
-        for (int v : touched) { parent_[v] = v; sz_[v] = 1; }
-    }
-    cout << ans << '\n';
+    calcSize(1, 0);
+    solve(1, 0);
+
+    for (int c = 1; c < MAXN; ++c)              // 根所在的同色块最后结算
+        if (colorSeen[c]) bad += 1LL * blockSize[c] * (blockSize[c] - 1) / 2 * 2;
+
+    cout << 1LL * colorCount * n * (n - 1) - bad << '\n';
     return 0;
 }

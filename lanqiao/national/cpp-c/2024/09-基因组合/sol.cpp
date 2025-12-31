@@ -1,73 +1,114 @@
-// 蓝桥杯 2024 国赛 C/C++ C 组 · I · 基因组合
-// 题意：两人先后各选一个基因（异或组合）。先手激进(最大化)、后手稳健(最小化)。
-//       输出：小蓝先选时的最大异或值；小桥先选时的最小异或值。
-// 做法：对每个基因 i：
-//       - 最小异或伙伴：排序后只可能是相邻元素，取前驱/后继异或较小者；
-//       - 最大异或伙伴：01 字典树按位贪心取相反位。
-//       答案一 = max_i minXor(i)；答案二 = min_i maxXor(i)。
-// 复杂度 O(n·30)。
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
 
-struct Trie {
-    struct Node { int ch[2] = {0, 0}; int cnt = 0; };
-    vector<Node> tr;
-    Trie() { tr.emplace_back(); }
+const int MAXB = 30;  // 因为 a[i] ≤ 1e9 < 2^30
+
+struct TrieNode {
+    TrieNode* child[2];
+    int cnt;  // 经过该节点的数字个数
+    
+    TrieNode() {
+        child[0] = child[1] = nullptr;
+        cnt = 0;
+    }
+};
+
+class Trie {
+private:
+    TrieNode* root;
+    
+public:
+    Trie() {
+        root = new TrieNode();
+    }
+    
     void insert(int x) {
-        int u = 0;
-        ++tr[u].cnt;
-        for (int b = 29; b >= 0; --b) {
-            int bit = (x >> b) & 1;
-            if (!tr[u].ch[bit]) {
-                tr[u].ch[bit] = (int)tr.size();
-                tr.emplace_back();
+        TrieNode* node = root;
+        for (int i = MAXB; i >= 0; i--) {
+            int bit = (x >> i) & 1;
+            if (!node->child[bit]) {
+                node->child[bit] = new TrieNode();
             }
-            u = tr[u].ch[bit];
-            ++tr[u].cnt;
+            node = node->child[bit];
+            node->cnt++;
         }
     }
-    int maxXor(int x) {
-        int u = 0, ans = 0;
-        for (int b = 29; b >= 0; --b) {
-            int bit = (x >> b) & 1, want = 1 - bit;
-            int nxt = tr[u].ch[want];
-            if (nxt && tr[nxt].cnt > 0) {
-                ans |= (1 << b);
-                u = nxt;
+    
+    void remove(int x) {
+        TrieNode* node = root;
+        for (int i = MAXB; i >= 0; i--) {
+            int bit = (x >> i) & 1;
+            node = node->child[bit];
+            node->cnt--;
+        }
+    }
+    
+    // 查询与 x 异或的最大值
+    int queryMax(int x) {
+        TrieNode* node = root;
+        int res = 0;
+        for (int i = MAXB; i >= 0; i--) {
+            int bit = (x >> i) & 1;
+            int want = bit ^ 1;
+            if (node->child[want] && node->child[want]->cnt > 0) {
+                res |= (1 << i);
+                node = node->child[want];
             } else {
-                u = tr[u].ch[bit];
+                node = node->child[bit];
             }
         }
-        return ans;
+        return res;
+    }
+    
+    // 查询与 x 异或的最小值
+    int queryMin(int x) {
+        TrieNode* node = root;
+        int res = 0;
+        for (int i = MAXB; i >= 0; i--) {
+            int bit = (x >> i) & 1;
+            if (node->child[bit] && node->child[bit]->cnt > 0) {
+                node = node->child[bit];
+            } else {
+                res |= (1 << i);
+                node = node->child[bit ^ 1];
+            }
+        }
+        return res;
     }
 };
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
     int n;
     cin >> n;
-    vector<int> a(n), sorted;
-    for (auto &x : a) cin >> x;
-    sorted = a;
-    sort(sorted.begin(), sorted.end());
-
+    vector<int> a(n);
     Trie trie;
-    for (int x : a) trie.insert(x);
-
-    vector<int> minXor(n), maxXor(n);
-    for (int i = 0; i < n; ++i) {
-        int pos = lower_bound(sorted.begin(), sorted.end(), a[i]) - sorted.begin();
-        int mn = INT_MAX;
-        if (pos > 0) mn = min(mn, a[i] ^ sorted[pos - 1]);
-        if (pos + 1 < n) mn = min(mn, a[i] ^ sorted[pos + 1]);
-        minXor[i] = mn;
-        maxXor[i] = trie.maxXor(a[i]);
+    
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+        trie.insert(a[i]);
     }
-
-    int ans1 = *max_element(minXor.begin(), minXor.end());
-    int ans2 = *min_element(maxXor.begin(), maxXor.end());
-    cout << ans1 << " " << ans2 << "\n";
+    
+    // 情况1：小蓝先选
+    int ans1 = 0;
+    for (int x : a) {
+        trie.remove(x);
+        int minXor = trie.queryMin(x);
+        ans1 = max(ans1, minXor);
+        trie.insert(x);
+    }
+    
+    // 情况2：小桥先选
+    int ans2 = 1e9;
+    for (int x : a) {
+        trie.remove(x);
+        int maxXor = trie.queryMax(x);
+        ans2 = min(ans2, maxXor);
+        trie.insert(x);
+    }
+    
+    cout << ans1 << " " << ans2 << endl;
+    
     return 0;
 }

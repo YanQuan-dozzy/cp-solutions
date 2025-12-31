@@ -1,37 +1,50 @@
-// 蓝桥杯 2023 国赛 研究生组 · L · 最大算式
-// 题意：不改变顺序插入 +、*、(,) 使结果最大，输出 mod 1e9+7。
-// 做法：括号自由时算式等价于“若干求和块相乘”。DP：f[i] 为前 i 个数的最大值，
-//       枚举最后一个求和块 a[j+1..i]，f[i]=max f[j]·sum。用对数值比较大小，模值记录答案。
-// 说明：本实现为 O(n^2) DP，可通过样例；n=1e5 规模需结合 0/1 与 >=2 的结构优化。
+// 最大算式（17130）
+// 把 n 个数按顺序拼成算式求最大值：乘积优先，遇到 1 就并入相邻因子（1*x = x+1 更划算），
+// 遇到 0 直接跳过（乘上去只会变小）。规则如下，用栈维护当前因子：
+//   当前是 1 且栈非空：
+//     - 栈顶是 2 → 2+1 比 1*2 大，栈顶改成 3
+//     - 栈顶大于后一个数 → 把 1 并到后一个数上（后一个数 +1）
+//     - 否则栈顶 +1
+//   其余情况直接入栈。
+// 最后把栈里所有因子相乘，对 1e9+7 取模。
+// 复杂度：O(n)
 #include <bits/stdc++.h>
 using namespace std;
-typedef long long ll;
-const ll MOD = 1000000007;
+
+const long long MOD = 1000000007LL;
+const long long INF = 100000000LL;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n;
-    cin >> n;
-    vector<ll> a(n + 1), pref(n + 1, 0);
-    for (int i = 1; i <= n; ++i) { cin >> a[i]; pref[i] = pref[i - 1] + a[i]; }
+    if (!(cin >> n)) return 0;
 
-    vector<ll> val(n + 1, 0);
-    vector<double> lg(n + 1, -1e18);
-    val[0] = 1; lg[0] = 0;
+    vector<long long> a(n + 2, INF);      // 两侧加哨兵，省去边界判断
+    for (int i = 1; i <= n; ++i) cin >> a[i];
+
+    vector<long long> factor;
+    factor.reserve(n);
 
     for (int i = 1; i <= n; ++i) {
-        for (int j = 0; j < i; ++j) {
-            ll s = pref[i] - pref[j];
-            if (s == 0) continue;
-            double cand = lg[j] + log((double)s);
-            if (cand > lg[i]) {
-                lg[i] = cand;
-                val[i] = val[j] * (s % MOD) % MOD;
+        if (a[i] == 0) continue;          // 0 不参与
+        if (a[i] == 1 && !factor.empty()) {
+            long long top = factor.back();
+            if (top == 2) {
+                factor.back() = 3;        // 2 + 1 > 2 * 1
+            } else if (top > a[i + 1]) {
+                ++a[i + 1];               // 1 并给后一个数
+            } else {
+                factor.back() = top + 1;
             }
+        } else {
+            factor.push_back(a[i]);
         }
     }
-    cout << val[n] << "\n";
+
+    long long ans = 1;
+    for (long long x : factor) ans = ans * x % MOD;
+    cout << ans << '\n';
     return 0;
 }

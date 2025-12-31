@@ -1,34 +1,41 @@
-// 蓝桥杯 2023 国赛 C/C++ B 组 · F · 删边问题
-// 编程：无向图（允许重边）中删一条边，若原图恰好分成 2 个连通分量则合法，
-//       求两分量点权和之差的最小值；无合法方案输出 -1。
-// 做法：Tarjan 求桥（按边编号去重父边，重边不会被误判为桥），DFS 维护子树点权和；
-//       桥 u-v（v 为子结点）切开后一侧权和为 sub[v]，差值 |total - 2*sub[v]|，取最小。
-// 复杂度 O(N+M)；点权和用 long long。
+// 删边问题（17108）
+// 删掉一条边，让剩下的两棵子树权值和的差值最小，输出这个最小差值。
+// 只有桥（割边）才值得删：删桥后图恰好裂成两块。
+// 做法：Tarjan 求 dfn/low，顺带维护子树权值和；若 low[v] > dfn[u] 则 (u,v) 是桥，
+//       两块的和分别是 a[v] 与 sum-a[v]，差值 |sum-2a[v]|。
+// 图不连通时（从 1 出发搜不全）只能整体对半分，答案 |sum-2a[1]|；没有桥输出 -1。
+// 复杂度：O(n + m)
 #include <bits/stdc++.h>
 using namespace std;
 
-int n, m;
-vector<long long> w, sub;
-vector<vector<pair<int, int>>> g;  // (邻点, 边编号)
-vector<int> dfn, low;
-int timer = 0;
-long long total = 0, ans = LLONG_MAX;
-int comp = 0;
+static const int MAXN = 200005;
 
-void tarjan(int u, int parentEdge) {
+int n, m;
+long long weight[MAXN];          // 点权 / 子树权值和
+int dfn[MAXN], low[MAXN], timer;
+int head[MAXN], nxt[MAXN * 2], to[MAXN * 2], ecnt = 1;   // 边从 2 开始编号，反向边是 i^1
+long long total, best = LLONG_MAX;
+bool hasBridge = false;
+
+static inline void addEdge(int u, int v) {
+    to[++ecnt] = v;
+    nxt[ecnt] = head[u];
+    head[u] = ecnt;
+}
+
+void tarjan(int u, int inEdge) {
     dfn[u] = low[u] = ++timer;
-    sub[u] = w[u];
-    for (auto [v, eid] : g[u]) {
-        if (eid == parentEdge) continue;  // 按边编号跳过父边，重边保留
-        if (dfn[v] == 0) {
-            tarjan(v, eid);
+    for (int id = head[u]; id; id = nxt[id]) {
+        int v = to[id];
+        if (!dfn[v]) {
+            tarjan(v, id);
+            weight[u] += weight[v];                 // 合并子树
             low[u] = min(low[u], low[v]);
-            sub[u] += sub[v];
-            if (dfn[u] < low[v]) {  // 桥
-                long long diff = llabs(total - 2 * sub[v]);
-                ans = min(ans, diff);
+            if (low[v] > dfn[u]) {                  // (u,v) 是桥
+                hasBridge = true;
+                best = min(best, llabs(total - 2 * weight[v]));
             }
-        } else {
+        } else if (id != (inEdge ^ 1)) {            // 不用父边回头，但要走重边
             low[u] = min(low[u], dfn[v]);
         }
     }
@@ -39,35 +46,20 @@ int main() {
     cin.tie(nullptr);
 
     cin >> n >> m;
-    w.assign(n + 1, 0);
-    sub.assign(n + 1, 0);
-    g.assign(n + 1, {});
-    dfn.assign(n + 1, 0);
-    low.assign(n + 1, 0);
-
     for (int i = 1; i <= n; ++i) {
-        cin >> w[i];
-        total += w[i];
+        cin >> weight[i];
+        total += weight[i];
     }
-    for (int e = 1; e <= m; ++e) {
+    for (int i = 0; i < m; ++i) {
         int u, v;
         cin >> u >> v;
-        g[u].push_back({v, e});
-        g[v].push_back({u, e});
+        addEdge(u, v);
+        addEdge(v, u);
     }
 
-    for (int i = 1; i <= n; ++i) {
-        if (dfn[i] == 0) {
-            ++comp;
-            tarjan(i, 0);
-        }
-    }
-
-    // 原图不连通时，删一条边只会让分量数 +1，不可能恰好为 2 个
-    if (comp > 1 || ans == LLONG_MAX) {
-        cout << -1 << "\n";
-    } else {
-        cout << ans << "\n";
-    }
+    tarjan(1, 0);
+    if (weight[1] != total) cout << total - 2 * weight[1] << '\n';
+    else if (hasBridge) cout << best << '\n';
+    else cout << -1 << '\n';
     return 0;
 }

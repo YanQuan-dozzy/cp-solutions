@@ -1,8 +1,8 @@
-// 蓝桥杯 2025 国赛 C/C++ C 组 · E · 数字配对
-// 洛谷 P12880  https://www.luogu.com.cn/problem/P12880
-// 题意：最多选出多少对 (i,j)，i<j 且 a_j = a_i + 1，每个数至多使用一次。
-// 做法：从左到右扫描；若前面有待配对的 x-1 就配成一对，否则把当前 x 记为待配对。
-// 复杂度 O(n) 期望（哈希表）。
+// 数字配对（21211）
+// 每次可以从序列里挑两个值相差 1 的数配对（下标小的在前），已配对的下标不能再用，求最多配对数。
+// 做法：按值分桶存下标，从最小值往最大值扫，相邻两个桶之间用「从末尾往前」的双指针贪心配对；
+//       配掉的元素打上已用标记，轮到它当左边的桶时自然跳过（保证不会重复配对）。
+// 复杂度：O(n + V)，V 为值域
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -12,20 +12,42 @@ int main() {
 
     int n;
     cin >> n;
-    unordered_map<int, int> pending;
-    int ans = 0;
+
+    vector<int> value(n);
+    vector<vector<int>> bucket(1000002);   // 值 → 出现的下标
+    vector<char> used(n, 0);
+    int low = INT_MAX, high = 0;
 
     for (int i = 0; i < n; ++i) {
-        int x;
-        cin >> x;
-        if (pending[x - 1] > 0) {
-            --pending[x - 1];
-            ++ans;
-        } else {
-            ++pending[x];
-        }
+        cin >> value[i];
+        bucket[value[i]].push_back(i);
+        low = min(low, value[i]);
+        high = max(high, value[i]);
     }
 
-    cout << ans << "\n";
+    long long pairs = 0;
+    for (int v = low; v < high;) {
+        if (bucket[v].empty()) { ++v; continue; }
+        if (bucket[v + 1].empty()) { v += 2; continue; }
+
+        int left = (int)bucket[v].size() - 1;        // 左桶从后往前
+        int right = (int)bucket[v + 1].size() - 1;   // 右桶从后往前
+
+        while (left >= 0 && right >= 0) {
+            int li = bucket[v][left];
+            int ri = bucket[v + 1][right];
+            if (used[li]) { --left; continue; }       // 上一轮已配掉
+            if (used[ri]) { --right; continue; }
+            if (li < ri) {                            // 下标在前，可以配
+                ++pairs;
+                used[ri] = 1;
+                --right;
+            }
+            --left;
+        }
+        ++v;
+    }
+
+    cout << pairs << '\n';
     return 0;
 }

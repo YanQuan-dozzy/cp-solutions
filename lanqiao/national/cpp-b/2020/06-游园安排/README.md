@@ -86,6 +86,14 @@ g++ -O2 -std=c++17 -o sol sol.cpp
 
 官方样例 1/1 通过（输入 `WoAiLanQiaoBei`，输出 `AiLanQiao`）。
 
+## OJ 实测
+
+- 提交蓝桥云课 OJ：**100%**
+- 本目录 `sol.cpp` 即该次通过评测的代码，可直接复跑。
+- 判题数据：`samples/judge1.in` / `judge1.out` 起共 1 组（取自提交详情页「下载输入/输出数据」）。
+- 多语言：`sol.java`、`sol.py`（同题均已 OJ 实测 100%）。
+- 复杂度：时间 O(n log n)，空间 O(n)
+
 ## 文件
 
 - `sol.cpp` —— 名字离散化 + 树状数组求后缀最长链 + 字典序贪心重建。

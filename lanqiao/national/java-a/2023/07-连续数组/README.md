@@ -1,8 +1,8 @@
 # G · 连续数组
 
-> 2023 国赛 Java A 组 · 编程 · ★★★★ · 洛谷 [P12236](https://www.luogu.com.cn/problem/P12236)
-> 组别：Java A 组
-> 状态：⏳ 待补题解
+> 2023 国赛 Java A 组 · 编程 · ★★★ · 状压 DP / 排列计数
+> 组别：Java A 组 · 洛谷 [P12236](https://www.luogu.com.cn/problem/P12236)
+> 验证：官方样例 1/1 通过；与全排列暴力对拍 40 组一致
 
 ## 题面
 
@@ -52,20 +52,31 @@
 
 ## 思路
 
-（待补）
+$N\le15$、要数"排列 + 相邻关系约束"，标准状压 DP：
+
+$dp[\text{mask}][\text{last}]$ = 已放入集合 mask、末位是 last 的方案数。已放 $\text{len}=\operatorname{popcount}(\text{mask})$ 个，
+下一个位置就是 len，看关系 $rel[\text{len}-1]$（对应 $nums[\text{len}]\ \text{与}\ nums[\text{len}+1]$）：
+为 1 时只能放 last+1，为 0 时只要不是 last+1 都行。答案 $=\sum_{\text{last}}dp[全集][\text{last}]$。
 
 ## 实现要点
 
-（待补）
+- 状态数 $2^{15}\times15$，每个状态转移 $O(N)$，总计约 $7\times10^6$。
+- 方案数最大 $15!\approx1.3\times10^{12}$，必须 `long`。
+- $N=1$ 时没有第二行，单独输出 1。
 
 ## 坑点
 
-（待补）
+- "不连续"只表示 $nums[i+1]\ne nums[i]+1$，不是"相差 $\ge2$"：`3 1` 也算不连续。
+- $N=1$ 直接读第二行会读到空，要先特判。
+- 关系数组只有 $n-1$ 个，转移时下标是 `popcount-1`，别越界。
 
 ## 验证
 
-（待补）
+官方样例 1/1 通过（`5 / 0 0 1 1` → 3，对应 $[1,5,2,3,4]$、$[2,1,3,4,5]$、$[5,4,1,2,3]$）。
+
+与全排列暴力对拍 40 组（$n\le7$，随机关系串），结果全部一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`
