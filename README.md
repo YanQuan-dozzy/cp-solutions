@@ -1,8 +1,8 @@
 # cp-solutions
 
-个人算法题解集，233 题，按题集归类：
+个人算法题解集，234 题，按题集归类：
 
-* **团体程序设计天梯赛 · 练习集**（`pta/`，224 题）
+* **团体程序设计天梯赛 · 练习集**（`pta/`，225 题）
 * **PAT (Top Level) Practice**（`pat-top/`，7 题）
 * **未编号 / 自选题**（`misc/`，2 题）
 
@@ -241,6 +241,7 @@
 | L3-040 人生就像一场旅行 | 全源最短路、双关键字 DP、剪枝 | Floyd 维护 (最小旅费, 最大心情) 双关键字 | [`pta/L3-040-travel`](pta/L3-040-travel) |
 | L3-041 影响力 | 数学 / 前缀和 / 距离求和 | 官方题面为模板占位 | [`pta/L3-041-influence`](pta/L3-041-influence) |
 | L3-042 污染大亨 | 树、状压 DP、同构子树压缩、记忆化搜索 | 反向枚举 + 同构子树压缩，按状态缓存整条天数向量 | [`pta/L3-042-pollution-tycoon`](pta/L3-042-pollution-tycoon) |
+| L3-043 门诊预约排队系统 | 模拟、双优先队列、时间推进 | 80 岁及以上老人优先、按预约号升序，t 无号可叫则跳到达时间 | [`pta/L3-043-outpatient-queue`](pta/L3-043-outpatient-queue) |
 | L3-044 花砖物语 | 二分图匹配 / Hopcroft-Karp | 官方题面为模板占位 | [`pta/L3-044-tile-story`](pta/L3-044-tile-story) |
 | L3-045 序列谜题 | 函数图 / 拓扑剥叶 / 计数 | 官方题面为模板占位 | [`pta/L3-045-sequence-puzzle`](pta/L3-045-sequence-puzzle) |
 
