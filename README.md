@@ -10,7 +10,7 @@
 
 | 目录 | 题集 / 来源 | 题数 | 实现语言 | 清单 |
 | --- | --- | --- | --- | --- |
-| [`pta/`](pta/) | 团体程序设计天梯赛 · 练习集（PTA 题集 `994805046380707840`） | 225 | C++17 / C11 / Python 3 | [README](pta/README.md) |
+| [`pta/`](pta/) | 团体程序设计天梯赛 · 练习集（PTA 题集 `994805046380707840`，L1 120 / L2 60 / L3 45） | 225 | C++17 / C11 / Python 3 | [README](pta/README.md) |
 | [`pat-top/`](pat-top/) | PAT (Top Level) Practice（PTA 题集 `994805148990160896`） | 35 | C++17 / C11 / Python 3 | [README](pat-top/README.md) |
 | [`lanqiao/`](lanqiao/) | 蓝桥杯 2020–2026 省赛 + 国赛（20 组别 / 88 场次） | 663（29 已写题解） | 按组别：C++ / Java / Python | [README](lanqiao/README.md) |
 | [`misc/`](misc/) | 未编号 / 自选题 | 2 | C++17 / C11 / Python 3 | [README](misc/README.md) |
