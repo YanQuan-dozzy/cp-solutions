@@ -92,5 +92,3 @@ NULL 视为黑色、黑高 1。最后只要 `B[root]` 非空就是 `Yes`。
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
-
-> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.002 s / 0.5 MB，提交号 `2127594077220933632`。

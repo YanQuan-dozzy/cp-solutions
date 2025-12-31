@@ -86,5 +86,3 @@ N 种货币，M 条「兑换中心」信息，每条 `C1 C2 Center Fee` 表示�
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
-
-> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.013 s / 2.0 MB，提交号 `2127593547817545728`。

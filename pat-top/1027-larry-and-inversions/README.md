@@ -72,5 +72,3 @@ All the numbers in a line must be separated by a single space, with no extra spa
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
-
-> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.042 s / 7.7 MB，提交号 `2127593686722838528`。

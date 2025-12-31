@@ -98,5 +98,3 @@ sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```
-
-> PTA 在线判题实测（编译器 **g++ / GXX**）：**2/35，超时**（限时 2000 ms，本解在 n = 10 的强数据上搜索量过大），提交号 `2127596603295043584`。
