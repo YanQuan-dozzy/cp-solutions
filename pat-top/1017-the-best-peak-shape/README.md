@@ -84,3 +84,5 @@ sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 ```
+
+> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.005 s / 0.8 MB，提交号 `2127593241266786304`。

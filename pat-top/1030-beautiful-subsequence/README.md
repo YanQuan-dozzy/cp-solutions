@@ -83,3 +83,5 @@ The beautiful subsequences of the sample input are:
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
+
+> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.023 s / 1.7 MB，提交号 `2127593798087458816`。

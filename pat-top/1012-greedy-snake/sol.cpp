@@ -1,78 +1,94 @@
 #include <bits/stdc++.h>
 using namespace std;
+typedef unsigned long long ull;
 
 int N, K;
 bool blocked[15][15];
 int totalFruit;
+int W;                       // 内部格子的列数（N-2）
 
 const int DR[4] = {-1, 1, 0, 0};
 const int DC[4] = {0, 0, -1, 1};
 
-struct Key {
-    unsigned long long w[4];
-    bool operator==(const Key& o) const {
-        return w[0] == o.w[0] && w[1] == o.w[1] && w[2] == o.w[2] && w[3] == o.w[3];
+// 状态 = (蛇头, 蛇身掩码)。边界格子永远是障碍，所以蛇身只可能出现在内部格子，
+// 编号 id = (r-1)*W + (c-1) <= 168，用 3 个 64 位字（192 位）就够，
+// 蛇头塞进多余的高位里。
+struct Slot { ull k[3]; int val; int gen; };
+static vector<Slot> tab;
+static size_t maskTab;
+static int curGen = 0;
+
+static inline ull mix(ull x) {
+    x ^= x >> 33; x *= 0xff51afd7ed558ccdULL;
+    x ^= x >> 33; x *= 0xc4ceb9fe1a85ec53ULL;
+    x ^= x >> 33;
+    return x;
+}
+
+static void initTable(int bits) {
+    tab.assign((size_t)1 << bits, Slot{{0, 0, 0}, 0, 0});
+    maskTab = ((size_t)1 << bits) - 1;
+    curGen = 0;
+}
+
+static inline void newGeneration() {
+    if (++curGen == INT_MAX) {
+        for (auto& s : tab) s.gen = 0;
+        curGen = 1;
     }
-};
-struct KeyHash {
-    size_t operator()(const Key& k) const {
-        unsigned long long h = 1469598103934665603ULL;
-        for (int i = 0; i < 4; ++i) { h ^= k.w[i]; h *= 1099511628211ULL; h ^= h >> 29; }
-        return (size_t)h;
+}
+
+static inline int idOf(int r, int c) { return (r - 1) * W + (c - 1); }
+
+int dfs(int hr, int hc, ull* body, int eaten) {
+    ull key[3] = {body[0], body[1], body[2] | ((ull)idOf(hr, hc) << 40)};
+    size_t h = mix(key[0] ^ mix(key[1] ^ mix(key[2]))) & maskTab;
+    while (true) {
+        Slot& s = tab[h];
+        if (s.gen != curGen) break;
+        if (s.k[0] == key[0] && s.k[1] == key[1] && s.k[2] == key[2]) return s.val;
+        h = (h + 1) & maskTab;
     }
-};
 
-static inline void setBit(Key& k, int id) { k.w[id >> 6] |= 1ULL << (id & 63); }
-static inline bool getBit(const Key& k, int id) { return (k.w[id >> 6] >> (id & 63)) & 1ULL; }
-
-vector<unordered_map<Key, int, KeyHash>> memo;   // 按「头位置」分桶
-
-// 最多还能吃到多少果子（含已经吃掉的 eaten）
-int dfs(int hr, int hc, Key body, int eaten) {
-    int hid = hr * N + hc;
-    auto it = memo[hid].find(body);
-    if (it != memo[hid].end()) return it->second;
-
-    int best = eaten;                       // 四个方向都不能走时游戏结束
+    int best = eaten;
     for (int d = 0; d < 4; ++d) {
         int nr = hr + DR[d], nc = hc + DC[d];
-        int nid = nr * N + nc;
-        if (blocked[nr][nc] || getBit(body, nid)) continue;
+        if (blocked[nr][nc]) continue;
+        int id = idOf(nr, nc);
+        if ((body[id >> 6] >> (id & 63)) & 1ULL) continue;
 
-        Key nb = body;
+        ull nb[3] = {body[0], body[1], body[2]};
         int cr = nr, cc = nc, gained = 0;
-        while (!blocked[cr][cc] && !getBit(nb, cr * N + cc)) {
-            setBit(nb, cr * N + cc);
+        while (!blocked[cr][cc]) {
+            int t = idOf(cr, cc);
+            if ((nb[t >> 6] >> (t & 63)) & 1ULL) break;
+            nb[t >> 6] |= 1ULL << (t & 63);
             ++gained;
             cr += DR[d];
             cc += DC[d];
         }
-        int h2 = (cr - DR[d]) * N + (cc - DC[d]);
-        best = max(best, dfs(h2 / N, h2 % N, nb, eaten + gained));
+        int r = dfs(cr - DR[d], cc - DC[d], nb, eaten + gained);
+        if (r > best) best = r;
     }
-    memo[hid][body] = best;
+
+    // 写回（可能已被递归插入过，重新探测一次）
+    h = mix(key[0] ^ mix(key[1] ^ mix(key[2]))) & maskTab;
+    while (true) {
+        Slot& s = tab[h];
+        if (s.gen != curGen || (s.k[0] == key[0] && s.k[1] == key[1] && s.k[2] == key[2])) {
+            s.gen = curGen;
+            s.k[0] = key[0]; s.k[1] = key[1]; s.k[2] = key[2];
+            s.val = best;
+            break;
+        }
+        h = (h + 1) & maskTab;
+    }
     return best;
 }
 
-int runAll(int& bestLeft, int& ways, bool improveOnly, int baseLeft) {
-    bestLeft = INT_MAX; ways = 0;
-    for (int r = 1; r < N - 1; ++r)
-        for (int c = 1; c < N - 1; ++c) {
-            if (blocked[r][c]) continue;
-            for (auto& mp : memo) mp.clear();
-            Key body{};
-            setBit(body, r * N + c);
-            int eaten = dfs(r, c, body, 1);
-            int left = totalFruit - eaten;
-            if (improveOnly && left >= baseLeft) continue;
-            if (left < bestLeft) { bestLeft = left; ways = 1; }
-            else if (left == bestLeft) ++ways;
-        }
-    return bestLeft;
-}
-
 int main() {
-    scanf("%d %d", &N, &K);
+    if (scanf("%d %d", &N, &K) != 2) return 0;
+    W = N - 2;
     for (int i = 0; i < N; ++i) {
         blocked[0][i] = blocked[N - 1][i] = true;
         blocked[i][0] = blocked[i][N - 1] = true;
@@ -82,30 +98,49 @@ int main() {
         scanf("%d %d", &x, &y);
         blocked[x - 1][y - 1] = true;
     }
-    memo.assign(N * N, {});
     totalFruit = 0;
     for (int r = 1; r < N - 1; ++r)
         for (int c = 1; c < N - 1; ++c)
             if (!blocked[r][c]) ++totalFruit;
 
-    int left1, ways1;
-    runAll(left1, ways1, false, INT_MAX);
+    initTable(16);
+
+    int left1 = INT_MAX, ways1 = 0;
+    for (int r = 1; r < N - 1; ++r)
+        for (int c = 1; c < N - 1; ++c) {
+            if (blocked[r][c]) continue;
+            newGeneration();
+            ull body[3] = {0, 0, 0};
+            int t = idOf(r, c);
+            body[t >> 6] |= 1ULL << (t & 63);
+            int left = totalFruit - dfs(r, c, body, 1);
+            if (left < left1) { left1 = left; ways1 = 1; }
+            else if (left == left1) ++ways1;
+        }
     printf("%d %d\n", left1, ways1);
 
-    // 再加一个障碍：只可能加在果子格上才有意义
     int best2 = INT_MAX, ways2 = 0;
     for (int r = 1; r < N - 1; ++r)
         for (int c = 1; c < N - 1; ++c) {
             if (blocked[r][c]) continue;
             blocked[r][c] = true;
             --totalFruit;
-            int l, w;
-            runAll(l, w, true, left1);
-            totalFruit++;
+            int bl = INT_MAX;
+            for (int sr = 1; sr < N - 1 && bl > 0; ++sr)
+                for (int sc = 1; sc < N - 1 && bl > 0; ++sc) {
+                    if (blocked[sr][sc]) continue;
+                    newGeneration();
+                    ull body[3] = {0, 0, 0};
+                    int t = idOf(sr, sc);
+                    body[t >> 6] |= 1ULL << (t & 63);
+                    int left = totalFruit - dfs(sr, sc, body, 1);
+                    if (left < bl) bl = left;
+                }
+            ++totalFruit;
             blocked[r][c] = false;
-            if (l >= left1) continue;               // 这个位置放障碍没有改善
-            if (l < best2) { best2 = l; ways2 = 1; }
-            else if (l == best2) ++ways2;           // 同结果的不同放法
+            if (bl >= left1) continue;
+            if (bl < best2) { best2 = bl; ways2 = 1; }
+            else if (bl == best2) ++ways2;
         }
 
     if (best2 == INT_MAX) printf("-1\n");

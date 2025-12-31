@@ -71,3 +71,5 @@ Output the product of the scores of all the possible ways of array-cutting in a 
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
+
+> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.052 s / 4.5 MB，提交号 `2127593768067207168`。

@@ -65,3 +65,5 @@ Print in a line the sum of all $$N$$'s subnumbers (modulo 1000000007).
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
+
+> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.005 s / 1.5 MB，提交号 `2127593281907048448`。

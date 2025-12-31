@@ -26,22 +26,11 @@ bool evaluate(ull mask) {
     ull open = fullMask & ~mask;
     if (!open) return false;
 
-    vector<ull> regions;
-
-    // 与边界连通的开放格 = 外部无限区域
-    ull outside = 0;
-    for (int r = 0; r < N; ++r)
-        for (int c = 0; c < M; ++c) {
-            if (!(r == 0 || c == 0 || r == N - 1 || c == M - 1)) continue;
-            int id = r * M + c;
-            if (((open >> id) & 1) && !((outside >> id) & 1)) {
-                ull reg;
-                flood(1ull << id, open, reg);
-                outside |= reg;
-            }
-        }
-
-    ull visited = outside;
+    // 逐块扫描所有开放连通块：
+    //   与网格边界相连的块属于「外部无限区域」，不算洞；
+    //   不与边界相连的块就是一个洞。
+    // 动物之间只要在网格内 4-连通就视为可达，所以每块最多容纳一只动物。
+    ull visited = 0;
     int holes = 0;
     while (true) {
         ull rem = open & ~visited;
@@ -49,15 +38,19 @@ bool evaluate(ull mask) {
         ull reg;
         flood(1ull << __builtin_ctzll(rem), open, reg);
         visited |= reg;
-        regions.push_back(reg);
-        ++holes;
-    }
-    if (holes != H) return false;
 
-    if (__builtin_popcountll(outside & animalMask) > 1) return false;
-    for (ull reg : regions)
+        bool touchBorder = false;
+        ull t = reg;
+        while (t) {
+            int id = __builtin_ctzll(t);
+            t &= t - 1;
+            int r = id / M, c = id % M;
+            if (r == 0 || c == 0 || r == N - 1 || c == M - 1) { touchBorder = true; break; }
+        }
+        if (!touchBorder) ++holes;
         if (__builtin_popcountll(reg & animalMask) > 1) return false;
-    return true;
+    }
+    return holes == H;
 }
 
 int main() {

@@ -125,3 +125,5 @@ samples/official1.in / .out   官方样例 1
 samples/official2.in / .out   官方样例 2
 samples/official3.in / .out   官方样例 3
 ```
+
+> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.028 s / 24.8 MB，提交号 `2127593487820591104`。

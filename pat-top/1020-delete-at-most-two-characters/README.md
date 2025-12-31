@@ -76,3 +76,5 @@ ababcc
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
+
+> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.025 s / 24.4 MB，提交号 `2127593406467870720`。

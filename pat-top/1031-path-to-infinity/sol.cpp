@@ -20,7 +20,7 @@ static inline ll apply(ll v, char o, int d) {
 // 第一个走通的完整表达式就是字典序最小的那个。
 void dfs(int pos, ll v, string& s) {
     // 剪枝：若还有 0 可用，乘 0 能把值清零，任何幅度剪枝都不成立
-    if (!dcnt[0]) {
+    if (!dcnt[0] || ocnt[0] == 0) {   // 没有乘号残留时，每步最多改动 9，界一定成立
         // 还没「生效」的运算个数：偶数位（>0）时 s.back() 是待生效的运算符
         int applied = (pos % 2 == 0) ? (pos / 2 - (pos > 0 ? 1 : 0)) : (pos / 2);
         int remOps = (n - 1) - applied;

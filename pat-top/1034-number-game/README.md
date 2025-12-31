@@ -85,3 +85,5 @@ Case 3: $$(((-2+1+1+1+1+1)\times 7 -1)\times 7 +1+1+1)\times 7-1 = 1000$$
 sol.cpp       C++17 题解
 samples/official1.in / .out   官方样例
 ```
+
+> PTA 在线判题实测（编译器 **g++ / GXX**）：**ACCEPTED，35/35**，0.023 s / 5.2 MB，提交号 `2127594036625915904`。
