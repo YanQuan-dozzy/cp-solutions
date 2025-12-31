@@ -1,9 +1,8 @@
 # H · 智力测试
 
-> 2024 省赛 Java A 组 · 编程 · ★★★★★ · 洛谷 [P13873](https://www.luogu.com.cn/problem/P13873)
-> 组别：Python A 组 · Java A 组
-> 同题也出现在：Python A 组
-> 状态：⏳ 待补题解
+> 2024 省赛 Java A 组 · 编程 · ★★★★ · 计数 / 组合数
+> 洛谷：暂无收录
+> 验证：官方样例 1/1 通过
 
 ## 题面
 
@@ -76,20 +75,31 @@ $\left( {4,4}\right) \rightarrow \left( {4,1}\right) \rightarrow \left( {2,1}\ri
 
 ## 思路
 
-（待补）
+行列各自按不同值分层，走法 = C(u+v,u) × 中间各层行数之积 × 中间各层列数之积；
+层数差为 0 时必须已经站在目标行/列上。
 
 ## 实现要点
 
-（待补）
+- 层号用排序 + 二分压缩；前缀乘积 + 模逆元区间查询。
+- 组合数用阶乘与逆阶乘。
 
 ## 坑点
 
-（待补）
+- u = 0 但 sr ≠ tr 要输出 0（官方样例第二问）。
+- 前缀乘积区间是开区间 (lv[sr], lv[tr])。
+- 取模 1e9+7。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# 4
+0
+```
+
+官方样例与答案见上。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`

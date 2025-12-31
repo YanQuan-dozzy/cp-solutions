@@ -1,13 +1,19 @@
-# 蓝桥杯 2026 省赛 Python A 组 · D · 电压调度
-# 组别：Python A 组
-# 洛谷 P16286  https://www.luogu.com.cn/problem/P16286
-# 状态：占位骨架，待实现
+# 蓝桥杯 2026 省赛 Python A 组 · E · 电压调度
+# 算法：区间 +1 的最少次数 = v[0] + Σ max(0, v[i] − v[i−1])（差分正部之和）；复杂度 O(N)
 import sys
 
 
-def main() -> None:
+def main():
     data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+    if not data:
+        return
+    n = int(data[0])
+    v = [int(x) for x in data[1:1 + n]]
+    ans = v[0]
+    for i in range(1, n):
+        if v[i] > v[i - 1]:
+            ans += v[i] - v[i - 1]      # 每次「抬升」都必须新开一段区间
+    print(ans)
 
 
 if __name__ == "__main__":

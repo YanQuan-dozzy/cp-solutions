@@ -1,8 +1,8 @@
 # C · 电池分组
 
-> 2025 省赛 Java B 组 · 编程 · ★★ · 洛谷 [P12156](https://www.luogu.com.cn/problem/P12156)
-> 组别：Java B 组
-> 状态：⏳ 待补题解
+> 2025 省赛 Java B 组 · 编程 · ★ · 异或性质
+> 洛谷 [P12156](https://www.luogu.com.cn/problem/P12156)
+> 验证：官方样例 1/1 通过
 
 ## 题面
 
@@ -56,20 +56,32 @@ NO
 
 ## 思路
 
-（待补）
+设两组异或和为 $X,Y$。若 $X=Y$，则整体异或和 $X\oplus Y=0$；反过来若整体异或和为 $0$，
+则对任意划分都有 $X = \text{total}\oplus X = Y$，即任取非空真子集即可（$N\ge2$ 保证存在）。
+所以只需判断所有 $A_i$ 的异或和是否为 $0$。
 
 ## 实现要点
 
-（待补）
+- 每个测试用例扫一遍做异或，$O(N)$。
+- 输出量可达 $10^3$ 行，用 `StringBuilder` 统一输出；读入用 `FastScanner`。
 
 ## 坑点
 
-（待补）
+- 不要把「$N$ 个元素能否均分」当成必要条件；$N$ 为奇数也可能成立（如样例 `1 2 3`）。
+- 整体异或为 $0$ 且 $N\ge 2$ 一定能分成两个非空组，题目额外限制「每组至少一个」已经由 $N\ge2$ 满足。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# YES
+# NO
+```
+
+官方样例 1/1 通过。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`
+

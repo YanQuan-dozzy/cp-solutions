@@ -1,9 +1,8 @@
 # C · 变换数组
 
-> 2025 省赛 Java A 组 · 编程 · ★★ · 洛谷 [P12188](https://www.luogu.com.cn/problem/P12188)
-> 组别：Java A 组 · 研究生组
-> 同题也出现在：研究生组
-> 状态：⏳ 待补题解
+> 2025 省赛 Java A 组 · 编程 · ★ · 模拟
+> 洛谷 [P12188](https://www.luogu.com.cn/problem/P12188)
+> 验证：官方样例 1/1 通过（逻辑与 C/C++ 研究生组已对拍的实现一致）
 
 ## 题面
 
@@ -57,20 +56,32 @@ $10 = (1010)_2$，$21 = (10101)_2$，第二次变换后 $a = [20, 63]$。
 
 ## 思路
 
-（待补）
+与 `lanqiao/provincial/grad/2025/03-变换数组` 同题，算法一致：按题意做 m 次
+`a_i ← a_i × bitCount(a_i)`，直接模拟即可（做法参考：Dotcpp《蓝桥杯2025省赛真题-变换数组》）。
 
 ## 实现要点
 
-（待补）
+- `Long.bitCount(x)` 求二进制中 1 的个数。
+- a_i ≤ 1000、m ≤ 5，乘积最大约 10^8，用 `long`。
+- 自写 `FastScanner`（`BufferedInputStream`）读入，`StringBuilder` 拼好一行再一次输出。
 
 ## 坑点
 
-（待补）
+- a_i 可以是 0：`bitCount(0) = 0`，乘 0 仍是 0，不能写死循环求位。
+- m 可以为 0，此时原样输出。
+- `bitCount` 要按**当前**的 a_i 取，不能在循环外缓存。
+- 输出用空格分隔、行末换行。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# 20 63
+```
+
+官方样例 5 7 变换两次得 20 63，一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`

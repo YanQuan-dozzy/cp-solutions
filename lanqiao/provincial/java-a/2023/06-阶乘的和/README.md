@@ -1,9 +1,8 @@
 # F · 阶乘的和
 
-> 2023 省赛 Java A 组 · 编程 · ★★★★ · 洛谷 [P13881](https://www.luogu.com.cn/problem/P13881)
-> 组别：Python A 组 · Java A 组
-> 同题也出现在：Python A 组
-> 状态：⏳ 待补题解
+> 2023 省赛 Java A 组 · 编程 · ★★★★ · 贪心 / 进位合并
+> 洛谷 [P13881](https://www.luogu.com.cn/problem/P13881)
+> 验证：官方样例 1/1 通过，随机对拍通过
 
 ## 题面
 
@@ -44,20 +43,33 @@
 
 ## 思路
 
-（待补）
+设 $c_v$ 为等于 $v$ 的 $A_i$ 的个数。因为 $(v+1)\cdot v!=(v+1)!$，所以每凑够 $v+1$ 个 $v!$ 就能无损进位成
+$c_v/(v+1)$ 个 $(v+1)!$。从 $m=\min A_i$ 开始：若 $c_m \bmod (m+1)\ne 0$，说明剩下 $c_m \bmod (m+1)\in[1,m]$ 个 $m!$
+再也无法凑成 $(m+1)!$，于是 $S/m! \equiv c_m \pmod{m+1}$ 不为 0，$m$ 就是答案；否则进位、$m\to m+1$ 继续。
+因为每进位一次「物品数」至少除以 2，总迭代次数 $O(n+\log)$。
 
 ## 实现要点
 
-（待补）
+- 用 `TreeMap` 存「值 → 个数」，`merge` 合并同位阶。
+- 循环条件只看当前 $m$ 的个数能否被 $m+1$ 整除；能整除就 `del` 后加到 $m+1$。
+- 数值可以涨到 $A_i+\log_2 n$，用 `long` 就够。
 
 ## 坑点
 
-（待补）
+- $m$ 上界是 $\min A_i$，所以从最小值开始而不是从 1 开始。
+- 进位后可能超过原来数组里的最大值，别在数组上开桶（$A_i\le10^9$），要用哈希/`TreeMap`。
+- 不要真的去算阶乘，数值会爆炸。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# 3
+```
+
+官方样例通过（$2!+2!+2!=6=3!$，故 $m=3$）。另用 Python `math.factorial` 大整数对拍 30 组随机小数据，全部一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`

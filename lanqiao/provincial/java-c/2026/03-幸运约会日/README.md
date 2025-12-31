@@ -1,8 +1,8 @@
 # C · 幸运约会日
 
-> 2026 省赛 Java C 组 · 编程 · ★ · 洛谷 [P16302](https://www.luogu.com.cn/problem/P16302)
-> 组别：Java C 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Java C 组 · 编程 · ★ · 数位和 / 模拟
+> 洛谷 [P16302](https://www.luogu.com.cn/problem/P16302)
+> 验证：官方样例 1/1 通过，随机对拍通过
 
 ## 题面
 
@@ -77,20 +77,34 @@ NO
 
 ## 思路
 
-（待补）
+对每组数据分别求 $Y$、$M$、$D$ 的数位和，三者相等输出 `YES`，否则 `NO`。数据保证日期合法，不必做合法性校验。
+
+单组只需求 $4+2+2$ 位，复杂度 $O(T\log Y)$，$T\le 1000$ 完全够用。
 
 ## 实现要点
 
-（待补）
+- 数位和用 `while (x > 0) { s += x % 10; x /= 10; }`，注意不要漏掉 $x=0$ 之外的边界。
+- 输入最多 $3000$ 个数，用自写 `FastScanner`（或 `BufferedReader` + `split`）都可，避免 `Scanner`。
+- 结果用 `StringBuilder` 一次性输出。
 
 ## 坑点
 
-（待补）
+- 判断是「三者两两相等」，即 `sy == sm && sm == sd`，只比较年和月会漏。
+- 行末多余空格、读入换行都要按 token 读，按行 split 时要处理连续空白。
+- 输入保证合法，不要去判闰年或多算。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# NO
+# YES
+# NO
+```
+
+官方样例 $3/3$ 通过；另随机生成 $300$ 组日期与暴力判等对拍，全部一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`

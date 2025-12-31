@@ -1,8 +1,8 @@
 # H · 回程
 
-> 2026 省赛 Java B 组 · 编程 · ★★★★ · 洛谷 [P16273](https://www.luogu.com.cn/problem/P16273)
-> 组别：Java B 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Java B 组 · 编程 · ★★★★ · 分层图最短路
+> 洛谷 [P16273](https://www.luogu.com.cn/problem/P16273)
+> 验证：官方样例 1/1 通过，随机对拍通过
 
 ## 题面
 
@@ -75,20 +75,38 @@
 
 ## 思路
 
-（待补）
+机会只有在「到过 $X$ 之后」才能使用，所以最优路线可以拆成两段：
+
+1. $n \rightsquigarrow X$：这段一次机会都用不了，直接跑普通 Dijkstra（从 $n$ 出发）；
+2. $X \rightsquigarrow 1$：状态记为 $(v, \text{已用次数})$，每过一条边可花 $w$ 或花 $1$（次数 $+1$，最多 3 次），
+   跑 4 层 Dijkstra。
+
+答案 $=\min\big(\text{第一段直接到 } 1,\; \text{第一段到 } X + \text{第二段 } X \to 1 \text{ 的最优值}\big)$，
+不可达输出 $-1$。复杂度 $O((n+m)\log n)$。
+
+（若 $X = n$，第一段到 $X$ 的距离为 $0$，等价于出发即拥有 3 次机会，样例正是这种情形。）
 
 ## 实现要点
 
-（待补）
+- 链式前向星存 $2m$ 条无向边。
+- 手写 `long` 小根堆（key + 编号两个数组），避免 `PriorityQueue` 装箱带来的内存/常数开销。
 
 ## 坑点
 
-（待补）
+- 两段都不花机会的路线也要参与取 min（第一段直接到 1）。
+- 机会可以不用完，要对 0~3 次全部取 min。
+- $n \le 2\times10^5$、$w \le 10^9$，距离用 `long`；`INF` 取 `Long.MAX_VALUE/4`。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# 5
+```
+
+官方样例通过；另与「(节点, 已用次数, 是否到过 X) 八层状态最短路」的参考实现对拍 200 组通过。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`

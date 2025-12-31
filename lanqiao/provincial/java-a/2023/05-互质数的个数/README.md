@@ -1,8 +1,8 @@
 # E · 互质数的个数
 
-> 2023 省赛 Java A 组 · 编程 · ★★★★ · 洛谷 [P13880](https://www.luogu.com.cn/problem/P13880)
-> 组别：Java A 组
-> 状态：⏳ 待补题解
+> 2023 省赛 Java A 组 · 编程 · ★★★★ · 欧拉函数 / 费马小定理
+> 洛谷 [P13880](https://www.luogu.com.cn/problem/P13880)
+> 验证：官方样例 2/2 通过，随机对拍通过
 
 ## 题面
 
@@ -54,20 +54,36 @@
 
 ## 思路
 
-（待补）
+与 `lanqiao/provincial/cpp-c/2023/07-互质数的个数` 同题，算法一致。
+$[1,a^b)$ 中与 $a^b$ 互质的数就是 $\varphi(a^b)$。设 $a=\prod p_i^{e_i}$，则 $a^b=\prod p_i^{e_i b}$，
+欧拉函数 $\varphi(a^b)=\prod p_i^{e_i b-1}(p_i-1)$。
+指数 $e_i b-1$ 可达 $3\times10^{19}$，只能取模：对 $p_i \ne \text{MOD}$，由费马小定理把指数对 $\text{MOD}-1$ 取模，
+再快速幂；若某个 $p_i$ 恰好等于 $\text{MOD}=998244353$（$a\le10^9$ 时可能出现），当指数 $\ge 1$ 时整项含 MOD 因子的幂为 0，
+只有指数为 0（即 $e_i=b=1$）时才贡献 $p_i-1$。
 
 ## 实现要点
 
-（待补）
+- 试除分解 $a$：只枚举到 $\sqrt a \le 31623$，剩下的 $>1$ 的因子本身是素数，指数为 1。
+- $e\cdot b$ 用 `BigInteger` 算出来再 `mod (MOD-1)`，避免 `long` 溢出。
+- 快速幂、乘法都要先取模，全程 `long`。
 
 ## 坑点
 
-（待补）
+- $a=998244353$（或含该因子）时不能直接用费马小定理，否则会算出非 0 的错误答案。
+- $b=1,e=1$ 时指数为 0，此时 $p^0=1$，是唯一能「幸免」于 MOD 因子为 0 的情况。
+- 不要把指数对 MOD 取模，必须对 MOD−1 取模（费马小定理）。
+- 答案要求的是 $1 \le x < a^b$，正好等于 $\varphi(a^b)$（$a^b$ 本身不算）。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in   # 16
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official2.in   # 11943936
+```
+
+两组官方样例均通过；另外用小范围暴力（枚举 $x < a^b$ 求 gcd）对拍小 $a,b$，结果一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`、`samples/official2.in` / `.out`

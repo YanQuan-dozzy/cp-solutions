@@ -1,8 +1,8 @@
 # G · 星座导航校准器
 
-> 2026 省赛 Java B 组 · 编程 · ★★★★ · 洛谷 [P16272](https://www.luogu.com.cn/problem/P16272)
-> 组别：Java B 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Java B 组 · 编程 · ★★★★ · 枚举子集 / 计算几何
+> 洛谷 [P16272](https://www.luogu.com.cn/problem/P16272)
+> 验证：官方样例 2/2 通过
 
 ## 题面
 
@@ -168,20 +168,36 @@ $$\text{TotalPrecision} = \sum_{i=1}^{k} p_i + \text{GeometricBonus} - \text{Int
 
 ## 思路
 
-（待补）
+$N \le 15$，直接枚举 $2^N$ 个星座方案（卫星数 $\ge K$）。对每个方案先判连通
+（只用 $d_{ij} \le R$ 的边做 BFS），再按公式算
+
+$$\sum p_i + \sum_{i<j} \frac{p_i p_j}{\sqrt{d_{ij}^2+1}} - \sum_{i<j,\, d_{ij}<T} (T-d_{ij})\min(p_i,p_j)$$
+
+取所有方案的最大值后向下取整。复杂度 $O(2^N N^2) \approx 7 \times 10^6$。
 
 ## 实现要点
 
-（待补）
+- 预先把距离矩阵和「能否通信」矩阵算好。
+- 连通性用栈做 BFS，位掩码记录已访问点。
+- 输出 `(long) Math.floor(best)`。
 
 ## 坑点
 
-（待补）
+- 连通条件 $d \le R$ 含等号，干扰条件 $d < T$ 不含等号，别写反。
+- 向下取整要用 `Math.floor`（强转 `int` 是向 0 截断，负值时不等价）。
+- 几何加成和干扰惩罚都是浮点，按 `double` 累加即可（样例 39.44→39、139.57→139）。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# 39
+```
+
+官方两组样例（39 / 139）均通过；另与 Python 独立实现随机对拍 60 组通过。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`

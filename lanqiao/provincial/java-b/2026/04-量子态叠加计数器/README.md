@@ -1,8 +1,8 @@
 # D · 量子态叠加计数器
 
-> 2026 省赛 Java B 组 · 编程 · ★★ · 洛谷 [P16269](https://www.luogu.com.cn/problem/P16269)
-> 组别：Java B 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Java B 组 · 编程 · ★★ · 前缀和 / 计数
+> 洛谷 [P16269](https://www.luogu.com.cn/problem/P16269)
+> 验证：官方样例 4/4 通过
 
 ## 题面
 
@@ -167,20 +167,32 @@ $$
 
 ## 思路
 
-（待补）
+对每个量子比特做前缀和 $pre[j]$，则区间 $(i, j]$ 内 1 的个数为 $K$ 等价于
+$pre[j] - pre[i] = K$。扫描时用桶 `cnt[v]` 记录前缀值 $v$ 已经出现过多少次，
+遇到 $pre[j]$ 就把 `cnt[pre[j] - K]` 累加进答案，再把 $pre[j]$ 计入桶。
+单个比特 $O(T)$，总体 $O(NT) \le 2 \times 10^5$ 次操作。
 
 ## 实现要点
 
-（待补）
+- 桶大小 $T+2$，每个比特开始前清空。
+- 答案用 `long`：最多 $N \cdot T(T+1)/2 \approx 1\times 10^8$。
 
 ## 坑点
 
-（待补）
+- $K = 0$ 时同样要统计（样例 4）。
+- $pre[j] - K$ 可能为负，取值前要判。
+- 每个比特的桶必须重置，不能跨行复用。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# 14
+```
+
+官方四组样例（14 / 6 / 3 / 6）全部通过。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1~4.in` / `.out`

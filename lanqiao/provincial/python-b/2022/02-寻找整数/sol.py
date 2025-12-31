@@ -1,13 +1,27 @@
 # 蓝桥杯 2022 省赛 Python B 组 · B · 寻找整数
-# 组别：Python B 组
-# 洛谷 P12364  https://www.luogu.com.cn/problem/P12364
-# 状态：占位骨架，待实现
-import sys
+# 算法：把题面余数表逐条合并（中国剩余定理），每次在当前解模 L 的剩余类里找最小可行解；复杂度 O(48 * 48)
+from math import gcd
+
+# 题面表格：n 除以 2..49 的余数
+MODS = {
+    2: 1, 3: 2, 4: 1, 5: 4, 6: 5, 7: 4, 8: 1, 9: 2, 10: 9, 11: 0, 12: 5, 13: 10,
+    14: 11, 15: 14, 16: 9, 17: 0, 18: 11, 19: 18, 20: 9, 21: 11, 22: 11, 23: 15,
+    24: 17, 25: 9, 26: 23, 27: 20, 28: 25, 29: 16, 30: 29, 31: 27, 32: 25, 33: 11,
+    34: 17, 35: 4, 36: 29, 37: 22, 38: 37, 39: 23, 40: 9, 41: 1, 42: 11, 43: 11,
+    44: 33, 45: 29, 46: 15, 47: 5, 48: 41, 49: 46,
+}
 
 
-def main() -> None:
-    data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+def main():
+    cur, period = 0, 1        # cur 是当前最小非负解，period 是已合并模数的 lcm
+    for m in range(2, 50):
+        r = MODS[m]
+        k = 0
+        while (cur + k * period) % m != r:
+            k += 1
+        cur += k * period
+        period = period * m // gcd(period, m)
+    print(cur)
 
 
 if __name__ == "__main__":

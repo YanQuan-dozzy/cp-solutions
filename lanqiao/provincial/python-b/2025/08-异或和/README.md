@@ -1,8 +1,8 @@
 # H · 异或和
 
-> 2025 省赛 Python B 组 · 编程 · ★★★ · 洛谷 [P12177](https://www.luogu.com.cn/problem/P12177)
-> 组别：Python B 组
-> 状态：⏳ 待补题解
+> 2025 省赛 Python B 组 · 编程 · ★★★ · 按位拆贡献
+> 洛谷 [P12177](https://www.luogu.com.cn/problem/P12177)
+> 验证：官方样例 2/2 通过，随机对拍通过
 
 ## 题面
 
@@ -60,20 +60,36 @@ $$
 
 ## 思路
 
-（待补）
+异或的第 $b$ 位只与两个数该位是否相同有关，位与位之间互不影响。对第 $b$ 位，若 $a_i$ 与 $a_j$ 该位不同，
+这一对就贡献 $2^b\cdot(j-i)$。于是按位扫描 $j=1..n$，维护前面「该位为 $0$」和「该位为 $1$」的个数与下标和，
+把 $j$ 与前面所有该位相反的位置配对：
+
+$$\text{ans}_b=\sum_{j}\bigl(j\cdot \mathrm{cnt}_{\ne}- \mathrm{sum}_{\ne}\bigr)\cdot 2^b .$$
+
+$a_i\le2^{20}$，只需 $b=0..20$，总复杂度 $O(21n)$。
 
 ## 实现要点
 
-（待补）
+- 下标从 1 开始（这样 $j-i$ 直接用下标差），累计 `cnt` 与 `sum`。
+- 定长 21 位即可，不必按最大值求位数。
 
 ## 坑点
 
-（待补）
+- 不能对每对都算一遍异或（$O(n^2)$ 在 $n=10^5$ 时超时）。
+- 答案量级可达 $2^{20}\times n^2 \approx 10^{16}$，Python 无溢出问题，C++ 需 `long long`。
+- 只统计 $i<j$，不要重复计数。
 
 ## 验证
 
-（待补）
+```bash
+python sol.py < samples/official1.in   # 8
+python sol.py < samples/official2.in   # 118
+```
+
+官方样例 2/2 通过；另用 $n\le12$、$a_i\le2^{20}$ 的随机数据与二重循环暴力对拍 60 组全部一致。
 
 ## 文件
 
-- `sol.py` —— 占位骨架，待实现
+- `sol.py`
+- `samples/official1.in` / `.out`、`samples/official2.in` / `.out`
+

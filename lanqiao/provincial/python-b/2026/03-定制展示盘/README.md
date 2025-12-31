@@ -1,8 +1,8 @@
 # C · 定制展示盘
 
-> 2026 省赛 Python B 组 · 编程 · ★★ · 洛谷 [P16262](https://www.luogu.com.cn/problem/P16262)
-> 组别：Python B 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Python B 组 · 编程 · ★★ · 质数判定
+> 洛谷 [P16262](https://www.luogu.com.cn/problem/P16262)
+> 验证：官方样例 1/1 通过
 
 ## 题面
 
@@ -60,20 +60,36 @@
 
 ## 思路
 
-（待补）
+展示盘是 $a \times b$（$a, b \ge 2$）且 $ab \ge n$，要让 $ab$ 最小。
+
+- $n \le 3$：任何边长 $\ge 2$ 的盘子最小就是 $2 \times 2 = 4$；
+- $n \ge 4$ 且 $n$ 是合数：$n = a b$ 本身就是合法尺寸，答案 $n$；
+- $n$ 是质数：只能 $1 \times n$，退而求 $2 \times \lceil n/2 \rceil$，答案为 $n + 1$（$n$ 为奇质数）。
+
+每组 $O(\sqrt n)$，$T \le 100$、$n \le 10^9$ 完全够。
 
 ## 实现要点
 
-（待补）
+- 质数判定只试除到 $\sqrt n$ 的奇数。
+- 偶数且 $n \ge 4$ 一定合数，走「答案 = n」分支。
 
 ## 坑点
 
-（待补）
+- $n \le 3$ 必须特判成 4（$n=1,2,3$ 都是 4）。
+- $n=2$ 时 $n+1=3$ 连 $2 \times 2$ 都不够，所以不能只写「质数输出 $n+1$」。
+- $n=4$ 时 $2 \times 2$ 正好，输出 4。
 
 ## 验证
 
-（待补）
+```bash
+python sol.py < samples/official1.in
+# 4
+# 6
+```
+
+官方样例通过（$n=3 \to 4$，$n=5 \to 6$）。
 
 ## 文件
 
-- `sol.py` —— 占位骨架，待实现
+- `sol.py`
+- `samples/official1.in` / `.out`

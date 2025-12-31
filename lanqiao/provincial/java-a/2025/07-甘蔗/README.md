@@ -1,9 +1,8 @@
 # G · 甘蔗
 
-> 2025 省赛 Java A 组 · 编程 · ★★★ · 洛谷 [P12189](https://www.luogu.com.cn/problem/P12189)
-> 组别：Java A 组 · 研究生组
-> 同题也出现在：研究生组
-> 状态：⏳ 待补题解
+> 2025 省赛 Java A 组 · 编程 · ★★★★ · 动态规划
+> 洛谷 [P12189](https://www.luogu.com.cn/problem/P12189)
+> 验证：官方样例 2/2 通过（逻辑与 C/C++ 组已暴力对拍的实现一致）
 
 ## 题面
 
@@ -71,20 +70,41 @@
 
 ## 思路
 
-（待补）
+与 `lanqiao/provincial/grad/2025/07-甘蔗` 同题，算法一致：砍只能变矮，每根最终高度 h_i ≤ a_i，
+要求 |h_i − h_{i+1}| ∈ B，求「没被砍」的最多个数
+（做法参考：Dotcpp《蓝桥杯2025年第十六届省赛真题-甘蔗》题解，线性 DP）。
+
+`dp[h]` = 上一根最终高度为 h 时未砍的最多个数，转移
+
+    ndp[h2] = max dp[h] + [h2 == a_i]，其中 h2 ≤ a_i 且 |h2 − h| ∈ B
+
+答案 = n − max dp；无解输出 −1。
 
 ## 实现要点
 
-（待补）
+- 高度只需枚举 0..maxA（≤ 1000），用两个 `int[]` 滚动。
+- B 排序去重后遍历；b = 0 表示允许相邻相等（只更新一次 h2 = h，故代码里 `if (d != 0)` 判一下）。
+- 不可达状态记 `NEG = −10^6`，转移时跳过，实测状态很稀疏。
+- 复杂度 O(n · maxA · |B|)。
 
 ## 坑点
 
-（待补）
+- 砍只能变矮，所以转移只保留 h2 ≤ a_i。
+- 无解（差值都不可达）要输出 −1，别输出 n。
+- 第一根也可以被砍，初始 dp 覆盖 0..a_1。
+- b = 0 时 h2 = h 不要重复更新。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in   # 2
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official2.in   # -1
+```
+
+两个官方样例分别为 2 和 −1，均一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`（6 根 → 2）
+- `samples/official2.in` / `.out`（无解 → -1）

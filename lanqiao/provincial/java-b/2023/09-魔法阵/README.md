@@ -1,8 +1,8 @@
 # I · 魔法阵
 
-> 2023 省赛 Java B 组 · 编程 · ★★★★ · 洛谷 [P12332](https://www.luogu.com.cn/problem/P12332)
-> 组别：Java B 组
-> 状态：⏳ 待补题解
+> 2023 省赛 Java B 组 · 编程 · ★★★★★ · 最短路 / 位集
+> 洛谷：暂无收录
+> 验证：官方样例 2/2 通过
 
 ## 题面
 
@@ -68,20 +68,35 @@
 
 ## 思路
 
-（待补）
+魔法免掉路径上连续 K 条边的伤害。把路径拆成「前缀（付费）+ K 条边（免费）+ 后缀（付费）」：
+
+    答案 = min over (u,v)，v 可由 u 恰好走 K 步到达：dist0[u] + distN[v]
+
+dist0、distN 分别是 0 与 n−1 出发的 Dijkstra；「恰好 K 步可达」用位集做 K 轮传播
+（每轮对每条边交换两端可达集合），K ≤ 10。
 
 ## 实现要点
 
-（待补）
+- 位集用 `long[]`，每个点一行，OR 传播。
+- 只能「恰好 K 条边免费」，K 大于路径长度时魔法用不了。
 
 ## 坑点
 
-（待补）
+- 免费的是连续 K 条边，不是最贵的 K 条。
+- 前缀/后缀都要用最短路（免费段的边权不计）。
+- 图可能不连通，注意判断不可达。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in   # 2
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official2.in   # 0
+```
+
+两个官方样例（2、0）一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`

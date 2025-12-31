@@ -1,8 +1,8 @@
 # C · 连续打卡
 
-> 2026 省赛 Java A 组 · 编程 · ★★ · 洛谷 [P16291](https://www.luogu.com.cn/problem/P16291)
-> 组别：Java A 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Java A 组 · 编程 · ★★ · 日期转天数 / 排序去重
+> 洛谷 [P16291](https://www.luogu.com.cn/problem/P16291)
+> 验证：官方样例 2/2 通过，随机对拍通过
 
 ## 题面
 
@@ -97,20 +97,36 @@
 
 ## 思路
 
-（待补）
+与 `lanqiao/provincial/grad/2026/11-连续打卡` 同题，算法一致：把每个 `YYYY-MM-DD` 用 `days_from_civil`（Howard Hinnant 的公历转天数公式）映射成「距 1970-01-01 的天数」编号，这个编号对相邻日期恰好相差 1，于是「是否连续」变成「编号是否差 1」。
+排序并跳过重复编号后线性扫一遍，数最长的一段公差为 1 的连续编号。
+复杂度 $O(N\log N)$。
 
 ## 实现要点
 
-（待补）
+- `days_from_civil` 只用整数加减乘除，天然处理闰年与跨世纪，不需要 `Calendar`/`LocalDate`。
+- 排序用 `Arrays.sort(long[])`；重复日期直接 `continue`，不重置当前长度。
+- 输入是 `YYYY-MM-DD` 文本，用 `substring` 取年、月、日比 `split` 快得多。
 
 ## 坑点
 
-（待补）
+- 重复日期必须先**去重**再统计，不能排序后遇到相同就当作断开。
+- 跨年（12-31 → 次年 01-01）必须连起来算，所以不能按月/日分桶。
+- `N` 可能为 1，初始 `best = cur = 1`；若把 `cur` 初始化成 0 会漏掉单天情形。
+- 用 `java.time` 也能过，但 `LocalDate.parse` 在 $10^5$ 条时会明显慢，这里手工解析。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# 3
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official2.in
+# 5
+```
+
+两个官方样例均通过；另外用随机日期集合与「集合 + 逐日回溯」的暴力实现做了 200 组对拍，结果一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`

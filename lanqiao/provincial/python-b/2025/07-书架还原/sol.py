@@ -1,13 +1,25 @@
 # 蓝桥杯 2025 省赛 Python B 组 · G · 书架还原
-# 组别：Python B 组
-# 洛谷 P12176  https://www.luogu.com.cn/problem/P12176
-# 状态：占位骨架，待实现
+# 算法：最少交换次数 = n - 置换的环个数；复杂度 O(n)
 import sys
 
 
-def main() -> None:
+def main():
     data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+    if not data:
+        return
+    n = int(data[0])
+    a = [0] + [int(x) for x in data[1:1 + n]]
+
+    seen = bytearray(n + 1)
+    cycles = 0
+    for i in range(1, n + 1):
+        if not seen[i]:
+            cycles += 1
+            j = i
+            while not seen[j]:
+                seen[j] = 1
+                j = a[j]
+    print(n - cycles)
 
 
 if __name__ == "__main__":

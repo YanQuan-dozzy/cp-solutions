@@ -1,8 +1,8 @@
 # C · 音乐节拍器
 
-> 2026 省赛 Python A 组 · 编程 · ★ · 洛谷 [P16284](https://www.luogu.com.cn/problem/P16284)
-> 组别：Python A 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Python A 组 · 编程 · ★ · 枚举 / 计数
+> 洛谷 [P16284](https://www.luogu.com.cn/problem/P16284)
+> 验证：官方样例 3/3 通过
 
 ## 题面
 
@@ -110,20 +110,38 @@
 
 ## 思路
 
-（待补）
+$T\le10^4$、$N\le20$，直接开一个长度 $T+1$ 的计数器：对每种乐器，把它所有 $\le T$ 的倍数时刻都 +1（即从 $p_i$ 开始以 $p_i$ 为步长跳）。
+最后统计计数恰好等于 $K$ 的时刻个数。
+复杂度 $O\!\left(\sum_i T/p_i\right)\le N\cdot T=2\times10^5$。
 
 ## 实现要点
 
-（待补）
+- 用 `range(p, T+1, p)` 一次性覆盖某乐器的所有发声时刻，比拼 `t % p == 0` 快。
+- 注意区间是 $1\ldots T$（含 $T$），计数器下标从 1 开始统计。
+- 读入用 `sys.stdin.buffer.read().split()`。
 
 ## 坑点
 
-（待补）
+- 「恰好 $K$ 种」是计数**等于** $K$，不是 $\ge K$。
+- $T$ 含端点，第 $T$ 秒也要判。
+- 周期相同的两件乐器要各自计一次（不能先去重），否则计数会偏小。
 
 ## 验证
 
-（待补）
+```bash
+python sol.py < samples/official1.in
+# 3
+python sol.py < samples/official2.in
+# 3
+python sol.py < samples/official3.in
+# 36
+```
+
+三个官方样例全部通过。
 
 ## 文件
 
-- `sol.py` —— 占位骨架，待实现
+- `sol.py`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`
+- `samples/official3.in` / `.out`

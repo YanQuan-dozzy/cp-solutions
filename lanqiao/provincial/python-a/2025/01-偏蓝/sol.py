@@ -1,13 +1,13 @@
 # 蓝桥杯 2025 省赛 Python A 组 · A · 偏蓝
-# 组别：Python A 组
-# 洛谷 P12184  https://www.luogu.com.cn/problem/P12184
-# 状态：占位骨架，待实现
+# 算法：固定蓝分量 b，红绿各可取 0..b-1 共 b 种，答案 = Σ b²；复杂度 O(1)
 import sys
 
 
-def main() -> None:
-    data = sys.stdin.buffer.read().split()
-    # TODO: 读入 + 求解 + 输出
+def main():
+    ans = 0
+    for b in range(256):
+        ans += b * b
+    print(ans)   # 5559680
 
 
 if __name__ == "__main__":

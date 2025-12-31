@@ -1,8 +1,8 @@
 # D · 可选数
 
-> 2026 省赛 Python A 组 · 编程 · ★★★★★ · 洛谷 [P16285](https://www.luogu.com.cn/problem/P16285)
-> 组别：Python A 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Python A 组 · 编程 · ★★★★★ · 质因数分解 / 最小公倍数
+> 洛谷 [P16285](https://www.luogu.com.cn/problem/P16285)
+> 验证：官方样例 2/2 通过，随机对拍通过
 
 ## 题面
 
@@ -60,20 +60,42 @@
 
 ## 思路
 
-（待补）
+设 $L=\mathrm{lcm}(A_1,\dots,A_N)$。可选数 $X$ 恰好是 $L$ 的倍数，且 $\mathrm{lcm}(L,P)\mid\mathrm{lcm}(X,P)$，所以条件等价于 $\mathrm{lcm}(L,P)$ 被 $K$ 整除——只要 $K\mid\mathrm{lcm}(L,P)$ 成立，所有 $X$ 都成立。
+
+逐素因子看：$K=\prod p^{e_p}$，需要 $v_p(\mathrm{lcm}(L,P))=\max(v_p(L),v_p(P))\ge e_p$。
+而 $v_p(L)=\max_i v_p(A_i)$（记为 $a_p$）。若 $a_p\ge e_p$，则 $P$ 里不必含 $p$；否则 $P$ 至少含 $p^{e_p}$。
+各素因子的要求互相独立，所以最小
+$$P=\prod_{p:\ a_p<e_p} p^{e_p}.$$
+注意 $P$ 一定整除 $K$，故 $P\le K\le10^9$，无需处理超大数。
+复杂度 $O(\sqrt K+N\cdot\omega(K)\log)$，$\omega(K)\le9$。
 
 ## 实现要点
 
-（待补）
+- 只对 $K$ 试除到 $\sqrt K$（$\le31623$），依次拿出 $p^e$。
+- 对每个 $p^e$，只要在 $A$ 里找一个 $v_p$ 已经 $\ge e$ 的数就可以提前结束这一轮（其余数不必再看）。
+- 试除结束后若 $K$ 仍 $>1$，剩下的必是**指数为 1** 的素因子，只要判断有没有 $A_i$ 被它整除。
+- 用 Python 的 `for ... else` 表达「一个都没有」的情形更简洁。
 
 ## 坑点
 
-（待补）
+- 不能直接求 $L$（$L$ 可能大到天文数字），只能逐素因子比较指数。
+- 比较的是「$\max_i v_p(A_i)$ 与 $e_p$」，而不是「$K\mid L$」——只关心每个素数幂是否够。
+- $K=1$ 时答案是 $1$（此时任何 $P$ 都行，最小为 1），代码要能自然退化成 $1$。
+- 试除循环里 `p` 的步进是 `2,3,5,7,...`，注意第一轮之后每次 +2。
 
 ## 验证
 
-（待补）
+```bash
+python sol.py < samples/official1.in
+# 1
+python sol.py < samples/official2.in
+# 5
+```
+
+两个官方样例通过；另外生成 400 组 $N\le4$、$A_i\le20$、$K\le60$ 的随机数据，与「求出 $L$ 后从 $P=1$ 起逐个检查 $\mathrm{lcm}(L,P)\bmod K=0$」的暴力对拍，结果全部一致。
 
 ## 文件
 
-- `sol.py` —— 占位骨架，待实现
+- `sol.py`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`

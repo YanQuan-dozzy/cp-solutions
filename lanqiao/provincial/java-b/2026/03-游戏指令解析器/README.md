@@ -1,8 +1,8 @@
 # C · 游戏指令解析器
 
-> 2026 省赛 Java B 组 · 编程 · ★★ · 洛谷 [P16268](https://www.luogu.com.cn/problem/P16268)
-> 组别：Java B 组
-> 状态：⏳ 待补题解
+> 2026 省赛 Java B 组 · 编程 · ★★ · 字符串 / 前缀匹配
+> 洛谷 [P16268](https://www.luogu.com.cn/problem/P16268)
+> 验证：官方样例 2/2 通过
 
 ## 题面
 
@@ -117,20 +117,35 @@ unknown
 
 ## 思路
 
-（待补）
+对每条输入串 $s$ 直接扫一遍指令库，统计「以 $s$ 为前缀」的完整指令条数：
+$0$ 条输出 `unknown`，恰 $1$ 条输出该指令，$\ge 2$ 条输出 `ambiguous`。
+$n, m \le 100$、串长 $\le 20$，$O(nmL)$ 的暴力足够快。
 
 ## 实现要点
 
-（待补）
+- 用 `String.startsWith` 判前缀。
+- 数到第 2 条就可以 `break`，剩下的不可能再变成唯一匹配。
 
 ## 坑点
 
-（待补）
+- 输入串可能正好等于某条完整指令（此时它是自己的前缀），按「唯一匹配」输出该指令。
+- 读入用 `trim()` 去掉行尾 `\r`。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
+# attack
+# defend
+# move
+# ambiguous
+# ambiguous
+```
+
+官方两组样例均通过。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`

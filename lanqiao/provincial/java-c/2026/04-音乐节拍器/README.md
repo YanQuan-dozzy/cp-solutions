@@ -1,6 +1,8 @@
 # D · 音乐节拍器
 
-> 2026 省赛 Java C 组 · 编程 · —
+> 2026 省赛 Java C 组 · 编程 · ★ · 整除统计 / 枚举
+> 洛谷：暂无收录（与 Python A 组「音乐节拍器」同题）
+> 验证：官方样例 3/3 通过，随机对拍通过
 
 ## 题面
 
@@ -112,20 +114,33 @@
 
 ## 思路
 
-（待补）
+$T\le 10000$、$N\le 20$，规模很小，直接暴力：开一个长度 $T+1$ 的计数数组 `hit`，对每个乐器 $i$ 把它所有倍数时刻 $p_i,2p_i,\dots\le T$ 的 `hit` 加一，最后数一遍 `hit[x] == K` 的时刻个数。
+
+复杂度 $O\!\left(\sum_i T/p_i\right)\le O(NT)=2\times10^5$。
 
 ## 实现要点
 
-（待补）
+- 用调和级数式的「枚举倍数」而不是「每个时刻扫所有乐器」，省常数。
+- 周期相同的两件乐器是两种不同乐器，各自独立计数（直接按倍数累加自然满足）。
+- 输出用 `long` 也无妨，实际答案不超过 $T$。
 
 ## 坑点
 
-（待补）
+- 时刻从 $1$ 开始数，第 $0$ 秒不算（`x` 从 $p_i$ 开始）。
+- 是「恰好 $K$ 种」，不是「至少 $K$ 种」。
+- $K$ 一定 $\le N$，但当某周期 $p_i>T$ 时该乐器一次都不发声，不要漏算。
 
 ## 验证
 
-（待补）
+```bash
+javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in   # 3
+java sol < samples/official2.in                                          # 3
+java sol < samples/official3.in                                          # 36
+```
+
+官方样例 $3/3$ 通过；另随机 $N\le6$、$T\le60$ 生成 $20$ 组与「逐时刻逐乐器判定」的暴力对拍，全部一致。
 
 ## 文件
 
-- `sol.java` —— 占位骨架，待实现
+- `sol.java`
+- `samples/official1.in` / `.out`、`samples/official2.in` / `.out`、`samples/official3.in` / `.out`
