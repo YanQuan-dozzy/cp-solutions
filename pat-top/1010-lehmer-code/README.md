@@ -10,38 +10,33 @@
 
 ## 题面
 
-> 官方入口：<https://pintia.cn/problem-sets/994805148990160896>（题号 1010，作者 LIU, Yaoting；400 ms / 64 MB）
-> 原文为英文，此处照录；题面版权归 PTA 及出题人所有。
+> 官方入口：<https://pintia.cn/problem-sets/994805148990160896/exam/problems/type/7?problemSetProblemId=994805152735674368>（1010 Lehmer Code）
+> 时限 400 ms / 内存 65536 KB；本题 35 分，作者 LIU, Yaoting
+> 题面版权归 PTA 及出题人所有，此处仅作个人复习摘录。
 
 ### 题目描述
 
-According to Wikipedia: "In mathematics and in particular in combinatorics, the **Lehmer code** is a
-particular way to encode each possible permutation of a sequence of numbers." To be more specific,
-for a given permutation of items {A₁, A₂, …, A_N}, Lehmer code is a sequence of numbers {L₁, L₂, …, L_N}
-such that L_i is the total number of items from A_i to A_N which are less than A_i. For example, given
-{ 24, 35, 12, 1, 56, 23 }, the second Lehmer code is 3 since from 35 to 23 there are three items,
-{ 12, 1, 23 }, less than the second item, 35.
+According to Wikipedia: "In mathematics and in particular in combinatorics, the **Lehmer code** is a particular way to encode each possible permutation of a sequence of n numbers." To be more specific, for a given permutation of items {A_1, A_2, ⋯, A_n}, Lehmer code is a sequence of numbers {L_1, L_2, ⋯, L_n} such that L_i is the total number of items from A_i to A_n which are less than A_i. For example, given { 24, 35, 12, 1, 56, 23 }, the second Lehmer code L_2 is 3 since from 35 to 23 there are three items, { 12, 1, 23 }, less than the second item, 35.
 
 ### 输入格式
 
-Each input file contains one test case. For each case, the first line gives a positive integer N.
-Then N distinct numbers are given in the next line.
-
-> 注：镜像页把 N 的上限吃掉了，按题解实现的数据规模为 N ≤ 10⁵。
+Each input file contains one test case. For each case, the first line gives a positive integer N (≤ 10⁵). Then N distinct numbers are given in the next line.
 
 ### 输出格式
 
-For each test case, output in a line the corresponding Lehmer code. The numbers must be separated by
-exactly one space, and there must be no extra space at the beginning or the end of the line.
+For each test case, output in a line the corresponding Lehmer code. The numbers must be separated by exactly one space, and there must be no extra space at the beginning or the end of the line.
 
 ### 样例
 
-```
 输入：
+```text
 6
 24 35 12 1 56 23
+```
 
-输出：3 3 1 0 1 0
+输出：
+```text
+3 3 1 0 1 0
 ```
 
 ## 题意
@@ -57,6 +52,13 @@ exactly one space, and there must be no extra space at the beginning or the end 
 * 离散化把任意值域压到 `1..n`；
 * 对每个 `a_i`，查询名次严格小于它的已插入元素个数 → `L_i`；
 * 再把 `a_i` 插入树状数组。
+
+## 实现要点
+
+- 倒序扫描，树状数组里只放"右侧已出现"的元素名次，这样 `L_i` 天然只统计右边。
+- `L_i = query(rank_i - 1)` 之后立刻 `add(rank_i, 1)`，顺序不能反。
+- 离散化用 `sort + unique + lower_bound`，让名次落在 `1..n` 上，省掉值域大小。
+- 按输入顺序输出，空格分隔，行末不留空格。
 
 ## 验证
 

@@ -10,24 +10,19 @@
 
 ## 题面
 
-> 官方入口：<https://pintia.cn/problem-sets/994805148990160896>（题号 1008，作者 CHEN, Yue；400 ms / 64 MB）
-> 原文为英文，此处照录；题面版权归 PTA 及出题人所有。
+> 官方入口：<https://pintia.cn/problem-sets/994805148990160896/exam/problems/type/7?problemSetProblemId=994805153478066176>（1008 Airline Routes）
+> 时限 400 ms / 内存 65536 KB；本题 35 分，作者 CHEN, Yue
+> 题面版权归 PTA 及出题人所有，此处仅作个人复习摘录。
 
 ### 题目描述
 
-Given a map of airline routes, you are supposed to check if a round trip can be planned between
-any pair of cities.
+Given a map of airline routes, you are supposed to check if a round trip can be planned between any pair of cities.
 
 ### 输入格式
 
-Each input file contains one test case. For each case, the first line gives two positive integers
-N (2 ≤ N ≤ 10⁴) and M (≤ 6N), which are the total number of cities (hence the cities are numbered
-from 1 to N) and the number of airline routes, respectively. Then M lines follow, each gives the
-information of a route in the format of the source city index first, and then the destination city
-index, separated by a space. It is guaranteed that the source is never the same as the destination.
+Each input file contains one test case. For each case, the first line gives two positive integers N (2≤ N ≤ 10⁴) and M (≤ 6N), which are the total number of cities (hence the cities are numbered from 1 to N) and the number of airline routes, respectively. Then M lines follow, each gives the information of a route in the format of the source city index first, and then the destination city index, separated by a space. It is guaranteed that the source is never the same as the destination.
 
-After the map information, another positive integer K is given, which is the number of queries.
-Then K lines of queries follow, each contains a pair of distinct cities' indices.
+After the map information, another positive integer K is given, which is the number of queries. Then K lines of queries follow, each contains a pair of distinct cities' indices.
 
 ### 输出格式
 
@@ -35,7 +30,8 @@ For each query, output in a line `Yes` if a round trip is possible, or `No` if n
 
 ### 样例
 
-```
+输入：
+```text
 12 19
 3 4
 1 3
@@ -79,7 +75,8 @@ For each query, output in a line `Yes` if a round trip is possible, or `No` if n
 6 8
 ```
 
-```
+输出：
+```text
 Yes
 Yes
 No

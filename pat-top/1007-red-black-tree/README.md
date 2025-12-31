@@ -10,41 +10,42 @@
 
 ## 题面
 
-> 官方入口：<https://pintia.cn/problem-sets/994805148990160896>（题号 1007，作者 CAO, Peng；150 ms / 64 MB）
-> 原文为英文，此处照录；题面版权归 PTA 及出题人所有。
+> 官方入口：<https://pintia.cn/problem-sets/994805148990160896/exam/problems/type/7?problemSetProblemId=994805153880719360>（1007 Red-black Tree）
+> 时限 150 ms / 内存 65536 KB；本题 35 分，作者 CAO, Peng
+> 题面版权归 PTA 及出题人所有，此处仅作个人复习摘录。
 
 ### 题目描述
 
 There is a kind of binary tree named **red-black tree** in the data structure. It has the following 5 properties:
 
-1. Every node is either red or black.
-2. The root is black.
-3. All the leaves are NULL nodes and are colored black.
-4. Each red node must have 2 black descends (may be NULL).
-5. All simple paths from any node x to a descendant leaf have the same number of black nodes.
+- (1) Every node is either red or black.
+- (2) The root is black.
+- (3) All the leaves are NULL nodes and are colored black.
+- (4) Each red node must have 2 black descends (may be NULL).
+- (5) All simple paths from any node x to a descendant leaf have the same number of black nodes.
 
-We call a non-NULL node an **internal node**. From property (5) we can define the **black-height** of a
-red-black tree as the number of nodes on the simple path from the root (excluding the root itself)
-to any NULL leaf (including the NULL leaf). And we can derive that a red-black tree with black height H
-has at least 2^H − 1 internal nodes.
+We call a non-NULL node an **internal node**. From property (5) we can define the **black-height** of a red-black tree as the number of nodes on the simple path from the root (excluding the root itself) to any NULL leaf (including the NULL leaf). And we can derive that a red-black tree with black height H has at least 2^H-1 internal nodes.
 
-Here comes the question: given a positive N, how many distinct red-black trees are there that consist of
-exactly N internal nodes?
+Here comes the question: given a positive N, how many distinct red-black trees are there that consist of exactly N internal nodes?
 
 ### 输入格式
 
-Each input file contains one test case which gives a positive integer N (≤ 500).
+Each input file contains one test case which gives a positive integer N (≤  500).
 
 ### 输出格式
 
-For each case, print in a line the number of distinct red-black trees with N internal nodes.
-Since the answer may be very large, output the remainder of it divided by 1000000007 please.
+For each case, print in a line the number of distinct red-black tees with N internal nodes. Since the answer may be very large, output the remainder of it divided by 1000000007 please.
 
 ### 样例
 
+输入：
+```text
+5
 ```
-输入：5
-输出：8
+
+输出：
+```text
+8
 ```
 
 ## 题意

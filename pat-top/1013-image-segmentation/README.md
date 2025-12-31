@@ -10,58 +10,46 @@
 
 ## 题面
 
-> 官方入口：<https://pintia.cn/problem-sets/994805148990160896>（题号 1013，作者 ZHU, Jianke；200 ms / 64 MB）
-> 原文为英文，此处照录；题面版权归 PTA 及出题人所有。
+> 官方入口：<https://pintia.cn/problem-sets/994805148990160896/exam/problems/type/7?problemSetProblemId=994805151670321152>（1013 Image Segmentation）
+> 时限 200 ms / 内存 65536 KB；本题 35 分，作者 ZHU, Jianke
+> 题面版权归 PTA 及出题人所有，此处仅作个人复习摘录。
 
 ### 题目描述
 
-Image segmentation is usually formulated as a graph partition problem, where each segment
-corresponds to a connected component. Moreover, each pixel is the vertex of the graph. Each edge
-has a weight, which is a non-negative dissimilarity between neighboring pixels. So, the goal of
-image segmentation is to decompose the image graph into several disconnected components, where the
-elements in a component are similar and the elements in the different components are dissimilar.
+Image segmentation is usually formulated as a graph partition problem, where each segment corresponds to a connected component. Moreover, each pixel is the vertex of the graph. Each edge has a weight, which is a non-negative dissimilarity between neighboring pixels. So, the goal of image segmentation is to decompose the image graph into several disconnected components, where the elements in a component are similar and the elements in the different components are dissimilar.
 
 The components are defined as follows:
 
-* A component is made of a set of connected vertices;
-* Any two components have no shared vertices;
-* The dissimilarity D(C1, C2) of any two components C1 and C2 is larger than the confidence H of
-  any of C1 and C2;
-* The dissimilarity D(C1, C2) is defined to be the minimum edge weight of all the edges connecting
-  C1 and C2, or infinity if no such edge exists;
-* The confidence of a component C, H(C), is defined to be the maximum edge weight of the minimum
-  spanning tree of C, plus a function f(C) = c/|C| where c is a positive constant and |C| is the
-  size of the component C;
-* A set of vertices must not be treated as a component if they can be partitioned into two or more
-  components.
+- A component is made of a set of connected vertices;
+- Any two components have no shared vertices;
+- The dissimilarity D(C1, C2) of any two components C1 and C2 is larger than the confidence H of any of C1 and C2.
+- The dissimilarity D(C1, C2) is defined to be the minimum edge weight of all the edges connecting C1 and C2, or infinity if no such edge exists;
+- The confidence of a component C, H(C), is defined to be the maximum edge weight of the minimum spanning tree of C, plus a function f(C) = c/|C| where c is a positive constant and |C| is the size of the component C;
+- A set of vertices must not be treated as a component if they can be partitioned into two or more components.
 
 Your job is to write a program to list all the components.
 
 ### 输入格式
 
-Each input file contains one test case. For each case, the first line contains three integers:
-N_v (0 < N_v ≤ 1000), the total number of vertices (and hence the vertices are numbered from 0 to
-N_v − 1); N_e, the total number of edges; and c, the constant in the function f(C). Then N_e lines
-follow, each gives an edge in the format:
+Each input file contains one test case.  For each case, the first line contains three integers: N_v (0 < N_v ≤ 1000), the total number of vertices (and hence the vertices are numbered from 0 to N_v -1); N_e, the total number of edges; and c, the constant in the function f(C).  Then N_e lines follow, each gives an adge in the format:
 
 ```
 V1 V2 Weight
 ```
 
-Note: it is guaranteed that each pixel has no more than 8 neighboring pixels. The constant and all
-the weights are positive and are no more than 1000.
+
+Note: it is guaranteed that each pixel has no more than 8 neighboring pixels.  The constant and all the weights are positive and are no more than 1000.
 
 ### 输出格式
 
-For each case, list each component in a line. The vertices in a component must be printed in
-increasing order, separated by one space with no extra space at the beginning or the end of the
-line. The components must be listed in increasing order of their first vertex.
+For each case, list each component in a line.  The vertices in a component must be printed in increasing order, separated by one space with no extra space at the beginning or the end of the line.  The components must be listed in increasing order of their first vertex.
 
 ### 样例
 
-样例 1（`samples/official1.in`）：
+**样例 1**
 
-```
+输入：
+```text
 10 21 100
 0 1 10
 0 3 60
@@ -86,16 +74,18 @@ line. The components must be listed in increasing order of their first vertex.
 7 9 34
 ```
 
-```
+输出：
+```text
 0 1 3 6
 2 5 8
 4
 7 9
 ```
 
-样例 2（`samples/official2.in`）：
+**样例 2**
 
-```
+输入：
+```text
 7 7 100
 0 1 10
 1 2 61
@@ -106,7 +96,8 @@ line. The components must be listed in increasing order of their first vertex.
 3 6 90
 ```
 
-```
+输出：
+```text
 0 1
 2 3 6
 4 5

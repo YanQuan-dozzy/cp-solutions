@@ -10,26 +10,19 @@
 
 ## 题面
 
-> 官方入口：<https://pintia.cn/problem-sets/994805148990160896>（题号 1009，作者 CAO, Peng；300 ms / 64 MB）
-> 原文为英文，此处照录；题面版权归 PTA 及出题人所有。
+> 官方入口：<https://pintia.cn/problem-sets/994805148990160896/exam/problems/type/7?problemSetProblemId=994805153092190208>（1009 Triple Inversions）
+> 时限 300 ms / 内存 65536 KB；本题 35 分，作者 CAO, Peng
+> 题面版权归 PTA 及出题人所有，此处仅作个人复习摘录。
 
 ### 题目描述
 
-Given a list of N integers A₁, A₂, A₃, …, A_N, there's a famous problem to count the number of
-inversions in it. An inversion is defined as a pair of indices i < j such that A_i > A_j.
+Given a list of N integers A_1, A_2, A_3,...A_N, there's a famous problem to count the number of inversions in it. An inversion is defined as a piar of indices i < j such that A_i > A_j.
 
-Now we have a new challenging problem. You are supposed to count the number of **triple inversions**
-in it. As you may guess, a triple inversion is defined as a triple of indices i < j < k such that
-A_i > A_j > A_k. For example, in the list { 5, 1, 4, 3, 2 } there are 4 triple inversions, namely
-(5,4,3), (5,4,2), (5,3,2) and (4,3,2).
-
-To simplify the problem, the list A is given as a permutation of integers from 1 to N.
+Now we have a new challenging problem. You are supposed to count the number of triple inversions in it. As you may guess, a triple inversion is defined as a triple of indices i < j < k such that A_i > A_j > A_k. For example, in the list { 5, 1, 4, 3, 2 } there are 4 triple inversions, namely (5,4,3), (5,4,2), (5,3,2) and (4,3,2). To simplify the problem, the list A is given as a permutation of integers from 1 to N.
 
 ### 输入格式
 
-Each input file contains one test case. For each case, the first line gives a positive integer N
-in [3, 10⁵]. The second line contains a permutation of integers from 1 to N and each of the integer
-is separated by a single space.
+Each input file contains one test case. For each case, the first line gives a positive integer N in [3, 10⁵]. The second line contains a permutation of integers from 1 to N and each of the integer is separated by a single space.
 
 ### 输出格式
 
@@ -37,12 +30,15 @@ For each case, print in a line the number of triple inversions in the list.
 
 ### 样例
 
-```
 输入：
+```text
 22
 1 2 3 4 5 16 6 7 8 9 10 19 11 12 14 15 17 18 21 22 20 13
+```
 
-输出：8
+输出：
+```text
+8
 ```
 
 ## 题意
@@ -62,6 +58,13 @@ For each case, print in a line the number of triple inversions in the list.
 
 1. 从左往右扫，`L[j] = (j - 1) - query(a_j)`（已插入总数减去 ≤ a_j 的个数）；
 2. 从右往左扫，`R[j] = query(a_j - 1)`。
+
+## 实现要点
+
+- 离散化 + 树状数组，下标从 1 开始；`query(x)` 统计 `≤ x` 的个数。
+- `L[j] = (j-1) - query(a_j)`：用已插入总数减去 `≤ a_j`（含相等），才得到"严格大于"。
+- `R[j] = query(a_j - 1)`：必须是严格小于，写成 `query(a_j)` 会把相等元素算进去。
+- `n ≤ 10⁵`，答案量级约 `n³/6 ≈ 1.7×10¹⁴`，累加必须用 `long long`。
 
 ## 验证
 

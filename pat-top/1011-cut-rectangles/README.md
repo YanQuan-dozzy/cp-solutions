@@ -10,34 +10,27 @@
 
 ## 题面
 
-> 官方入口：<https://pintia.cn/problem-sets/994805148990160896>（题号 1011，作者 LIU, Rujia；200 ms / 64 MB）
-> 原文为英文，此处照录；题面版权归 PTA 及出题人所有。
+> 官方入口：<https://pintia.cn/problem-sets/994805148990160896/exam/problems/type/7?problemSetProblemId=994805152379158528>（1011 Cut Rectangles）
+> 时限 200 ms / 内存 65536 KB；本题 35 分，作者 LIU, Rujia
+> 题面版权归 PTA 及出题人所有，此处仅作个人复习摘录。
 
 ### 题目描述
 
-When a rectangle is cut by a straight line, we can easily obtain two polygons as the result.
-But the reversed problem is harder: given two polygons, your task is to check whether or not
-they could be obtained by cutting a rectangle.
+When a rectangle is cut by a straight line, we can easily obtain two polygons as the result. But the reversed problem is harder: given two polygons, your task is to check whether or not they could be obtained by cutting a rectangle.
 
-To give you more trouble, the input polygons are possibly moved, rotated (90 degrees, 180 degrees,
-or 270 degrees counter-clockwise), or even flipped (mirrored).
+To give you more trouble, the input polygons are possibly moved, rotated (90 degrees, 180 degrees, or 270 degrees counter-clockwise), or even flipped (mirrored).
 
 It is assumed that the original rectangle's edges are parallel to the axis.
 
 ### 输入格式
 
-Each input file contains one test case. For each case, the first line gives a positive integer
-N (≤ 20), and then N pairs of polygons are given. Each polygon is described in the format:
+Each input file contains one test case. For each case, the first line gives a positive integer N (≤ 20), and then N pairs of polygons are given. Each polygon is described in the format:
 
-```
-k x1 y1 … xk yk
-```
+k x_1 y_1 ⋯ x_k y_k
 
-where k (2 ≤ k ≤ 10) is the number of vertices on the polygon, and (x_i, y_i) are the coordinates
-of the vertices, given in either clockwise or counter-clockwise order.
+where k (2 < k ≤ 10) is the number of vertices on the polygon, and (x_i, y_i) (0 ≤ x_i, y_i ≤ 10⁸) are the coordinates of the vertices, given in either clockwise or counter-clockwise order.
 
-Note: there is no redundant vertex. That is, it is guaranteed that all the vertices are distinct
-for each polygon, and that no three consecutive vertices are on the same line.
+Note: there is no redundant vertex. That is, it is guaranteed that all the vertices are distinct for each polygon, and that no three consecutive vertices are on the same line.
 
 ### 输出格式
 
@@ -45,7 +38,8 @@ For each pair of polygons, print in a line either `YES` or `NO` as the answer.
 
 ### 样例
 
-```
+输入：
+```text
 8
 3 0 0 1 0 1 1
 3 0 0 1 1 0 1
@@ -65,7 +59,8 @@ For each pair of polygons, print in a line either `YES` or `NO` as the answer.
 4 0 0 0 1 1 1 2 0
 ```
 
-```
+输出：
+```text
 YES
 NO
 YES
