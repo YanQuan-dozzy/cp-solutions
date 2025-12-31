@@ -14,3 +14,6 @@ Thumbs.db
 # 临时输出（samples 下的 .out 是答案，不能忽略）
 *.tmp
 *.log
+
+# 本地临时脚本与抓取缓存
+.tmp*
