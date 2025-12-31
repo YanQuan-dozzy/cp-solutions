@@ -1,11 +1,21 @@
-// 蓝桥杯 2020 国赛 C/C++ B 组 · A · 美丽的 $2$
-// 组别：C/C++ B 组
-// 洛谷 P8728  https://www.luogu.com.cn/problem/P8728
-// 状态：占位骨架，待实现
+// 蓝桥杯 2020 国赛 C/C++ B 组 · A · 美丽的 2
+// 做法：枚举公元 1 年到 2020 年，逐位判断数位中是否含数字 2，累加计数。
+// 复杂度：O(2020 · 4)；答案：563。
 #include <bits/stdc++.h>
 using namespace std;
 
+bool hasTwo(int x) {
+    while (x) {
+        if (x % 10 == 2) return true;
+        x /= 10;
+    }
+    return false;
+}
+
 int main() {
-    // TODO: 读入 + 求解 + 输出
+    int ans = 0;
+    for (int year = 1; year <= 2020; ++year)
+        if (hasTwo(year)) ++ans;
+    cout << ans << "\n";
     return 0;
 }

@@ -1,8 +1,8 @@
 # J · 数学题
 
-> 2024 国赛 C/C++ A 组 · 编程 · ★★★★★★★ · 洛谷 [P10584](https://www.luogu.com.cn/problem/P10584)
+> 2024 国赛 C/C++ A 组 · 编程 · ★★★★★★★ · 数论 / 整除分块 / 杜教筛
+> 洛谷 [P10584](https://www.luogu.com.cn/problem/P10584)
 > 组别：C/C++ A 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -56,22 +56,54 @@
 
 对于所有评测用例，$1 ≤ n, m ≤ 1.5 \times 10^{16}$。
 
+## 题意
+
+统计 $1\le i\le n,\ 1\le j\le m$ 中 $ij$ 为完全平方数的有序对数。
+
 ## 思路
 
-（待补）
+把每个数写成「平方因子 × 平方自由核」。$ij$ 为平方数，当且仅当 $i$ 与 $j$ 的平方自由核相同。
+
+按平方自由核 $k$ 计数：核为 $k$ 的 $i$ 有 $\lfloor\sqrt{n/k}\rfloor$ 个，$j$ 有 $\lfloor\sqrt{m/k}\rfloor$ 个，于是
+
+$$\text{答案}=\sum_{k=1}^{\min(n,m)} \mu^2(k)\left\lfloor\sqrt{\frac nk}\right\rfloor\left\lfloor\sqrt{\frac mk}\right\rfloor.$$
+
+- 整除分块：把 $k$ 分成 $\lfloor\sqrt{n/k}\rfloor$、$\lfloor\sqrt{m/k}\rfloor$ 都不变的区间 $[l,r]$，区间内贡献为 $(\operatorname{Sf}(r)-\operatorname{Sf}(l-1))xy$。
+- $\operatorname{Sf}(x)$ 为不超过 $x$ 的平方自由数个数：
+
+$$\operatorname{Sf}(x)=\sum_{d\le\sqrt x}\mu(d)\left\lfloor\frac{x}{d^2}\right\rfloor.$$
+
+- $\mu$ 的前缀和用杜教筛：$S(x)=1-\sum_{l=2}^{x}S(\lfloor x/l\rfloor)(r-l+1)$；小阈值内线性筛预处理。
+
+直接枚举 $k$ 到 $10^{16}$ 必然超时；整除分块把外层区间压到亚线性，杜教筛把大上界的 $\mu$ 前缀和降到 $O(x^{2/3})$ 量级。
 
 ## 实现要点
 
-（待补）
+- 线性筛预处理 $B=10^6$ 内的 $\mu$、$\mu$ 前缀、平方自由数前缀。
+- `djsMu(x)` 杜教筛求 $\mu$ 前缀和，`squarefree(x)` 按 $v=\lfloor x/d^2\rfloor$ 分块求平方自由数个数，均带记忆化。
+- 整除分块右端 `r=min(n/(x*x), m/(y*y))`，其中 `x=isqrt(n/l)`、`y=isqrt(m/l)`。
+- 开方用 `sqrtl` 后上下校正，避免浮点误差；答案用 `unsigned long long` 累计。
 
 ## 坑点
 
-（待补）
+- 平方自由数个数不是 $\mu$ 前缀，需要经 $\sum\mu(d)\lfloor x/d^2\rfloor$ 转换。
+- 整除分块右端由两个除法共同决定，漏掉任一维会越界或重复计数。
+- 中间乘积可能很大，开方与整除环节注意 `long long`；最终答案不超 `unsigned long long`。
 
 ## 验证
 
-（待补）
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol < samples/official1.in
+# 2
+./sol < samples/official2.in
+# 12735999860（与 official2.out 一致，耗时约 0.04s）
+```
+
+官方样例 2/2 通过。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`
+- `samples/official2.in` / `.out`

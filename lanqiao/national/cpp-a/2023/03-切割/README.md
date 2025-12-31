@@ -1,8 +1,7 @@
 # C · 切割
 
-> 2023 国赛 C/C++ A 组 · 编程 · ★★ · 洛谷 [P10415](https://www.luogu.com.cn/problem/P10415)
-> 组别：C/C++ A 组
-> 状态：⏳ 待补题解
+> 2023 国赛 C/C++ A 组 · 编程 · ★★ · 数学 / GCD / 因子
+> 洛谷 [P10415](https://www.luogu.com.cn/problem/P10415)
 
 ## 题面
 
@@ -68,22 +67,48 @@
 
 对于所有评测用例，$1 \leq W, H \leq 10^9$。
 
+## 题意
+
+把 $W\times H$ 长方形切成若干边长相等、边长 $\ge 2$ 的整数正方形，无余料，求最多能切出的正方形个数；无解输出 $0$。
+
 ## 思路
 
-（待补）
+正方形边长 $s$ 必须同时整除 $W$ 和 $H$，即 $s\mid \gcd(W,H)$。个数为
+
+$$
+\left(\frac{W}{s}\right)\left(\frac{H}{s}\right)
+$$
+
+要让个数最大，分母 $s^2$ 要最小，因此取满足 $s\ge 2$ 的最小因子，也就是 $g=\gcd(W,H)$ 的最小素因子 $d$。
+
+- 若 $g<2$（即 $g=1$），不存在边长 $\ge2$ 的方案，输出 $0$；
+- 否则枚举 $2\ldots\sqrt g$ 找第一个能整除 $g$ 的数即为 $d$；若 $g$ 本身是素数，$d=g$。
 
 ## 实现要点
 
-（待补）
+- 用 `std::gcd` 求最大公约数；边长、个数都用 `long long`（$W,H\le10^9$，乘积可达 $10^{18}$）。
+- 找最小因子只需试除到 $\sqrt g$，$O(\sqrt g)$。
 
 ## 坑点
 
-（待补）
+- 边长至少为 $2$，$g=1$ 时不能取 $s=1$，必须输出 $0$（见样例 3）。
+- 是“所有正方形大小相等”，不是可以混用多种边长；不能贪心切最大正方形。
+- 答案上界 $W\cdot H/4$，要用 64 位整数，避免 int 溢出。
 
 ## 验证
 
-（待补）
+```bash
+g++ -O2 -std=c++17 -o sol sol.cpp
+./sol < samples/official1.in   # 50
+./sol < samples/official2.in   # 6
+./sol < samples/official3.in   # 0
+```
+
+官方样例 **3/3** 通过；另用 100 组随机 $(W,H)$ 与暴力枚举边长对拍，结果一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `.out`（10 20 → 50）
+- `samples/official2.in` / `.out`（6 9 → 6）
+- `samples/official3.in` / `.out`（8 13 → 0）

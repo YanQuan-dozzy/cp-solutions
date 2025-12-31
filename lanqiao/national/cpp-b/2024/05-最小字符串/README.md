@@ -2,7 +2,6 @@
 
 > 2024 国赛 C/C++ B 组 · 编程 · ★★ · 洛谷 [P10910](https://www.luogu.com.cn/problem/P10910)
 > 组别：C/C++ B 组
-> 状态：⏳ 待补题解
 
 ## 题面
 
@@ -52,22 +51,41 @@ beilanqiao
 
 对于 $20\\%$ 的评测用例，$M = 1$。对于 $100\\%$ 的评测用例，$1 \leq N, M \leq 10^5$。
 
+## 题意
+
+把给定 M 个小写字母任意插入原串 S，使所得字符串字典序最小。
+
 ## 思路
 
-（待补）
+待插入字母先排序，再与 S 做双路归并：每次取当前更小的一方；相等时优先取 S 当前字符。在固定序列 S 与可任意摆放的多重集合 T 之间，该归并贪心给出字典序最优解。
 
 ## 实现要点
 
-（待补）
+- 先 `sort(t.begin(), t.end())`；
+- 双指针 p、q，剩余字符直接接上；答案长度 N+M。
 
 ## 坑点
 
-（待补）
+- 不能把 T 整体插到 S 的某一固定位置；
+- 相等字符取哪边需保持一致策略，样例 1 可检验；
+- N,M 可达 1e5，整体复杂度 O(N+M)。
 
 ## 验证
 
-（待补）
+编译命令：
+
+```bash
+g++ -O2 -std=c++17 -o sol sol.cpp
+./sol < samples/official1.in
+# aabbbcc
+./sol < samples/official2.in
+# beilanqiao
+```
+
+官方样例 2/2 通过，输出分别为 `aabbbcc`、`beilanqiao`，与对应 `.out` 一致。另用 3000 组随机小串与全排列插入暴力对拍，结果一致。
 
 ## 文件
 
-- `sol.cpp` —— 占位骨架，待实现
+- `sol.cpp`
+- `samples/official1.in` / `official1.out`
+- `samples/official2.in` / `official2.out`
