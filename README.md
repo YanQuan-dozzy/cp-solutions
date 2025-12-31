@@ -13,6 +13,14 @@ C/Rust 对照实现的编译方式见对应题目录的 README。
 
 | 题目 | 考点 | 一句话思路 | 目录 |
 | --- | --- | --- | --- |
+| L3-010 是否完全二叉搜索树 | 二叉搜索树 / 完全二叉树 | 堆式编号，最大下标等于 N | [`pta/L3-010-complete-bst`](pta/L3-010-complete-bst) |
+| L3-011 直捣黄龙 | 最短路 / Dijkstra | 距离、城镇数、歼敌数三关键字 + 路径计数 | [`pta/L3-011-battle-through`](pta/L3-011-battle-through) |
+| L3-012 水果忍者 | 计算几何 | 枚举下端点，维护斜率区间，分数精确比较 | [`pta/L3-012-fruit-ninja`](pta/L3-012-fruit-ninja) |
+| L3-013 非常弹的球 | 物理 / 等比数列 | 45° 最远，总距离为等比级数 | [`pta/L3-013-bouncy-ball`](pta/L3-013-bouncy-ball) |
+| L3-014 周游世界 | 最短路 / 状态图 | 线路出现位置建图，乘车 `(1,0)`、换乘 `(0,1)` | [`pta/L3-014-around-the-world`](pta/L3-014-around-the-world) |
+| L3-016 二叉搜索树的结构 | BST / 字符串解析 | 值映射结点，按父子关系判断六类陈述 | [`pta/L3-016-bst-structure`](pta/L3-016-bst-structure) |
+| L3-018 森森美图 | Dijkstra / 计算几何 | 叉积分半平面，两侧各跑一次最短路 | [`pta/L3-018-sensensen-photo`](pta/L3-018-sensensen-photo) |
+| L3-019 代码排版 | 递归下降 / 字符串 | 解析控制结构，普通语句读到分号换行 | [`pta/L3-019-code-formatting`](pta/L3-019-code-formatting) |
 | L3-021 神坛 | 计算几何 | 枚举极点 + 极角排序；另有严格正确的旋转扫描版 | [`pta/L3-021-min-area-triangle`](pta/L3-021-min-area-triangle) |
 | L3-022 地铁一日游 | 最短路 / 闭包 | Floyd + 每个点的可下车集合 + bitset 传递闭包 | [`pta/L3-022-metro-tour`](pta/L3-022-metro-tour) |
 | L3-024 Oriol和David | 启发式搜索 / 双人路径规划 | 随机重启 + 2-opt\\* 后缀交换 + ILS，最小化双人 makespan | [`pta/L3-024-oriol-david`](pta/L3-024-oriol-david) |
@@ -50,10 +58,36 @@ C/Rust 对照实现的编译方式见对应题目录的 README。
 | L3-017 森森快递 | 贪心 / 线段树 | 右端点排序，区间取 min 后区间减 | [`pta/L3-017-sensen-express`](pta/L3-017-sensen-express) |
 | L3-020 至多删三个字符 | DP / 去重 | f[i][j] 删 j 个的本质不同串，按上次出现去重 | [`pta/L3-020-delete-three`](pta/L3-020-delete-three) |
 
+### PTA L2
+
+| 题目 | 考点 | 一句话思路 | 目录 |
+| --- | --- | --- | --- |
+| L2-007 家庭房产 | 并查集 | 合并亲属，按根汇总人口、房产和面积 | [`pta/L2-007-family-property`](pta/L2-007-family-property) |
+| L2-010 排座位 | 并查集 | 朋友传递用并查集，敌对关系单独存 | [`pta/L2-010-seating-arrangement`](pta/L2-010-seating-arrangement) |
+| L2-012 关于堆的判断 | 小顶堆 | 插入建堆，利用完全二叉树下标关系判断 | [`pta/L2-012-heap-judgment`](pta/L2-012-heap-judgment) |
+| L2-014 列车调度 | 贪心 / 集合 | 放到尾部大于 x 且最小的铁轨，等价 LIS 长度 | [`pta/L2-014-train-dispatch`](pta/L2-014-train-dispatch) |
+| L2-015 互评成绩 | 排序 / 模拟 | 去最高最低取平均，取前 M 再升序输出 | [`pta/L2-015-peer-evaluation`](pta/L2-015-peer-evaluation) |
+| L2-019 悄悄关注 | 哈希 / 排序 | 点赞数交叉相乘与平均值比较，排除关注列表 | [`pta/L2-019-secret-follow`](pta/L2-019-secret-follow) |
+| L2-020 功夫传人 | 树 / BFS | 逐代乘折扣，叶子再乘得道倍数 | [`pta/L2-020-kung-fu-successor`](pta/L2-020-kung-fu-successor) |
+| L2-022 重排链表 | 链表 / 数组模拟 | 按 next 收集结点，首尾交替重连 | [`pta/L2-022-rearrange-linked-list`](pta/L2-022-rearrange-linked-list) |
+| L2-024 部落 | 并查集 | 圈内合并，统计出现人数和根数量 | [`pta/L2-024-tribe`](pta/L2-024-tribe) |
+| L2-026 小字辈 | 树 / BFS | 从老祖宗 BFS，取最大层并升序输出 | [`pta/L2-026-junior`](pta/L2-026-junior) |
+| L2-031 深入虎穴 | 树 / BFS | 入度为 0 的是入口，BFS 找最远门 | [`pta/L2-031-deep-tiger-den`](pta/L2-031-deep-tiger-den) |
+| L2-033 简单计算器 | 栈 / 模拟 | 双栈按 `n2 op n1` 计算，注意除零 | [`pta/L2-033-stack-calculator`](pta/L2-033-stack-calculator) |
+| L2-037 包装机 | 模拟 / 栈 | 轨道指针 + 筐栈，满筐先强制出栈 | [`pta/L2-037-packaging-machine`](pta/L2-037-packaging-machine) |
+| L2-039 清点代码库 | 哈希 / 排序 | 序列分组计数，次数降序、序列升序 | [`pta/L2-039-duplicate-modules`](pta/L2-039-duplicate-modules) |
+| L2-040 哲哲打游戏 | 模拟 | 邻接表 + 100 个存档位直接模拟 | [`pta/L2-040-zhezhe-game`](pta/L2-040-zhezhe-game) |
+| L2-041 插松枝 | 模拟 / 栈 | 盒子栈 + 推送器指针，按三条件换枝 | [`pta/L2-041-pine-branches`](pta/L2-041-pine-branches) |
+| L2-047 锦标赛 | 完全二叉树 / 构造 | 败者最大值约束，自顶向下分配胜者 | [`pta/L2-047-tournament`](pta/L2-047-tournament) |
+| L2-052 吉利矩阵 | DFS / 回溯 | 枚举前 N-1 行，最后一行由列和唯一确定 | [`pta/L2-052-lucky-matrix`](pta/L2-052-lucky-matrix) |
+| L2-054 三点共线 | 枚举 / 哈希 | 三层各取一点，`a+c=2b`，枚举最小的两层 | [`pta/L2-054-three-collinear`](pta/L2-054-three-collinear) |
+| 折纸打孔（三次折叠） | 几何变换 | 反向展开三次折叠，收集原坐标去重 | [`pta/paper-folding-punch`](pta/paper-folding-punch) |
+
 ### PAT / 其他
 
 | 题目 | 考点 | 一句话思路 | 目录 |
 | --- | --- | --- | --- |
+| PAT Top 1001 Battle Over Cities - Hard Version | 最小生成树 | 枚举被攻占城市，Kruskal 求剩余图最小修复代价 | [`pat/1001-battle-over-cities-hard`](pat/1001-battle-over-cities-hard) |
 | 红黑树计数 | 树形 DP | 按黑高分层，左右子树卷积 | [`pat/red-black-tree-count`](pat/red-black-tree-count) |
 | 航线往返查询 | 强连通分量 | A↔B 可行 ⇔ 同一 SCC，迭代 Tarjan | [`misc/airline-roundtrip`](misc/airline-roundtrip) |
 | 图像分割 | MST / 并查集 | Kruskal + `w ≤ min(H(Cu), H(Cv))` 判据 | [`misc/image-segmentation`](misc/image-segmentation) |
