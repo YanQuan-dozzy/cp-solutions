@@ -1,0 +1,16 @@
+# 编译产物
+*.exe
+*.o
+*.obj
+build/
+bin/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时输出（samples 下的 .out 是答案，不能忽略）
+*.tmp
+*.log
