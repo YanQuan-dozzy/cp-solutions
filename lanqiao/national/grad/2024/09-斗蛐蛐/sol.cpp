@@ -1,28 +1,38 @@
 // 蓝桥杯 2024 国赛 研究生组 · I · 斗蛐蛐
-// 状态：(存活集合 mask, 当前行动者 i)。行动者等概率选顺/逆时针攻击该方向第一只存活蛐蛐；
-// 攻击成功（概率 a_i）则目标被打倒，失败（1-a_i）不改变站位；无论成败，行动权都交给
-// 顺时针方向的下一只存活蛐蛐（题面样例所谓“交换”只是两人回合互换，并非物理换位）。
-// 对固定存活集合，失败分支只转移到顺时针后继，形成环上递推 x_i = c_i + b_i·x_succ(i)，
-// 成功分支进入更小存活集合（已先算好）。按环轮换展开求解，避免逐边除零。
-// 复杂度 O(2^n · n^2)，n ≤ 15。
+// 题意：n 只蛐蛐编号顺时针围成一圈，从 1 号（下标 0）开始：
+//   当前行动者各以 1/2 概率选顺/逆时针，攻击该方向第一只存活者；
+//   攻击成功（概率 a_i）则目标被打倒，失败（1-a_i）站位不变；
+//   无论成败，行动权交给顺时针下一只存活者。求最后剩下 i 号的概率（模素数 m）。
+//
+// 状态：f[mask][u][v] = 当前行动者 u 时，最终幸存者为 v 的概率。按存活数从小到大 DP。
+// 对行动者 u（顺时针邻居 cw、逆时针邻居 ccw）：
+//   成功打倒 cw：概率 a_u/2，进入 mask\{cw}，下一行动者为新环上 u 的顺时针后继；
+//   成功打倒 ccw：概率 a_u/2，进入 mask\{ccw}，同理；
+//   失败：概率 1-a_u，环不变，行动权交给 u 的顺时针后继 succ(u)。
+//   即对每个幸存者 v：x_u(v) = c_u(v) + b_u·x_succ(u)(v)，
+//   b_u = 1-a_u，c_u(v) = a_u/2·(f[mask\{cw}][next][v] + f[mask\{ccw}][next][v])。
+// 固定 mask 上等式在存活者环上形成环式递推，轮换展开：
+//   B = ∏ b_u，x_u(v) = (c_u(v) + b_u·c_succ(v) + … 绕环一周) / (1-B)。
+// 环上系数（b_u、乘积、逆元）与 v 无关，只算一遍；基态：仅剩 v 时 f[{v}][v][v]=1。
+// 答案：P(v) = f[full][0][v]（初始行动者为 1 号）。
+//
+// 复杂度：时间 O(2^n·n^3)，空间 O(2^n·n^2)；n ≤ 15。模素数用费马小定理求逆元。
 #include <bits/stdc++.h>
 using namespace std;
 
-long long MOD;
+using ll = long long;
 
-long long modpow(long long a, long long e) {
-    long long r = 1;
-    while (e) { if (e & 1) r = r * a % MOD; a = a * a % MOD; e >>= 1; }
-    return r;
-}
+ll MOD;
 
-// 在 mask 中，u 的顺时针下一只存活蛐蛐
-int nextClockwise(int mask, int u, int n) {
-    for (int step = 1; step <= n; ++step) {
-        int v = (u + step) % n;
-        if (mask >> v & 1) return v;
+ll modpow(ll a, ll e) {
+    ll r = 1;
+    a %= MOD;
+    while (e) {
+        if (e & 1) r = r * a % MOD;
+        a = a * a % MOD;
+        e >>= 1;
     }
-    return u;
+    return r;
 }
 
 int main() {
@@ -31,64 +41,96 @@ int main() {
 
     int n;
     cin >> n >> MOD;
-    vector<long long> a(n);
+    vector<ll> a(n);
     for (auto &x : a) cin >> x;
 
-    long long inv2 = (MOD + 1) / 2;
-    int full = (1 << n) - 1;
-    vector<vector<long long>> f(1 << n, vector<long long>(n, 0));
+    const int full = (1 << n) - 1;
+    const int NN = n * n;
+    const ll inv2 = (MOD + 1) / 2;
 
-    vector<vector<int>> byCnt(n + 1);
+    // 预处理每个 mask 的存活者编号（按编号循环序）
+    vector<vector<int>> alive(full + 1);
+    for (int mask = 0; mask <= full; ++mask)
+        for (int i = 0; i < n; ++i)
+            if (mask >> i & 1) alive[mask].push_back(i);
+
+    auto succ = [&](int mask, int u) -> int {
+        const vector<int> &al = alive[mask];
+        int k = (int)al.size();
+        if (k == 1) return u;
+        int idx = 0;
+        while (al[idx] != u) ++idx;
+        return al[(idx + 1) % k];
+    };
+
+    vector<int> byCnt[n + 1];
     for (int mask = 0; mask <= full; ++mask)
         byCnt[__builtin_popcount(mask)].push_back(mask);
 
+    // f[mask][u][v]，扁平存储：index = mask*NN + u*n + v
+    vector<ll> f((size_t)(full + 1) * NN, 0);
+
     for (int k = 1; k <= n; ++k) {
         for (int mask : byCnt[k]) {
-            vector<int> alive;
-            for (int i = 0; i < n; ++i) if (mask >> i & 1) alive.push_back(i);
+            const vector<int> &al = alive[mask];
+            ll *fmask = &f[(size_t)mask * NN];
+
             if (k == 1) {
-                f[mask][alive[0]] = (alive[0] == 0) ? 1 : 0;
+                int v = al[0];
+                for (int w = 0; w < n; ++w)
+                    fmask[v * n + w] = (w == v ? 1 : 0);
                 continue;
             }
 
-            vector<long long> c(n, 0), b(n, 0);
+            // 每个行动者的两个攻击目标与击倒后的下一行动者
+            vector<int> u(k), mc(k), nxtCw(k), mcc(k), nxtCcw(k);
+            vector<ll> b(k);
             for (int ii = 0; ii < k; ++ii) {
-                int u = alive[ii];
-                int cw = alive[(ii + 1) % k];
-                int ccw = alive[(ii - 1 + k) % k];
-
-                int mc = mask ^ (1 << cw);                 // 顺时针攻击成功
-                int acw = nextClockwise(mc, u, n);
-                long long Kcw = f[mc][acw];
-
-                int mcc = mask ^ (1 << ccw);               // 逆时针攻击成功
-                int accw = nextClockwise(mcc, u, n);
-                long long Kccw = f[mcc][accw];
-
-                long long ai = a[u] % MOD;
-                c[u] = ai * ((Kcw + Kccw) % MOD) % MOD * inv2 % MOD;
-                b[u] = (1 - ai + MOD) % MOD;
+                u[ii] = al[ii];
+                int cw = al[(ii + 1) % k];
+                int ccw = al[(ii - 1 + k) % k];
+                mc[ii] = mask ^ (1 << cw);
+                nxtCw[ii] = succ(mc[ii], u[ii]);
+                mcc[ii] = mask ^ (1 << ccw);
+                nxtCcw[ii] = succ(mcc[ii], u[ii]);
+                b[ii] = (1 - a[u[ii]] % MOD + MOD) % MOD;
             }
 
-            // 环上递推 x_i = c_i + b_i·x_succ(i)，轮换展开
-            long long B = 1;
-            for (int ii = 0; ii < k; ++ii) B = B * b[alive[ii]] % MOD;
-            long long den = (1 - B + MOD) % MOD;
-            long long invden = modpow(den, MOD - 2);
+            ll B = 1;
+            for (int ii = 0; ii < k; ++ii) B = B * b[ii] % MOD;
+            ll den = (1 - B + MOD) % MOD;
+            ll invden = den ? modpow(den, MOD - 2) : 0;
 
+            // c[ii][v]：成功分支对幸存者 v 的贡献
+            vector<ll> c((size_t)k * n, 0);
+            for (int ii = 0; ii < k; ++ii) {
+                ll ai = a[u[ii]] % MOD;
+                const ll *fcw = &f[(size_t)mc[ii] * NN + nxtCw[ii] * n];
+                const ll *fccw = &f[(size_t)mcc[ii] * NN + nxtCcw[ii] * n];
+                ll coef = ai * inv2 % MOD;
+                for (int v = 0; v < n; ++v)
+                    c[ii * n + v] = coef * ((fcw[v] + fccw[v]) % MOD) % MOD;
+            }
+
+            // 环式递推轮换展开：每个起点 t 绕环累加
             for (int t = 0; t < k; ++t) {
-                long long num = 0, prod = 1;
+                vector<ll> num(n, 0);
+                ll prod = 1;
                 for (int step = 0; step < k; ++step) {
-                    int u = alive[(t + step) % k];
-                    num = (num + prod * c[u]) % MOD;
-                    prod = prod * b[u] % MOD;
+                    int ii = (t + step) % k;
+                    for (int v = 0; v < n; ++v)
+                        num[v] = (num[v] + prod * c[ii * n + v]) % MOD;
+                    prod = prod * b[ii] % MOD;
                 }
-                f[mask][alive[t]] = num * invden % MOD;
+                ll *out = &fmask[u[t] * n];
+                for (int v = 0; v < n; ++v)
+                    out[v] = num[v] * invden % MOD;
             }
         }
     }
 
-    for (int i = 0; i < n; ++i)
-        cout << f[full][i] << (i + 1 == n ? "\n" : " ");
+    const ll *ffull = &f[(size_t)full * NN];
+    for (int v = 0; v < n; ++v)
+        cout << ffull[v] << (v + 1 == n ? "\n" : " ");
     return 0;
 }

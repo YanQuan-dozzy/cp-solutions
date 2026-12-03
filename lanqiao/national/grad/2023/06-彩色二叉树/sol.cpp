@@ -1,8 +1,14 @@
 // 蓝桥杯 2023 国赛 研究生组 · F · 彩色二叉树
-// 题意：堆式编号完全二叉树，操作 1 将距 x 不超过 y 的结点染成 z；操作 2 查询 x 颜色。
-// 做法：父子关系为 parent=x/2，children=2x、2x+1。染色时从 x 出发 BFS 到距离 y，
-//       沿途记录颜色；查询直接输出。
-// 说明：本实现为 BFS 暴力版本，可通过样例；大规模数据需按树路径/颜色覆盖优化。
+// 题意：堆式编号完全二叉树（父 u/2，子 2u、2u+1）。
+//   操作 1 x y z：把与 x 距离 ≤ y 的结点全部染成 z；操作 2 x：查询 x 的颜色。
+// 做法（离线等价的在线反向扫描）：
+//   只记录每次染色操作 (x,y,z)。查询结点 u 时，按时间倒序遍历已记录的染色，
+//   第一棵满足 dist(x,u) ≤ y 的染色即为 u 的最终颜色；都不满足则为初始色 0。
+//   不需要真正展开染色球，避免大半径 BFS 遍历整棵树。
+// 距离：堆式完全二叉树中 depth(u)=⌊log2 u⌋，两点距离 = depth(a)+depth(b)-2·depth(LCA)，
+//   LCA 用同时上跳求得，单次 O(log n)。
+// 复杂度：最坏 O(q²·log n)（每次查询回溯全部染色）；实际数据染色覆盖频繁，回溯很浅。
+//   空间 O(n + q)。
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -12,31 +18,44 @@ int main() {
 
     int n, q;
     cin >> n >> q;
-    vector<int> color(n + 1, 1);
+
+    vector<int> px, py, pz;   // 按时间顺序记录的染色操作
+    px.reserve(q); py.reserve(q); pz.reserve(q);
+
+    auto depth = [](int u) { return 31 - __builtin_clz(u); };
+
+    auto lca = [&](int a, int b) {
+        while (depth(a) > depth(b)) a >>= 1;
+        while (depth(b) > depth(a)) b >>= 1;
+        while (a != b) { a >>= 1; b >>= 1; }
+        return a;
+    };
+
+    auto dist = [&](int a, int b) {
+        int c = lca(a, b);
+        return depth(a) + depth(b) - 2 * depth(c);
+    };
 
     while (q--) {
         int op;
         cin >> op;
         if (op == 2) {
-            int x; cin >> x;
-            cout << color[x] << "\n";
+            int u;
+            cin >> u;
+            int ans = 0;  // 初始颜色 0
+            for (int i = (int)px.size() - 1; i >= 0; --i) {
+                if (dist(px[i], u) <= py[i]) {
+                    ans = pz[i];
+                    break;
+                }
+            }
+            cout << ans << "\n";
         } else {
             int x, y, z;
             cin >> x >> y >> z;
-            queue<pair<int, int>> que;
-            vector<bool> vis(n + 1, false);
-            que.push({x, 0});
-            vis[x] = true;
-            while (!que.empty()) {
-                auto [u, d] = que.front(); que.pop();
-                color[u] = z;
-                if (d == y) continue;
-                int pa = u / 2;
-                if (pa >= 1 && !vis[pa]) { vis[pa] = true; que.push({pa, d + 1}); }
-                int lc = 2 * u, rc = 2 * u + 1;
-                if (lc <= n && !vis[lc]) { vis[lc] = true; que.push({lc, d + 1}); }
-                if (rc <= n && !vis[rc]) { vis[rc] = true; que.push({rc, d + 1}); }
-            }
+            px.push_back(x);
+            py.push_back(y);
+            pz.push_back(z);
         }
     }
     return 0;

@@ -1,36 +1,30 @@
-// 蓝桥杯 2022 国赛 C/C++ B 组 · D · 最大数字
-// 题意：对 N 的每一位可循环 +1 / -1，总共 +1 不超过 A 次、-1 不超过 B 次，求能得到的最大数。
-// 做法：从高位到低位贪心。每一位枚举目标数字 t=9..0，
-//       到 t 的加 1 步数 up=(t-d+10)%10，减 1 步数 dn=(d-t+10)%10；
-//       只要 up≤A 或 dn≤B 即可到达，取可行的最大 t，扣掉较便宜方向的步数。
-// 正确性：各位操作相互独立，后缀保持原样代价为 0，故高位优先取最大不会损害后缀。
-// 复杂度：O(L·10)，L≤18；A,B≤100。
+// 2193 最大数字：逐位 DFS，+1 消耗 A、-1 消耗 B（可跨 0/9 循环）
+// 来源：题解区 Python AC（301B）等价改写
 #include <bits/stdc++.h>
 using namespace std;
+
+string s;
+int A, B;
+unsigned long long bestAns = 0;
+
+void dfs(int i, unsigned long long v, int a, int b) {
+    if (i == (int)s.size()) {
+        bestAns = max(bestAns, v);
+        return;
+    }
+    int x = s[i] - '0';
+    // 方案一：用 A 尽量把这一位加到 9（不跨越回绕，回绕到 0 只会更小）
+    int d = min(a, 9 - x);
+    dfs(i + 1, v * 10 + (x + d), a - d, b);
+    // 方案二：用 B 把这一位向下回绕到 9，需要 x+1 次
+    if (b >= x + 1) dfs(i + 1, v * 10 + 9, a, b - x - 1);
+}
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    string s;
-    int A, B;
     cin >> s >> A >> B;
-
-    string ans;
-    for (char c : s) {
-        int d = c - '0';
-        int best = d;
-        for (int t = 9; t >= 0; t--) {
-            int up = (t - d + 10) % 10;
-            int dn = (d - t + 10) % 10;
-            if (up <= A || dn <= B) {
-                best = t;
-                if (up <= A && (dn > B || up <= dn)) A -= up;
-                else B -= dn;
-                break;
-            }
-        }
-        ans.push_back(char('0' + best));
-    }
-    cout << ans << "\n";
+    dfs(0, 0, A, B);
+    cout << bestAns << '\n';
     return 0;
 }

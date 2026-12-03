@@ -1,7 +1,13 @@
-// 蓝桥杯 2024 国赛 研究生组 · M · 特别的数组
-// 一次移除一段连续子数组后，剩余 = 前缀 + 后缀，要求两部分内部及相互之间均无重复元素。
-// 双指针：枚举前缀长度 i，维护合法后缀起点 j；前缀出现重复即停止。
-// 前缀新加入的值若在后缀中出现，则把后缀起点移到该出现位置之后。复杂度 O(n) 期望。
+// 蓝桥杯 2024 国赛 C/C++ C 组 · G · 特别的数组（题号 20149）
+// 题意：选择一段连续子数组移除，剩余 = 前缀 a[0..i-1] + 后缀 a[s..n-1]，
+//       要求两部分内部互不相同、且相互之间也没有重复值；求剩余元素最大长度。
+// 算法（双指针 + 末次出现位置）：
+//   1. lp：最长内部去重前缀的长度；rp0：最长内部去重后缀的起点（0 下标）。
+//      任何合法前缀长度 i ≤ lp，任何合法后缀起点 s ≥ rp0。
+//   2. 枚举前缀长度 i（0..lp），维护已出现于前缀的值集合；
+//      lastBad 记录后缀区域中与前缀冲突的最靠右位置，后缀起点必须在它之后。
+//      随前缀变长，冲突位置只会右移，因此整体 O(n)。
+// 复杂度：时间 O(n)，空间 O(max a_i)。
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -14,43 +20,44 @@ int main() {
     vector<int> a(n);
     for (int &x : a) cin >> x;
 
-    // 最长的“内部无重复”后缀起点 sufStart
-    unordered_set<int> right;
-    int sufStart = n;
+    // 最长去重前缀长度 lp
+    vector<char> seen(100001, 0);
+    int lp = 0;
+    for (int i = 0; i < n; ++i) {
+        if (seen[a[i]]) break;
+        seen[a[i]] = 1;
+        lp = i + 1;
+    }
+
+    // 最长去重后缀起点 rp0（0 下标）
+    seen.assign(100001, 0);
+    int rp0 = n;
     for (int i = n - 1; i >= 0; --i) {
-        if (right.count(a[i])) break;
-        right.insert(a[i]);
-        sufStart = i;
+        if (seen[a[i]]) break;
+        seen[a[i]] = 1;
+        rp0 = i;
     }
 
-    unordered_set<int> preSet;
-    unordered_map<int, int> sufPos;  // 后缀中各值所在下标
-    int j = sufStart;
-    for (int k = j; k < n; ++k) sufPos[a[k]] = k;
+    // 每个值在原数组中最后一次出现的位置（0 下标）
+    vector<int> last(100001, -1);
+    for (int i = 0; i < n; ++i) last[a[i]] = i;
 
+    vector<char> inPre(100001, 0);
+    int lastBad = rp0 - 1;   // 后缀区域中与前缀冲突的最靠右位置
     int ans = 0;
-    for (int i = 0; i <= n; ++i) {
-        if (i > 0) {
-            if (preSet.count(a[i - 1])) break;  // 前缀不再无重复
-            preSet.insert(a[i - 1]);
 
-            // 新前缀值若与后缀冲突，后缀起点后移到该位置之后
-            auto it = sufPos.find(a[i - 1]);
-            if (it != sufPos.end()) {
-                int target = it->second;
-                while (j <= target) {
-                    sufPos.erase(a[j]);
-                    ++j;
-                }
-            }
+    for (int i = 0; i <= lp; ++i) {
+        if (i > 0) {
+            int v = a[i - 1];
+            inPre[v] = 1;
+            lastBad = max(lastBad, last[v]);
         }
-        while (j <= i) {  // 后缀不能与前缀区间重叠
-            sufPos.erase(a[j]);
-            ++j;
-        }
-        ans = max(ans, i + (n - j));
+        // 后缀起点必须越过所有冲突位置；前缀与后缀不得重叠（s < i 时补到 i）
+        int s = max(rp0, lastBad + 1);
+        if (s < i) s = i;
+        ans = max(ans, i + n - s);
     }
 
-    cout << ans << "\n";
+    cout << ans << '\n';
     return 0;
 }

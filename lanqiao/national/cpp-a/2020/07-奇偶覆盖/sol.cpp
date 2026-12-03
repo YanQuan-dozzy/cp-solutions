@@ -1,7 +1,8 @@
-// 蓝桥杯 2020 国赛 C/C++ A 组 · G · 奇偶覆盖
-// 做法：扫描线按 x 排序矩形左右边界；线段树维护每个 y 区间被覆盖 0/1/>=2 次的长度，
-//       横向条带面积 = 条带宽 × 对应长度，分别累计奇数层与偶数(>=2)层面积
-// 复杂度：O(n log n)
+// 蓝桥杯 2020 国赛 C/C++ A 组 · G · 奇偶覆盖（题号 1040，洛谷 P8734）
+// 做法：扫描线按 x 排序矩形左右边界；线段树在 y 方向维护两类长度——
+//       s1：被奇数个矩形覆盖的长度；s2：被偶数（>=2）个矩形覆盖的长度。
+//       横向条带面积 = 条带宽度 × 对应长度，分别累计奇数层与偶数层面积。
+// 复杂度：事件 2n 个，每次区间修改 O(log n)，总时间 O(n log n)，空间 O(n)。
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
@@ -13,52 +14,56 @@ struct Ev { ll x; int l, r, d; };
 vector<Ev> ev;
 
 struct Node {
-    int cov;
-    ll r0, r1, r2;   // 不含本节点 cov 时，子孙覆盖层数 0/1/>=2 的长度
-    ll c0, c1, c2;   // 叠加本节点 cov 后的实际分类长度
+    int l, r;      // 离散化下标区间（半开 [l, r)）
+    int cnt;       // 本节点整段被叠加的覆盖层数（懒标记）
+    ll s1, s2;     // 奇数层长度、偶数(>=2)层长度
 };
 vector<Node> tr;
 
-static inline void classify(ll len, int act, ll& o0, ll& o1, ll& o2) {
-    if (act == 0) o0 += len;
-    else if (act == 1) o1 += len;
-    else o2 += len;
-}
-
-void recalc(int p) {
-    int c = tr[p].cov;
-    ll o0 = 0, o1 = 0, o2 = 0;
-    classify(tr[p].r0, c, o0, o1, o2);
-    classify(tr[p].r1, c + 1, o0, o1, o2);
-    classify(tr[p].r2, c + 2, o0, o1, o2);
-    tr[p].c0 = o0; tr[p].c1 = o1; tr[p].c2 = o2;
-}
-
-void pushup(int p) {
-    tr[p].r0 = tr[p << 1].c0 + tr[p << 1 | 1].c0;
-    tr[p].r1 = tr[p << 1].c1 + tr[p << 1 | 1].c1;
-    tr[p].r2 = tr[p << 1].c2 + tr[p << 1 | 1].c2;
-    recalc(p);
+// 由子节点信息 + 本节点 cnt 重算 s1/s2
+void pull(int p) {
+    int l = tr[p].l, r = tr[p].r;
+    ll len = ys[r] - ys[l];
+    ll c1 = 0, c2 = 0;
+    if (l + 1 < r) {  // 非叶子，取左右子节点的实际分类长度
+        c1 = tr[p << 1].s1 + tr[p << 1 | 1].s1;
+        c2 = tr[p << 1].s2 + tr[p << 1 | 1].s2;
+    }
+    if (tr[p].cnt == 0) {
+        // 本节点无叠加：分类与子节点一致
+        tr[p].s1 = c1;
+        tr[p].s2 = c2;
+    } else if (tr[p].cnt & 1) {
+        // 叠加奇数次：子节点奇数层变偶数层，子节点偶数层与未覆盖层变奇数层
+        tr[p].s2 = c1;
+        tr[p].s1 = len - tr[p].s2;
+    } else {
+        // 叠加偶数次（>=2）：奇偶性不变，未覆盖层并入偶数层
+        tr[p].s1 = c1;
+        tr[p].s2 = len - tr[p].s1;
+    }
 }
 
 void build(int p, int l, int r) {
-    tr[p].cov = 0;
-    if (l + 1 == r) {
-        tr[p].r0 = ys[r] - ys[l]; tr[p].r1 = tr[p].r2 = 0;
-        recalc(p); return;
-    }
-    int mid = (l + r) / 2;
+    tr[p].l = l; tr[p].r = r;
+    tr[p].cnt = 0; tr[p].s1 = tr[p].s2 = 0;
+    if (l + 1 == r) return;
+    int mid = (l + r) >> 1;
     build(p << 1, l, mid);
     build(p << 1 | 1, mid, r);
-    pushup(p);
 }
 
-void update(int p, int l, int r, int ql, int qr, int d) {
-    if (ql <= l && r <= qr) { tr[p].cov += d; recalc(p); return; }
-    int mid = (l + r) / 2;
-    if (ql < mid) update(p << 1, l, mid, ql, qr, d);
-    if (qr > mid) update(p << 1 | 1, mid, r, ql, qr, d);
-    pushup(p);
+void update(int p, int ql, int qr, int d) {
+    int l = tr[p].l, r = tr[p].r;
+    if (ql <= l && r <= qr) {
+        tr[p].cnt += d;
+        pull(p);
+        return;
+    }
+    int mid = (l + r) >> 1;
+    if (ql < mid) update(p << 1, ql, qr, d);
+    if (qr > mid) update(p << 1 | 1, ql, qr, d);
+    pull(p);
 }
 
 int main() {
@@ -75,20 +80,21 @@ int main() {
     for (auto& z : rc) {
         int l = lower_bound(ys.begin(), ys.end(), z[1]) - ys.begin();
         int r = lower_bound(ys.begin(), ys.end(), z[3]) - ys.begin();
-        ev.push_back({z[0], l, r, 1});
-        ev.push_back({z[2], l, r, -1});
+        ev.push_back({z[0], l, r, 1});   // 左边界 +1
+        ev.push_back({z[2], l, r, -1}); // 右边界 -1
     }
     sort(ev.begin(), ev.end(), [](const Ev& a, const Ev& b) { return a.x < b.x; });
-    tr.assign(4 * m + 5, {0, 0, 0, 0, 0, 0});
+
+    tr.assign(4 * m + 5, Node());
     build(1, 0, m);
 
     ll odd = 0, even = 0, prevx = ev[0].x;
     for (int i = 0; i < (int)ev.size(); ) {
         ll x = ev[i].x;
-        odd += (x - prevx) * tr[1].c1;
-        even += (x - prevx) * tr[1].c2;
+        odd  += (x - prevx) * tr[1].s1;  // 条带内奇数层面积
+        even += (x - prevx) * tr[1].s2;  // 条带内偶数(>=2)层面积
         while (i < (int)ev.size() && ev[i].x == x) {
-            update(1, 0, m, ev[i].l, ev[i].r, ev[i].d);
+            update(1, ev[i].l, ev[i].r, ev[i].d);
             ++i;
         }
         prevx = x;

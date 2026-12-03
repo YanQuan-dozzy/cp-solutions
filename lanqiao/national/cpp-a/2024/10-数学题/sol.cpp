@@ -1,96 +1,106 @@
-// 蓝桥杯 2024 国赛 C/C++ A 组 · J · 数学题
-// 题意：统计 1≤i≤n, 1≤j≤m 中 ij 为完全平方数的有序对数（答案不超 unsigned long long）。
-// 推导：把每个数写成 平方因子 × 平方自由核。ij 为平方 ⇔ i、j 的平方自由核相同。
-// 按平方自由核 k 计数：核为 k 的 i 有 ⌊√(n/k)⌋ 个，j 有 ⌊√(m/k)⌋ 个，故
-//   答案 = ∑_{k=1}^{min(n,m)} μ²(k)·⌊√(n/k)⌋·⌊√(m/k)⌋。
-// 整除分块把 k 分成若干 x=⌊√(n/k)⌋、y=⌊√(m/k)⌋ 都不变的区间；
-// 区间内平方自由数个数 = Sf(r)−Sf(l−1)。Sf(x)=∑_{d≤√x} μ(d)⌊x/d²⌋，
-// μ 前缀用杜教筛，小阈值内线性筛预处理。
+// 20146 数学题：Σ μ²(k)·⌊√(n/k)⌋·⌊√(m/k)⌋，整除分块 + 平方自由数计数 + 杜教筛
+// 来源：题解区 Java AC（3547B，莫比乌斯 + Mertens + 超曲线分治）等价改写为 C++，并对常数做位图/紧凑化处理
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll = long long;
-using ull = unsigned long long;
+typedef long long ll;
+typedef unsigned long long ull;
 
-const int B = 1000000;
-int mu[B + 1];
-int prefMu[B + 1];
-int prefSf[B + 1];
-bool comp[B + 1];
-vector<int> pr;
-unordered_map<ll, int> mpMu;
-unordered_map<ll, ll> mpSf;
+static const int S = 3000000;
 
-ll isqrt(ll x) {
-    ll r = (ll)sqrtl((long double)x);
-    while ((r + 1) * (r + 1) <= x) ++r;
-    while (r * r > x) --r;
+static int8_t mu[S + 1];
+static int16_t prefixMu[S + 1];
+static vector<bool> composite_(S + 1, false);
+static int primes_[S / 10 + 100];
+static int primeCount = 0;
+
+static unordered_map<ll, ll> mertensCache;
+static unordered_map<ll, ll> squareFreeCache;
+
+static void sieve() {
+    mu[1] = 1;
+    prefixMu[0] = 0;
+    for (int i = 2; i <= S; ++i) {
+        if (!composite_[i]) {
+            primes_[primeCount++] = i;
+            mu[i] = -1;
+        }
+        for (int j = 0; j < primeCount; ++j) {
+            ll v = 1LL * i * primes_[j];
+            if (v > S) break;
+            composite_[(int)v] = true;
+            if (i % primes_[j] == 0) {
+                mu[(int)v] = 0;
+                break;
+            }
+            mu[(int)v] = (int8_t)(-mu[i]);
+        }
+    }
+    for (int i = 1; i <= S; ++i) prefixMu[i] = (int16_t)(prefixMu[i - 1] + mu[i]);
+}
+
+static inline ll isqrt(ll x) {
+    if (x <= 0) return 0;
+    ll r = (ll)sqrt((double)x);
+    while (r > 0 && r > x / r) --r;              // r*r > x
+    while ((r + 1) <= x / (r + 1)) ++r;          // (r+1)^2 <= x
     return r;
 }
 
-void sieve() {
-    mu[1] = 1;
-    for (int i = 2; i <= B; ++i) {
-        if (!comp[i]) { pr.push_back(i); mu[i] = -1; }
-        for (int p : pr) {
-            ll k = 1LL * i * p;
-            if (k > B) break;
-            comp[k] = true;
-            if (i % p == 0) { mu[k] = 0; break; }
-            mu[k] = -mu[i];
-        }
-    }
-    for (int i = 1; i <= B; ++i) {
-        prefMu[i] = prefMu[i - 1] + mu[i];
-        prefSf[i] = prefSf[i - 1] + (mu[i] != 0);
-    }
+static inline ll icbrt(ll x) {
+    if (x <= 0) return 0;
+    ll r = (ll)cbrt((double)x);
+    while (r > 0 && r > x / r / r) --r;
+    while ((r + 1) <= x / (r + 1) / (r + 1)) ++r;
+    return r;
 }
 
-// 杜教筛：μ 的前缀和 S(x)=1−∑_{l=2}^x S(⌊x/l⌋)·(r−l+1)
-int djsMu(ll x) {
-    if (x <= B) return prefMu[x];
-    auto it = mpMu.find(x);
-    if (it != mpMu.end()) return it->second;
+// 杜教筛：M(x) = Σ_{i≤x} μ(i)
+static ll M(ll x) {
+    if (x <= S) return prefixMu[(int)x];
+    auto it = mertensCache.find(x);
+    if (it != mertensCache.end()) return it->second;
     ll ans = 1;
     for (ll l = 2, r; l <= x; l = r + 1) {
-        r = x / (x / l);
-        ans -= (r - l + 1) * djsMu(x / l);
+        ll q = x / l;
+        r = x / q;
+        ans -= (r - l + 1) * M(q);
     }
-    mpMu[x] = (int)ans;
-    return (int)ans;
+    mertensCache.emplace(x, ans);
+    return ans;
 }
 
-// 不超过 x 的平方自由数个数：∑_{d≤√x} μ(d)⌊x/d²⌋，按 v=⌊x/d²⌋ 分块
-ll squarefree(ll x) {
-    if (x <= B) return prefSf[x];
-    auto it = mpSf.find(x);
-    if (it != mpSf.end()) return it->second;
-    ll res = 0;
-    for (ll l = 1, r, v; l * l <= x; l = r + 1) {
-        v = x / (l * l);
-        r = isqrt(x / v);
-        res += v * (djsMu(r) - djsMu(l - 1));
+// Q(x)：不超过 x 的平方自由数个数（狄利克雷超曲线分治）
+static ll Q(ll x) {
+    if (x <= 0) return 0;
+    auto it = squareFreeCache.find(x);
+    if (it != squareFreeCache.end()) return it->second;
+    ll t = icbrt(x);
+    ll ans = -M(t) * t;
+    for (ll i = 1; i <= t; ++i) {
+        ans += (ll)mu[(int)i] * (x / (i * i));
+        ans += M(isqrt(x / i));
     }
-    mpSf[x] = res;
-    return res;
+    squareFreeCache.emplace(x, ans);
+    return ans;
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    ll n, m;
+    if (scanf("%lld %lld", &n, &m) != 2) return 0;
     sieve();
 
-    ll n, m;
-    cin >> n >> m;
-    ll lim = min(n, m);
+    ull limit = (ull)min(n, m);
     ull ans = 0;
-
-    for (ll l = 1, r, x, y; l <= lim; l = r + 1) {
-        x = isqrt(n / l);
-        y = isqrt(m / l);
-        r = min(n / (x * x), m / (y * y));
-        ans += (ull)(squarefree(r) - squarefree(l - 1)) * x * y;
+    for (ull l = 1, r; l <= limit; l = r + 1) {
+        ll a = isqrt(n / (ll)l);
+        ll b = isqrt(m / (ll)l);
+        ull r1 = (ull)(n / (a * a));
+        ull r2 = (ull)(m / (b * b));
+        r = min(limit, min(r1, r2));
+        ll cnt = Q((ll)r) - Q((ll)l - 1);
+        ans += (ull)cnt * (ull)a * (ull)b;     // 平台按 unsigned long long 自然溢出
     }
-    cout << ans << '\n';
+    printf("%llu\n", ans);
     return 0;
 }
