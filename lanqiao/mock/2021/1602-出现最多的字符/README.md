@@ -1,0 +1,58 @@
+# 出现最多的字符
+
+> 2021 省赛模拟赛（蓝桥云课）· 题号 [1602](https://www.lanqiao.cn/problems/1602/learning/)
+> 目录以题号命名，不代表卷面题序
+
+## 题面
+
+#### 题目描述
+
+**本题为填空题，只需要算出结果后，在代码中使用输出语句将所填结果输出即可。**
+
+下面的矩阵中包含 $ABCDEF$ 六种字符，请问出现最多的字符出现了几次？
+
+```text
+FFEEFEAAECFFBDBFBCDA
+DACDEEDCCFFAFADEFBBA
+FDCDDCDBFEFCEDDBFDBE
+EFCAAEECEECDCDECADDC
+DFAEACECFEADCBFECADF
+DFBAAADCFAFFCEADFDDA
+EAFAFFDEFECEDEEEDFBD
+BFDDFFBCFACECEDCAFAF
+EFAFCDBDCCBCCEADADAE
+BAFBACACBFCBABFDAFBE
+FCFDCFBCEDCEAFBCDBDD
+BDEFCAAAACCFFCBBAAEE
+CFEFCFDEEDCACDACECFF
+BAAAFACDBFFAEFFCCCDB
+FADDDBEBCBEEDDECFAFF
+CDEAFBCBBCBAEDFDBEBB
+BBABBFDECBCEFAABCBCF
+FBDBACCFFABEAEBEACBB
+DCBCCFADDCACFDEDECCC
+BFAFCBFECAACAFBCFBAF
+```
+
+## 思路
+
+把 20×20 的矩阵读进来统计 6 个字母，最多的出现 78 次。
+
+## 坑点
+
+矩阵是 20 行 20 列，直接整段拷贝进代码即可。
+
+## 验证
+
+```bash
+g++ -std=c++17 -O2 -o sol sol.cpp
+./sol   # 填空题，直接输出结果
+```
+
+## OJ 实测
+
+- 蓝桥云课 OJ：**AC 100 通过**
+
+## 文件
+
+- `sol.cpp`

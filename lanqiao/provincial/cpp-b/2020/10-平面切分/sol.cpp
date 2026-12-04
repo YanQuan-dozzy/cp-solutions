@@ -1,51 +1,35 @@
-// 蓝桥杯 2020 省赛 B 组（第二场）I · 平面切分
-//
-// 题意：N 条直线 y = A_i x + B_i，求把平面分成多少块。
-//
-// 做法：逐条加入直线。一条新直线被已有的 k 条直线切成若干段，若它与已有直线有 t 个不同的
-//   交点，就把新直线分成 t + 1 段，每段把一个已有区域一分为二，所以区域数增加 t + 1。
-//   初始区域数为 1（没有直线时整个平面算 1 块）。
-//
-// 三个必须处理的细节：
-//   1. 完全重合的直线要去重（A、B 都相同），它对区域没有贡献；
-//   2. 平行直线（A 相同、B 不同）没有交点，交集为空；
-//   3. 多条直线交于同一点时，这个交点只能算一次 —— 用 set 对交点去重。
-//
-// 交点坐标必须用分数精确表示，不能用 double：A、B 到 1e5 时交点数值差异会小于 double 精度，
-// 导致「同一交点」被误判成不同点。交点 x = (B_j - B_i) / (A_i - A_j)，约分后存 (分子, 分母)。
-//
-// 复杂度 O(N^2 log N)，N <= 1000。
 #include <bits/stdc++.h>
 using namespace std;
-
 using ll = long long;
-using Frac = pair<ll, ll>;          // 既约分数 num/den，den > 0
 
+// 平面切分：每加入一条直线，若它与已有直线有 k 个不同交点，就新增 k+1 个区域
+// 交点用分数 (p/q, r/q) 精确表示，避免浮点误差导致同一点被判成多个
 int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
     int n;
-    if (scanf("%d", &n) != 1) return 0;
+    cin >> n;
+    vector<pair<ll, ll>> lines(n);
+    for (auto &l : lines) cin >> l.first >> l.second;   // y = a*x + b
+    sort(lines.begin(), lines.end());
+    lines.erase(unique(lines.begin(), lines.end()), lines.end());   // 重合直线只算一条
 
-    vector<pair<ll, ll>> lines;
-    set<pair<ll, ll>> seen;
-    for (int i = 0; i < n; ++i) {
-        ll a, b;
-        scanf("%lld %lld", &a, &b);
-        if (seen.insert({a, b}).second) lines.push_back({a, b});
-    }
-
-    long long regions = 1;
+    long long parts = 1;   // 没有直线时整个平面算 1 个区域
     for (size_t i = 0; i < lines.size(); ++i) {
-        set<Frac> pts;
+        set<array<ll, 3>> pts;   // 归一化后的交点 (p, r, q)
         for (size_t j = 0; j < i; ++j) {
-            if (lines[i].first == lines[j].first) continue;      // 平行，无交点
-            ll num = lines[j].second - lines[i].second;
-            ll den = lines[i].first - lines[j].first;
-            if (den < 0) { num = -num; den = -den; }
-            ll g = __gcd(abs(num), den);
-            pts.insert({num / g, den / g});
+            ll q = lines[i].first - lines[j].first;   // a_i - a_j
+            if (q == 0) continue;                     // 平行，无交点
+            ll p = lines[j].second - lines[i].second; // b_j - b_i
+            ll r = lines[i].first * p + lines[i].second * q;   // y 的分子
+            if (q < 0) { p = -p; r = -r; q = -q; }    // 分母统一为正
+            ll g = __gcd(abs(p), abs(q));
+            g = __gcd(g, abs(r));
+            if (g == 0) g = 1;
+            pts.insert({p / g, r / g, q / g});
         }
-        regions += 1 + (long long)pts.size();
+        parts += (long long)pts.size() + 1;   // k 个不同交点 -> 新增 k+1 个区域
     }
-    printf("%lld\n", regions);
+    cout << parts << '\n';
     return 0;
 }
