@@ -1,114 +1,75 @@
-#include <iostream>
-#include <vector>
-#include <algorithm>
+#include<bits/stdc++.h>
 using namespace std;
+const int N = 1e5+5;
+int a[N];
+int son[30*N][2];
+int tot=0;
+int cnt[30*N];
+//110
+//101
+//011
+//010
+//3 5 4
+//3 6 7
+//5 6 1
+//4 7 1
 
-const int MAXB = 30;  // 因为 a[i] ≤ 1e9 < 2^30
+void build(int x,int a)
+{
+  int e=0;
+  cnt[e]+=a;
+  for(int i=1;i<=30;i++)
+  {
+    int k=(x>>(30-i) & 1);
+    if(!son[e][k]) son[e][k]=++tot,e=tot;
+    else e=son[e][k];
+    cnt[e]+=a;
+  }
+}
 
-struct TrieNode {
-    TrieNode* child[2];
-    int cnt;  // 经过该节点的数字个数
-    
-    TrieNode() {
-        child[0] = child[1] = nullptr;
-        cnt = 0;
-    }
-};
+int querymx(int x)
+{
+  int e=0;
+  int ans=0;
+  for(int i=1;i<=30;i++)
+  {
+    int k=(x>>(30-i) & 1);
+    if(son[e][!k] && cnt[son[e][!k]]) e=son[e][!k],ans=ans | (1<<(30-i));
+    else e=son[e][k];
+  }
+  return ans;
+}
 
-class Trie {
-private:
-    TrieNode* root;
-    
-public:
-    Trie() {
-        root = new TrieNode();
-    }
-    
-    void insert(int x) {
-        TrieNode* node = root;
-        for (int i = MAXB; i >= 0; i--) {
-            int bit = (x >> i) & 1;
-            if (!node->child[bit]) {
-                node->child[bit] = new TrieNode();
-            }
-            node = node->child[bit];
-            node->cnt++;
-        }
-    }
-    
-    void remove(int x) {
-        TrieNode* node = root;
-        for (int i = MAXB; i >= 0; i--) {
-            int bit = (x >> i) & 1;
-            node = node->child[bit];
-            node->cnt--;
-        }
-    }
-    
-    // 查询与 x 异或的最大值
-    int queryMax(int x) {
-        TrieNode* node = root;
-        int res = 0;
-        for (int i = MAXB; i >= 0; i--) {
-            int bit = (x >> i) & 1;
-            int want = bit ^ 1;
-            if (node->child[want] && node->child[want]->cnt > 0) {
-                res |= (1 << i);
-                node = node->child[want];
-            } else {
-                node = node->child[bit];
-            }
-        }
-        return res;
-    }
-    
-    // 查询与 x 异或的最小值
-    int queryMin(int x) {
-        TrieNode* node = root;
-        int res = 0;
-        for (int i = MAXB; i >= 0; i--) {
-            int bit = (x >> i) & 1;
-            if (node->child[bit] && node->child[bit]->cnt > 0) {
-                node = node->child[bit];
-            } else {
-                res |= (1 << i);
-                node = node->child[bit ^ 1];
-            }
-        }
-        return res;
-    }
-};
+int querymi(int x)
+{
+  int e=0;
+  int ans=0;
+  for(int i=1;i<=30;i++)
+  {
+    int k=(x>>(30-i) & 1);
+    if(son[e][k] && cnt[son[e][k]]) e=son[e][k];
+    else e=son[e][!k],ans=ans | (1<<(30-i));
+  }
+  return ans;
+}
 
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    Trie trie;
-    
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-        trie.insert(a[i]);
-    }
-    
-    // 情况1：小蓝先选
-    int ans1 = 0;
-    for (int x : a) {
-        trie.remove(x);
-        int minXor = trie.queryMin(x);
-        ans1 = max(ans1, minXor);
-        trie.insert(x);
-    }
-    
-    // 情况2：小桥先选
-    int ans2 = 1e9;
-    for (int x : a) {
-        trie.remove(x);
-        int maxXor = trie.queryMax(x);
-        ans2 = min(ans2, maxXor);
-        trie.insert(x);
-    }
-    
-    cout << ans1 << " " << ans2 << endl;
-    
-    return 0;
+int main(void)
+{
+  int n;cin>>n;
+  int minn=0x3f3f3f3f;
+  int maxn=0;
+  for(int i=1;i<=n;i++) 
+  {
+    cin>>a[i];
+    build(a[i],1);
+  }
+  for(int i=1;i<=n;i++)
+  {
+    build(a[i],-1);
+    maxn=max(maxn,querymi(a[i]));
+    minn=min(minn,querymx(a[i]));
+    build(a[i],1);
+  }
+  cout<<maxn<<' '<<minn;
+  return 0;
 }

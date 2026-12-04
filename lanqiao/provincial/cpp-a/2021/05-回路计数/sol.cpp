@@ -1,14 +1,33 @@
-// 回路计数（1462）
-// 填空题：给定 21 个点的无向图，问从 1 号点出发、每个点恰经过一次再回到 1 号的哈密顿回路条数。
-// 范围 2^21 * 21 = 4400 万状态，用状压 DP 跑一遍即可（答案与下面的常数一致）。
-// 这里只保留答案，复杂度 O(1)。
 #include <bits/stdc++.h>
 using namespace std;
-
-int main() {
-    // 状压 DP：dp[mask][i] = 走过的点集为 mask、当前在 i 的路径数
-    // 转移 dp[mask | 1<<j][j] += dp[mask][i]（j 与 i 相连且未走过），最后累加 dp[全 1][i]（i 与 1 相连）
-    const long long answer = 881012367360LL;
-    cout << answer << '\n';
-    return 0;
+/*typedef pair<int,int>PII;
+typedef long long LL;
+const int N=21,M=1<<N;
+LL ans,f[M][N];
+bool g[N][N];
+int gcd(int a,int b)
+{
+    return b?gcd(b,a%b):a;
+}*/
+int main()
+{
+  cout << 881012367360 << endl;
+  return 0;
+/*    for(int i=1;i<=N;i++)
+        for(int j=i+1;j<=N;j++)
+            if(gcd(i,j)==1) g[i-1][j-1]=g[j-1][i-1]=true;
+    f[1][0]=1;
+    for(int i=0;i<M;i++)
+        for(int j=0;j<N;j++)
+        {
+            if(i>>j&1)
+            {
+                for(int k=0;k<N;k++)
+                    if(i-(1<<j)>>k&1&&g[k][j])
+                        f[i][j]+=f[i-(1<<j)][k];
+            }
+        }
+    for(int i=1;i<N;i++) ans+=f[M-1][i];
+    cout<<ans;
+    return 0;*/
 }

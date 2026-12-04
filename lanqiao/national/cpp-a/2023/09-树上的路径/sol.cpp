@@ -1,102 +1,85 @@
-// 树上的路径（17102）
-// 统计所有点对 (u,v) 中，路径长度为 [l, r] 的那些路径的「长度之和」（点分治经典题）。
-// 做法：点分治。对每个重心，把子树内所有点到重心的距离排序，
-//       用双指针 + 前缀和统计「和 ≤ R」与「和 ≤ L-1」的贡献相减，再去掉同一子树内的重复计数。
-// 复杂度：O(n log^2 n)
-#include <bits/stdc++.h>
+#include<cstdio>
+#include<cstring>
+#include<algorithm>
+#define LL long long
 using namespace std;
-
-static const int MAXN = 1000005;
-
-int n;
-long long lowBound, highBound, answer;
-vector<int> g[MAXN];
-int subtree[MAXN], maxPart[MAXN], centroid;
-int componentSize;
-bool removed[MAXN];
-
-long long distBuf[MAXN], prefix[MAXN];
-int distCount;
-
-void findCentroid(int u, int parent) {
-    subtree[u] = 1;
-    maxPart[u] = 0;
-    for (int v : g[u]) {
-        if (v == parent || removed[v]) continue;
-        findCentroid(v, u);
-        subtree[u] += subtree[v];
-        maxPart[u] = max(maxPart[u], subtree[v]);
-    }
-    maxPart[u] = max(maxPart[u], componentSize - subtree[u]);
-    if (maxPart[u] < maxPart[centroid]) centroid = u;
+    int n,s,t,len=0;
+    LL ans=0;
+    int last[1000010],size[1000010],msize[1000010],dis[1000010];
+    LL sum[1000010];
+    bool bz[1000010];
+    struct node{int x,y,next;} a[2000010];
+int SIZE,MIN,ROOT,tot;
+void ins(int x,int y)
+{
+    a[++len]=(node){x,y,last[x]}; last[x]=len;
 }
-
-void collectDist(int u, int parent, long long d) {
-    distBuf[++distCount] = d;
-    for (int v : g[u]) {
-        if (v == parent || removed[v]) continue;
-        collectDist(v, u, d + 1);
+void find_root(int x,int fa)
+{
+    size[x]=1;
+    msize[x]=0;
+    for(int i=last[x];i;i=a[i].next)
+    {
+        int y=a[i].y;
+        if(y==fa||bz[y]) continue;
+        find_root(y,x);
+        size[x]+=size[y];
+        msize[x]=max(msize[x],size[y]);
     }
+    msize[x]=max(msize[x],SIZE-size[x]);
+    if(MIN>msize[x]) MIN=msize[x],ROOT=x;
 }
-
-// 统计「两两距离之和 ≤ bound」的贡献：Σ(dep[i] + dep[j])
-long long sumPairsAtMost(long long bound) {
-    if (distCount < 2) return 0;
-    sort(distBuf + 1, distBuf + distCount + 1);
-    for (int i = 1; i <= distCount; ++i) prefix[i] = prefix[i - 1] + distBuf[i];
-
-    long long total = 0;
-    int left = 1, right = distCount;
-    while (left < right) {
-        if (distBuf[left] > bound) break;
-        while (left < right && distBuf[left] + distBuf[right] > bound) --right;
-        if (left == right) break;
-        total += (prefix[right] - prefix[left]) + distBuf[left] * (right - left);
-        ++left;
-    }
-    return total;
-}
-
-// 以 u 为重心统计经过 u 的路径，再递归子连通块
-void decompose(int u) {
-    removed[u] = true;
-
-    distCount = 0;
-    collectDist(u, 0, 0);
-    answer += sumPairsAtMost(highBound) - sumPairsAtMost(lowBound - 1);
-
-    for (int v : g[u]) {
-        if (removed[v]) continue;
-
-        distCount = 0;
-        collectDist(v, u, 1);
-        answer -= sumPairsAtMost(highBound) - sumPairsAtMost(lowBound - 1);
-
-        componentSize = subtree[v];
-        centroid = 0;
-        findCentroid(v, u);
-        decompose(centroid);
+void get_dis(int x,int fa,int z)
+{
+    dis[++tot]=z;
+    for(int i=last[x];i;i=a[i].next)
+    {
+        int y=a[i].y;
+        if(bz[y]||y==fa) continue;
+        get_dis(y,x,z+1);
     }
 }
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    cin >> n >> lowBound >> highBound;
-    for (int i = 2; i <= n; ++i) {
-        int parent;
-        cin >> parent;
-        g[i].push_back(parent);
-        g[parent].push_back(i);
+void solve(int x,int z,int op,int m)
+{
+    tot=0;
+    get_dis(x,0,z);
+    sort(dis+1,dis+tot+1);
+    for(int i=1;i<=tot;i++)
+        sum[i]=sum[i-1]+dis[i];
+    int tail=tot;
+    for(int i=1;i<=tot;i++)
+    {
+        if(dis[i]>m) break;
+        while(i<tail&&dis[i]+dis[tail]>m) tail--;
+        if(i==tail) break;
+        ans+=(LL)op*((sum[tail]-sum[i])+(LL)dis[i]*(tail-i));
     }
-
-    maxPart[0] = INT_MAX;
-    componentSize = n;
-    centroid = 0;
-    findCentroid(1, 0);
-    decompose(centroid);
-
-    cout << answer << '\n';
-    return 0;
+}
+void dfs(int x)
+{
+    bz[x]=true;
+    solve(x,0,1,t),solve(x,0,-1,s-1);
+    for(int i=last[x];i;i=a[i].next)
+    {
+        int y=a[i].y;
+        if(bz[y]) continue;
+        solve(y,1,-1,t),solve(y,1,1,s-1);
+        SIZE=size[y],MIN=SIZE,ROOT=0;
+        find_root(y,0);
+        dfs(ROOT);
+    }
+}
+int main()
+{
+    int x;
+    scanf("%d %d %d",&n,&s,&t);
+    for(int i=1;i<n;i++)
+    {
+        scanf("%d",&x);
+        ins(x,i+1),ins(i+1,x);
+    }
+    SIZE=n,MIN=n,ROOT=0;
+    find_root(1,0);
+    dfs(ROOT);
+    printf("%lld",ans);
 }

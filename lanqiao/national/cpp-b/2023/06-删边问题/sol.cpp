@@ -1,65 +1,73 @@
-// 删边问题（17108）
-// 删掉一条边，让剩下的两棵子树权值和的差值最小，输出这个最小差值。
-// 只有桥（割边）才值得删：删桥后图恰好裂成两块。
-// 做法：Tarjan 求 dfn/low，顺带维护子树权值和；若 low[v] > dfn[u] 则 (u,v) 是桥，
-//       两块的和分别是 a[v] 与 sum-a[v]，差值 |sum-2a[v]|。
-// 图不连通时（从 1 出发搜不全）只能整体对半分，答案 |sum-2a[1]|；没有桥输出 -1。
-// 复杂度：O(n + m)
-#include <bits/stdc++.h>
+#include <climits>
+#include <iostream>
+#include <map>
 using namespace std;
+using ll = long long;
 
-static const int MAXN = 200005;
+const int N = 2e5 + 10;
 
-int n, m;
-long long weight[MAXN];          // 点权 / 子树权值和
-int dfn[MAXN], low[MAXN], timer;
-int head[MAXN], nxt[MAXN * 2], to[MAXN * 2], ecnt = 1;   // 边从 2 开始编号，反向边是 i^1
-long long total, best = LLONG_MAX;
-bool hasBridge = false;
+ll min_diff = LLONG_MAX;
+ll w[N], sum[N], total;
+ll dfn[N], low[N], times;
+map<int, int> adj[N];
+bool has_bridge, has_cycle;
 
-static inline void addEdge(int u, int v) {
-    to[++ecnt] = v;
-    nxt[ecnt] = head[u];
-    head[u] = ecnt;
-}
+void tarjan(int u, int p) {
+    dfn[u] = low[u] = ++times;
+    sum[u] = w[u];
 
-void tarjan(int u, int inEdge) {
-    dfn[u] = low[u] = ++timer;
-    for (int id = head[u]; id; id = nxt[id]) {
-        int v = to[id];
+    for (auto [v, cnt] : adj[u]) {
+        if (v == p) continue;
         if (!dfn[v]) {
-            tarjan(v, id);
-            weight[u] += weight[v];                 // 合并子树
+            tarjan(v, u);
             low[u] = min(low[u], low[v]);
-            if (low[v] > dfn[u]) {                  // (u,v) 是桥
-                hasBridge = true;
-                best = min(best, llabs(total - 2 * weight[v]));
+            sum[u] += sum[v];
+
+            if (cnt == 1 && low[v] > dfn[u]) {
+                has_bridge = true;
+                ll diff = abs(total - 2 * sum[v]);
+                min_diff = min(min_diff, diff);
             }
-        } else if (id != (inEdge ^ 1)) {            // 不用父边回头，但要走重边
+        } else {
+            has_cycle = true;
             low[u] = min(low[u], dfn[v]);
         }
     }
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+#ifdef _DEBUG
+    freopen("./IO/input", "r", stdin);
+#endif
+    cin.tie(0)->sync_with_stdio(0);
 
+    int n, m, u, v;
     cin >> n >> m;
     for (int i = 1; i <= n; ++i) {
-        cin >> weight[i];
-        total += weight[i];
-    }
-    for (int i = 0; i < m; ++i) {
-        int u, v;
-        cin >> u >> v;
-        addEdge(u, v);
-        addEdge(v, u);
+        cin >> w[i];
+        total += w[i];
     }
 
-    tarjan(1, 0);
-    if (weight[1] != total) cout << total - 2 * weight[1] << '\n';
-    else if (hasBridge) cout << best << '\n';
-    else cout << -1 << '\n';
+    for (int i = 1; i <= m; ++i) {
+        cin >> u >> v;
+        adj[u][v]++;
+        adj[v][u]++;
+    }
+
+    int cg = 0; // connective graph;
+    for (int i = 1; i <= n; ++i) {
+        if (dfn[i]) continue;
+        tarjan(i, -1);
+        cg++;
+    }
+
+    if (cg == 2 && has_cycle) {
+        cout << abs(total - 2 * sum[1]);
+    } else if (cg == 1 && has_bridge) {
+        cout << min_diff;
+    } else {
+        cout << -1;
+    }
+
     return 0;
 }

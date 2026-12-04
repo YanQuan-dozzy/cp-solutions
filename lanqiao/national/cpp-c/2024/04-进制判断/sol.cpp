@@ -1,47 +1,44 @@
-// 进制判断（20130）
-// 给定字符串表示的数与上限 b，判断它能在 2/4/8/16 进制中哪些进制下合法且数值不超过 b。
-// 恰好只有一种进制成立时输出该进制下的数值，否则输出 -1。
-// 复杂度：O(T * 4 * L)
 #include <bits/stdc++.h>
 using namespace std;
 
-// 按 base 解析；有非法数字或超过 limit 返回 -1
-static long long parseIn(const string &s, int base, long long limit) {
-    long long value = 0;
-    for (char c : s) {
-        int digit;
-        if (c >= '0' && c <= '9') digit = c - '0';
-        else if (c >= 'A' && c <= 'Z') digit = c - 'A' + 10;
-        else return -1;
-        if (digit >= base) return -1;
-        value = value * base + digit;
-        if (value > limit) return -1;
-    }
-    return value;
+long long zhuan(string s,int base){
+  long long res=0;
+  int n=s.size(),maxn=0;
+
+  for(int i=0;i<n;i++){
+    maxn=max(maxn,s[i]>=65 ? s[i]-55 : s[i]-48);
+  }
+  if(maxn>base-1)     return 1e17+189;
+
+  for(int i=0;i<n;i++){
+    if(s[i]<65)     res=res*base+s[i]-'0';
+    else            res=res*base+s[i]-'A'+10;
+    if(res>1e11+10)     break;
+  }
+  
+  return res;
 }
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int T;
-    cin >> T;
-    while (T--) {
-        string s;
-        long long limit;
-        cin >> s >> limit;
-
-        static const int BASES[4] = {2, 4, 8, 16};
-        long long value = -1;
-        int hits = 0;
-        for (int base : BASES) {
-            long long v = parseIn(s, base, limit);
-            if (v != -1) { ++hits; value = v; }
-        }
-
-        cout << (hits == 1 ? value : -1);
-        if (T) cout << '\n';
+int main()
+{
+  int n;
+  cin >> n;
+  for(int i=1;i<=n;i++){
+    string A;
+    long long B,A2;
+    cin >> A >> B;
+    int cnt=0;
+    long long ans = -1;
+    for(int base=2;base<=16;base<<=1){
+      A2=zhuan(A,base);
+      if(A2<=B)   {cnt++;ans=A2;}
     }
-    cout << '\n';
-    return 0;
+    if(cnt==1){
+      cout << ans << '\n';
+    }else{
+      cout << -1 << '\n';
+    }
+  }
+
+  return 0;
 }

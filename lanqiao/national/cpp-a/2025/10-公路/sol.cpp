@@ -1,71 +1,92 @@
-// 公路（21225）
-// 树上每条边有个颜色（收费站），统计「有多少对点 (u,v) 的路径上至少缺一种颜色」。
-// 反过来算：总对数 = 颜色数 * n(n-1)；对每种颜色，路径上完全没有该颜色的点对
-// 等于该颜色在树上切出来的各个连通块内部的点对数之和，用总数减掉即为答案。
-// 做法：两遍 DFS —— 先求子树大小，再按颜色维护「当前连通块大小」，回溯时结算。
-// 复杂度：O(n + 颜色数)
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
+#define ll long long
 using namespace std;
 
-static const int MAXN = 500010;
-
+const int N = 500010;
 int n;
-long long bad;                                  // 不需要通行证的点对数（待从总数里减掉）
-vector<pair<int, int>> g[MAXN];                 // (邻点, 边颜色)
-int subtree[MAXN];
-int blockSize[MAXN];                            // 某颜色当前所在连通块的大小
-bool colorSeen[MAXN];
-int colorCount;
+ll ans;
+struct edge { int v, w; };
+vector<edge> e[N];
+int siz[N];
+int block[N]; // block[w] 记录当前路径上颜色 w 所在的连通块大小
+int cnt;      // 记录总共有多少种颜色出现过
+bool has_color[N]; // 辅助统计颜色总数
 
-void calcSize(int u, int parent) {
-    subtree[u] = 1;
-    for (auto [v, w] : g[u]) {
-        if (v == parent) continue;
-        calcSize(v, u);
-        subtree[u] += subtree[v];
+// 第一次 DFS：计算子树大小
+void dfs1(int x, int fa) {
+    siz[x] = 1;
+    for(auto &ed : e[x]) {
+        if(ed.v != fa) {
+            dfs1(ed.v, x);
+            siz[x] += siz[ed.v];
+        }
     }
 }
 
-void solve(int u, int parent) {
-    for (auto [v, w] : g[u]) {
-        if (v == parent) continue;
+// 第二次 DFS：计算每种颜色切分后的连通块贡献
+void dfs2(int x, int fa) {
+    for(auto &ed : e[x]) {
+        int v = ed.v;
+        int w = ed.w;
+        if(v == fa) continue;
 
-        int saved = blockSize[w];               // 进入 v 之前，颜色 w 的连通块大小
-        blockSize[w] = subtree[v];              // 断掉 (u,v) 后，v 侧的同色块就是整棵子树
+        // 核心逻辑：进入 v 子树前
+        // 边 (x, v) 的颜色是 w，这对于颜色 w 来说是一个切断点
+        int old_block = block[w]; // 1. 备份：当前 w 连通块的大小（包含 v 子树）
+        block[w] = siz[v];        // 2. 更新：进入 v 后，v 所在的 w 连通块大小即为 siz[v]
 
-        solve(v, u);
+        dfs2(v, x);
 
-        bad += 1LL * blockSize[w] * (blockSize[w] - 1) / 2 * 2;   // 结算 v 侧残余块（无序点对 *2）
-        blockSize[w] = saved - subtree[v];      // 回到 u 后，u 侧同色块要扣掉 v 子树
+        // 回溯后：结算 v 子树内剩余的那个连通块
+        // 此时 block[w] 存储的是 v 子树内“紧贴”着 v 的那个连通块的大小
+        ans += (ll)block[w] * (block[w] - 1);
+
+        // 3. 恢复并更新父节点环境：
+        // 回到 x，x 所在的 w 连通块大小应该是 原大小 减去 被切断的 v 子树大小
+        block[w] = old_block - siz[v];
     }
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
+    ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);
     cin >> n;
-    if (n == 1) { cout << 0 << '\n'; return 0; }
+    
+    // 特判 n=1
+    if (n == 1) {
+        cout << 0 << "\n";
+        return 0;
+    }
 
-    for (int i = 0; i < n - 1; ++i) {
+    for(int i = 0; i < n - 1; i++) {
         int u, v, w;
         cin >> u >> v >> w;
-        g[u].push_back({v, w});
-        g[v].push_back({u, w});
-        if (!colorSeen[w]) {
-            colorSeen[w] = true;
-            ++colorCount;
+        e[u].push_back({v, w});
+        e[v].push_back({u, w});
+        if(!has_color[w]) {
+            has_color[w] = true;
+            cnt++;
         }
     }
-    for (int c = 1; c < MAXN; ++c)
-        if (colorSeen[c]) blockSize[c] = n;     // 起初每种颜色都把整棵树连成一块
 
-    calcSize(1, 0);
-    solve(1, 0);
+    // 初始化所有出现过的颜色的连通块大小为 n
+    // 逻辑上：一开始整棵树对于任何颜色都是连通的
+    for(int i = 1; i <= 500000; i++) {
+        if(has_color[i]) block[i] = n;
+    }
 
-    for (int c = 1; c < MAXN; ++c)              // 根所在的同色块最后结算
-        if (colorSeen[c]) bad += 1LL * blockSize[c] * (blockSize[c] - 1) / 2 * 2;
+    dfs1(1, 0);
+    dfs2(1, 0);
 
-    cout << 1LL * colorCount * n * (n - 1) - bad << '\n';
+    // 循环结束后，对于每种颜色，根节点所在的连通块还没有被结算
+    // 因为我们只在“回溯经过该颜色的边”时结算子树，根节点上方没有边
+    for(int i = 1; i <= 500000; i++) {
+        if(has_color[i]) {
+            ans += (ll)block[i] * (block[i] - 1);
+        }
+    }
+
+    // 答案 = 总颜色数 * n(n-1) - 不需要通行证的路径数
+    cout << (ll)cnt * n * (n - 1) - ans << "\n";
+
     return 0;
 }

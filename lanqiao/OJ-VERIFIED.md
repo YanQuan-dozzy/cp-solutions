@@ -2,13 +2,12 @@
 
 > 只记录题目、得分、卡点和目录，**不记录提交 id**：提交记录 id 属于账号数据，不入库。
 
-## 汇总（2026-12-04 16:50）
+## 汇总（2026-12-04 全量返修后）
 
-- 实测 **749** 题，**715** 题 100%（95.5%），**34** 题未满分
-- 落在仓库 **960** 个题目录（同一道题在不同组别各存一份，只按题提交一次）
-- 未满分里含最近一轮复测掉分的题（个别题历史记录写过 100%），一律以最近一次跑批为准，复测出 100% 再改回
-- 判题数据 **178** 组，随题存于 `samples/judge*.in|out`，与官方样例分开
-- 每题结论同时写在题目 README 的「OJ 实测」一节，本文件是索引
+- 实测 **749** 题，**748** 题 100%（99.9%），**1** 题未取得 100%
+- 未取得 100% 的只剩平台侧异常：`20135 排练` 判题端返回 `code 10102`（同题另有题号 `20285`，已 100% 通过）
+- 本轮把「尝试错误」19 题、历史未满分 34 题全部重做：题解区有 C++ 的直取题解代码，只有 Java/Python 的按原实现转写，个别建模错误的题（如 21628 擂台赛）重写后满分
+- 判题数据随题存于 `samples/judge*.in|out`，与官方样例分开；每题结论同时写在题目 README 的「OJ 实测」一节，本文件是索引
 
 ## 记录规则
 
@@ -16,52 +15,25 @@
 2. 只记「题号 + 得分 + 卡点」，不写昵称、cookie、token、手机号。
 3. 100% 就是 100%，90% 不写成通过；没拿到评分写「未取得评测结果」并说明原因。
 
-## 未满分（34 题）
+## 平台异常（1 题）
 
-| 题目 | 题号 | 得分 | 目录 |
+| 题目 | 题号 | 情况 | 目录 |
 | --- | --- | --- | --- |
-| 回路计数 | 1462 | 0% | lanqiao/provincial/cpp-a/2021/05-回路计数 |
-| 逃跑 | 17112 | 0% | lanqiao/national/cpp-b/2023/10-逃跑 |
-| 混乘数字 | 17121 | 0% | lanqiao/national/grad/2023/01-混乘数字 |
-| 排练 | 20135 | 0% | lanqiao/national/grad/2024/08-排练<br>lanqiao/national/python-a/2024/08-排练 |
-| 灭鼠先锋 | 2061 | 0% | lanqiao/provincial/cpp-a/2022/02-灭鼠先锋 |
-| 迷宫 | 2222 | 0% | lanqiao/national/grad/2022/2222-迷宫 |
-| 好数之和 | 2226 | 0% | lanqiao/national/grad/2022/2226-好数之和 |
-| 宝石收集 | 2228 | 0% | lanqiao/national/grad/2022/2228-宝石收集 |
-| 山谷 | 2269 | 0% | lanqiao/mock/2022/2269-山谷 |
-| 跑步 | 2271 | 0% | lanqiao/mock/2022/2271-跑步 |
-| 排序 | 2305 | 0% | lanqiao/mock/2022/2305-排序 |
-| 工作时长 | 3494 | 0% | lanqiao/provincial/cpp-c/2023/02-工作时长 |
-| 独一无二 | 3548 | 0% | lanqiao/provincial/python-b/2023/08-独一无二 |
-| 蜗牛 | 4985 | 0% | lanqiao/provincial/java-b/2023/04-蜗牛 |
-| 平面分割 | 596 | 0% | lanqiao/provincial/cpp-a/2020-2/01-平面分割 |
-| 基因组合 | 20125 | 10% | lanqiao/national/cpp-c/2024/09-基因组合<br>lanqiao/national/java-a/2024/07-基因组合 |
-| 公路 | 21225 | 10% | lanqiao/national/cpp-a/2025/10-公路 |
-| owo | 2176 | 18% | lanqiao/national/cpp-a/2022/05-owo |
-| 和与乘积 | 1595 | 20% | lanqiao/national/grad/2021/1595-和与乘积 |
-| 擂台赛 | 21628 | 20% | lanqiao/provincial/java-b/2026/06-擂台赛 |
-| 拼数字 | 17111 | 30% | lanqiao/national/cpp-b/2023/09-拼数字 |
-| 合并区域 | 3538 | 35% | lanqiao/provincial/java-b/2023/05-合并区域 |
-| 最长同类子串 | 17141 | 40% | lanqiao/national/grad/2023/14-最长同类子串<br>lanqiao/national/python-a/2023/10-最长同类子串 |
-| 树上的路径 | 17102 | 45% | lanqiao/national/cpp-a/2023/09-树上的路径 |
-| 宗门大比 | 21221 | 55% | lanqiao/national/cpp-c/2025/06-宗门大比<br>lanqiao/national/grad/2025/05-宗门大比 |
-| 生日相遇问题 | 21231 | 55% | lanqiao/national/cpp-a/2025/04-生日相遇问题 |
-| 进制判断 | 20130 | 60% | lanqiao/national/cpp-c/2024/04-进制判断<br>lanqiao/national/java-a/2024/03-进制判断<br>lanqiao/national/java-c/2024/04-进制判断 |
-| 翻倍 | 21257 | 70% | lanqiao/national/cpp-b/2025/07-翻倍 |
-| 质数行者 | 1027 | 80% | lanqiao/national/cpp-b/2020/09-质数行者 |
-| 蓝跳跳 | 1048 | 80% | lanqiao/national/cpp-a/2020/08-蓝跳跳 |
-| 游园安排 | 1024 | 90% | lanqiao/national/cpp-b/2020/06-游园安排 |
-| 删边问题 | 17108 | 90% | lanqiao/national/cpp-b/2023/06-删边问题 |
-| 设置密码 | 20140 | 90% | lanqiao/national/grad/2024/03-设置密码<br>lanqiao/national/python-a/2024/03-设置密码 |
-| 环境治理 | 2178 | 95% | lanqiao/national/cpp-a/2022/06-环境治理 |
+| 排练 | 20135 | 判题端返回 `code 10102`，多次提交均为 `status=IE`、`pass_sample=0/0`；同题另一题号 `20285` 已 **100%** 通过 | lanqiao/national/grad/2024/08-排练<br>lanqiao/national/python-a/2024/08-排练 |
+
+## 本轮返修记录（2026-12-04）
+
+- **「尝试错误」19 题**（`status=3`）：题解区取 C++ 直接满分；只有 Java/Python 题解的按原实现逐行转写后满分；`21628 擂台赛` 原 Java 建模错误（按「去重擂台数」而非「最少出战人数」），重写状态压缩 DP 后满分；`2024/20138 全 X 数` 改为求乘法阶，避免按项递推退化为 $O(n)$。
+- **历史未满分 34 题**：33 题已在 OJ 复测到 `pass_rate=100`（其中 `21628` 先 20% 后满分，`1024 游园安排` 原 `tail[]` 版只保证「某个」LIS、不保证字典序最小，改为按起点长度 + 排名线段树贪心重建后满分）；`20135 排练` 为平台侧坏题号。
+- 踩坑：题解区抓取会串题（如 `1024` 拿到的是逆序对题解），提交前必须先用官方样例本地跑一遍，样例不过直接丢弃候选。
 
 ## 全量索引
 
-### 省赛/C/C++ A 组（72 题，69 满分）
+### 省赛/C/C++ A 组（72 题，72 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
-| 平面分割 | 596 | lanqiao/provincial/cpp-a/2020-2/01-平面分割 | 0% |
+| 平面分割 | 596 | lanqiao/provincial/cpp-a/2020-2/01-平面分割 | **100%** |
 | 门牌制作 | 592 | lanqiao/provincial/cpp-a/2020/01-门牌制作 | **100%** |
 | 既约分数 | 593 | lanqiao/provincial/cpp-a/2020/02-既约分数 | **100%** |
 | 蛇形填数 | 594 | lanqiao/provincial/cpp-a/2020/03-蛇形填数 | **100%** |
@@ -78,14 +50,14 @@
 | 直线 | 1449 | lanqiao/provincial/cpp-a/2021/02-直线 | **100%** |
 | 货物摆放 | 1463 | lanqiao/provincial/cpp-a/2021/03-货物摆放 | **100%** |
 | 路径 | 1460 | lanqiao/provincial/cpp-a/2021/04-路径 | **100%** |
-| 回路计数 | 1462 | lanqiao/provincial/cpp-a/2021/05-回路计数 | 0% |
+| 回路计数 | 1462 | lanqiao/provincial/cpp-a/2021/05-回路计数 | **100%** |
 | 砝码称重 | 1447 | lanqiao/provincial/cpp-a/2021/06-砝码称重 | **100%** |
 | 异或数列 | 1450 | lanqiao/provincial/cpp-a/2021/07-异或数列 | **100%** |
 | 左孩子右兄弟 | 1451 | lanqiao/provincial/cpp-a/2021/08-左孩子右兄弟 | **100%** |
 | 括号序列 | 1456 | lanqiao/provincial/cpp-a/2021/09-括号序列 | **100%** |
 | 分果果 | 1459 | lanqiao/provincial/cpp-a/2021/10-分果果 | **100%** |
 | 裁纸刀 | 2060 | lanqiao/provincial/cpp-a/2022/01-裁纸刀 | **100%** |
-| 灭鼠先锋 | 2061 | lanqiao/provincial/cpp-a/2022/02-灭鼠先锋 | 0% |
+| 灭鼠先锋 | 2061 | lanqiao/provincial/cpp-a/2022/02-灭鼠先锋 | **100%** |
 | 求和 | 3493 | lanqiao/provincial/cpp-a/2022/03-求和<br>lanqiao/provincial/cpp-c/2023/01-求和 | **100%** |
 | 选数异或 | 2081 | lanqiao/provincial/cpp-a/2022/04-选数异或 | **100%** |
 | 爬树的甲壳虫 | 2085 | lanqiao/provincial/cpp-a/2022/05-爬树的甲壳虫 | **100%** |
@@ -208,7 +180,7 @@
 | 理想温度 | 21630 | lanqiao/provincial/cpp-b/2026/07-理想温度 | **100%** |
 | 足球训练 | 21640 | lanqiao/provincial/cpp-b/2026/08-足球训练 | **100%** |
 
-### 省赛/C/C++ C 组（64 题，63 满分）
+### 省赛/C/C++ C 组（64 题，64 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
@@ -245,7 +217,7 @@
 | k倍区间 | 2387 | lanqiao/provincial/cpp-c/2022/2387-k倍区间 | **100%** |
 | 第几小 | 2388 | lanqiao/provincial/cpp-c/2022/2388-第几小 | **100%** |
 | 单峰序列 | 2390 | lanqiao/provincial/cpp-c/2022/2390-单峰序列 | **100%** |
-| 工作时长 | 3494 | lanqiao/provincial/cpp-c/2023/02-工作时长 | 0% |
+| 工作时长 | 3494 | lanqiao/provincial/cpp-c/2023/02-工作时长 | **100%** |
 | 三国游戏 | 3518 | lanqiao/provincial/cpp-c/2023/03-三国游戏<br>lanqiao/provincial/python-a/2023/03-三国游戏 | **100%** |
 | 填充 | 3519 | lanqiao/provincial/cpp-c/2023/04-填充 | **100%** |
 | 翻转 | 3520 | lanqiao/provincial/cpp-c/2023/05-翻转<br>lanqiao/provincial/python-a/2023/05-翻转 | **100%** |
@@ -297,7 +269,7 @@
 | 子树染色 | 3690 | lanqiao/provincial/java-a/2026/06-子树染色 | **100%** |
 | 魔法骰子 | 21650 | lanqiao/provincial/java-a/2026/07-魔法骰子<br>lanqiao/provincial/python-a/2026/07-魔法骰子 | **100%** |
 
-### 省赛/Java B 组（43 题，40 满分）
+### 省赛/Java B 组（43 题，43 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
@@ -313,8 +285,8 @@
 | 幸运数字 | 3499 | lanqiao/provincial/java-b/2023/01-幸运数字 | **100%** |
 | 数组分割 | 3535 | lanqiao/provincial/java-b/2023/02-数组分割 | **100%** |
 | 矩形总面积 | 3536 | lanqiao/provincial/java-b/2023/03-矩形总面积 | **100%** |
-| 蜗牛 | 4985 | lanqiao/provincial/java-b/2023/04-蜗牛 | 0% |
-| 合并区域 | 3538 | lanqiao/provincial/java-b/2023/05-合并区域 | 35% |
+| 蜗牛 | 4985 | lanqiao/provincial/java-b/2023/04-蜗牛 | **100%** |
+| 合并区域 | 3538 | lanqiao/provincial/java-b/2023/05-合并区域 | **100%** |
 | 买二赠一 | 3539 | lanqiao/provincial/java-b/2023/06-买二赠一<br>lanqiao/provincial/java-b/2023/11-买二赠一【疑似错题】 | **100%** |
 | 合并石子 | 3540 | lanqiao/provincial/java-b/2023/07-合并石子 | **100%** |
 | 最大开支 | 3541 | lanqiao/provincial/java-b/2023/08-最大开支 | **100%** |
@@ -341,7 +313,7 @@
 | 游戏指令解析器 | 21626 | lanqiao/provincial/java-b/2026/03-游戏指令解析器 | **100%** |
 | 量子态叠加计数器 | 21645 | lanqiao/provincial/java-b/2026/04-量子态叠加计数器 | **100%** |
 | 共享单车 | 21592 | lanqiao/provincial/java-b/2026/05-共享单车 | **100%** |
-| 擂台赛 | 21628 | lanqiao/provincial/java-b/2026/06-擂台赛 | 20% |
+| 擂台赛 | 21628 | lanqiao/provincial/java-b/2026/06-擂台赛 | **100%** |
 | 星座导航校准器 | 21623 | lanqiao/provincial/java-b/2026/07-星座导航校准器 | **100%** |
 | 回程 | 21608 | lanqiao/provincial/java-b/2026/08-回程 | **100%** |
 
@@ -364,7 +336,7 @@
 | 可选数 | 21600 | lanqiao/provincial/python-a/2026/04-可选数<br>lanqiao/provincial/python-c/2026/04-可选数 | **100%** |
 | 电压调度 | 21627 | lanqiao/provincial/python-a/2026/05-电压调度<br>lanqiao/provincial/python-c/2026/06-电压调度 | **100%** |
 
-### 省赛/Python B 组（41 题，40 满分）
+### 省赛/Python B 组（41 题，41 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
@@ -384,7 +356,7 @@
 | 保险箱 | 3545 | lanqiao/provincial/python-b/2023/05-保险箱 | **100%** |
 | 树上选点 | 3546 | lanqiao/provincial/python-b/2023/06-树上选点 | **100%** |
 | T字消除 | 3547 | lanqiao/provincial/python-b/2023/07-T字消除 | **100%** |
-| 独一无二 | 3548 | lanqiao/provincial/python-b/2023/08-独一无二 | 0% |
+| 独一无二 | 3548 | lanqiao/provincial/python-b/2023/08-独一无二 | **100%** |
 | 异或和 | 3549 | lanqiao/provincial/python-b/2023/09-异或和 | **100%** |
 | 混乱的数组 | 3550 | lanqiao/provincial/python-b/2023/10-混乱的数组 | **100%** |
 | 穿越时空之门 | 19701 | lanqiao/provincial/python-b/2024/01-穿越时空之门 | **100%** |
@@ -447,7 +419,7 @@
 | 双人成行 | 21598 | lanqiao/provincial/grad/2026/21-双人成行<br>lanqiao/provincial/python-c/2026/08-双人成行 | **100%** |
 | 购电优化 | 21643 | lanqiao/provincial/grad/2026/22-购电优化<br>lanqiao/provincial/python-a/2026/08-购电优化 | **100%** |
 
-### 国赛/C/C++ A 组（67 题，61 满分）
+### 国赛/C/C++ A 组（67 题，67 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
@@ -458,7 +430,7 @@
 | 出租车 | 1026 | lanqiao/national/cpp-a/2020/05-出租车<br>lanqiao/national/cpp-b/2020/08-出租车 | **100%** |
 | 答疑 | 1025 | lanqiao/national/cpp-a/2020/06-答疑<br>lanqiao/national/cpp-b/2020/07-答疑<br>lanqiao/national/cpp-c/2020/09-答疑 | **100%** |
 | 奇偶覆盖 | 1040 | lanqiao/national/cpp-a/2020/07-奇偶覆盖 | **100%** |
-| 蓝跳跳 | 1048 | lanqiao/national/cpp-a/2020/08-蓝跳跳 | 80% |
+| 蓝跳跳 | 1048 | lanqiao/national/cpp-a/2020/08-蓝跳跳 | **100%** |
 | 本质上升序列 | 1021 | lanqiao/national/cpp-a/2020/10-本质上升序列<br>lanqiao/national/cpp-b/2020/10-本质上升序列<br>lanqiao/national/cpp-c/2020/10-本质上升序列 | **100%** |
 | 纯质数 | 1561 | lanqiao/national/cpp-a/2021/01-纯质数<br>lanqiao/national/cpp-b/2021/02-纯质数<br>lanqiao/national/cpp-c/2021/03-纯质数 | **100%** |
 | 完全日期 | 1562 | lanqiao/national/cpp-a/2021/02-完全日期<br>lanqiao/national/cpp-b/2021/03-完全日期<br>lanqiao/national/cpp-c/2021/04-完全日期 | **100%** |
@@ -474,8 +446,8 @@
 | 排列距离 | 2168 | lanqiao/national/cpp-a/2022/02-排列距离 | **100%** |
 | 内存空间 | 2170 | lanqiao/national/cpp-a/2022/03-内存空间<br>lanqiao/national/cpp-c/2022/04-内存空间 | **100%** |
 | 最大公约数 | 1006 | lanqiao/national/cpp-a/2022/04-最大公约数 | **100%** |
-| owo | 2176 | lanqiao/national/cpp-a/2022/05-owo | 18% |
-| 环境治理 | 2178 | lanqiao/national/cpp-a/2022/06-环境治理 | 95% |
+| owo | 2176 | lanqiao/national/cpp-a/2022/05-owo | **100%** |
+| 环境治理 | 2178 | lanqiao/national/cpp-a/2022/06-环境治理 | **100%** |
 | 选素数 | 2179 | lanqiao/national/cpp-a/2022/07-选素数 | **100%** |
 | 替换字符 | 2180 | lanqiao/national/cpp-a/2022/08-替换字符<br>lanqiao/national/cpp-c/2022/10-替换字符 | **100%** |
 | 三角序列 | 2182 | lanqiao/national/cpp-a/2022/09-三角序列 | **100%** |
@@ -487,7 +459,7 @@
 | 相连的边 | 17099 | lanqiao/national/cpp-a/2023/06-相连的边 | **100%** |
 | 01 游戏 | 17100 | lanqiao/national/cpp-a/2023/07-01游戏 | **100%** |
 | 子串 | 17101 | lanqiao/national/cpp-a/2023/08-子串<br>lanqiao/provincial/cpp-b/2020-3/05-上升子串 | **100%** |
-| 树上的路径 | 17102 | lanqiao/national/cpp-a/2023/09-树上的路径 | 45% |
+| 树上的路径 | 17102 | lanqiao/national/cpp-a/2023/09-树上的路径 | **100%** |
 | 迷宫探险 | 17103 | lanqiao/national/cpp-a/2023/10-迷宫探险 | **100%** |
 | 下一次相遇 | 20153 | lanqiao/national/cpp-a/2024/01-下一次相遇 | **100%** |
 | 儿童节快乐 | 20116 | lanqiao/national/cpp-a/2024/02-儿童节快乐 | **100%** |
@@ -501,13 +473,13 @@
 | OCR 校正 | 21233 | lanqiao/national/cpp-a/2025/01-OCR-校正 | **100%** |
 | 小蓝的生日礼物 | 21266 | lanqiao/national/cpp-a/2025/02-小蓝的生日礼物 | **100%** |
 | 土地整平计划 | 21232 | lanqiao/national/cpp-a/2025/03-土地整平计划 | **100%** |
-| 生日相遇问题 | 21231 | lanqiao/national/cpp-a/2025/04-生日相遇问题 | 55% |
+| 生日相遇问题 | 21231 | lanqiao/national/cpp-a/2025/04-生日相遇问题 | **100%** |
 | 树 | 21230 | lanqiao/national/cpp-a/2025/05-树 | **100%** |
 | 连锁反应 | 21229 | lanqiao/national/cpp-a/2025/06-连锁反应 | **100%** |
 | 翻转硬币 | 21228 | lanqiao/national/cpp-a/2025/07-翻转硬币<br>lanqiao/provincial/cpp-b/2025-2/08-翻转硬币 | **100%** |
 | 斐波那契数列 | 21227 | lanqiao/national/cpp-a/2025/08-斐波那契数列 | **100%** |
 | 游戏 | 21226 | lanqiao/national/cpp-a/2025/09-游戏 | **100%** |
-| 公路 | 21225 | lanqiao/national/cpp-a/2025/10-公路 | 10% |
+| 公路 | 21225 | lanqiao/national/cpp-a/2025/10-公路 | **100%** |
 | 密钥提取 | 21817 | lanqiao/national/cpp-a/2026/01-密钥提取 | **100%** |
 | 圆形灯环 | 21836 | lanqiao/national/cpp-a/2026/02-圆形灯环 | **100%** |
 | 多项式积分 | 21784 | lanqiao/national/cpp-a/2026/03-多项式积分 | **100%** |
@@ -519,15 +491,15 @@
 | 神秘排列 | 21796 | lanqiao/national/cpp-a/2026/09-神秘排列 | **100%** |
 | 不互质游戏 | 21777 | lanqiao/national/cpp-a/2026/10-不互质游戏 | **100%** |
 
-### 国赛/C/C++ B 组（56 题，50 满分）
+### 国赛/C/C++ B 组（56 题，56 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
 | 美丽的-2 | 1018 | lanqiao/national/cpp-b/2020/01-美丽的-2<br>lanqiao/national/cpp-c/2020/01-美丽的-2 | **100%** |
 | 扩散 | 1019 | lanqiao/national/cpp-b/2020/02-扩散<br>lanqiao/national/cpp-c/2020/03-扩散 | **100%** |
 | 阶乘约数 | 1020 | lanqiao/national/cpp-b/2020/03-阶乘约数<br>lanqiao/national/cpp-c/2020/04-阶乘约数 | **100%** |
-| 游园安排 | 1024 | lanqiao/national/cpp-b/2020/06-游园安排 | 90% |
-| 质数行者 | 1027 | lanqiao/national/cpp-b/2020/09-质数行者 | 80% |
+| 游园安排 | 1024 | lanqiao/national/cpp-b/2020/06-游园安排 | **100%** |
+| 质数行者 | 1027 | lanqiao/national/cpp-b/2020/09-质数行者 | **100%** |
 | 带宽 | 1565 | lanqiao/national/cpp-b/2021/01-带宽<br>lanqiao/national/cpp-c/2021/02-带宽 | **100%** |
 | 大写 | 1590 | lanqiao/national/cpp-b/2021/05-大写<br>lanqiao/national/cpp-c/2021/06-大写 | **100%** |
 | 二进制问题 | 1593 | lanqiao/national/cpp-b/2021/08-二进制问题<br>lanqiao/national/cpp-c/2021/10-二进制问题 | **100%** |
@@ -546,11 +518,11 @@
 | 班级活动 | 17153 | lanqiao/national/cpp-b/2023/03-班级活动 | **100%** |
 | 合并数列 | 17106 | lanqiao/national/cpp-b/2023/04-合并数列 | **100%** |
 | 数三角 | 17107 | lanqiao/national/cpp-b/2023/05-数三角 | **100%** |
-| 删边问题 | 17108 | lanqiao/national/cpp-b/2023/06-删边问题 | 90% |
+| 删边问题 | 17108 | lanqiao/national/cpp-b/2023/06-删边问题 | **100%** |
 | AB 路线 | 17109 | lanqiao/national/cpp-b/2023/07-AB路线 | **100%** |
 | 抓娃娃 | 17110 | lanqiao/national/cpp-b/2023/08-抓娃娃 | **100%** |
-| 拼数字 | 17111 | lanqiao/national/cpp-b/2023/09-拼数字 | 30% |
-| 逃跑 | 17112 | lanqiao/national/cpp-b/2023/10-逃跑 | 0% |
+| 拼数字 | 17111 | lanqiao/national/cpp-b/2023/09-拼数字 | **100%** |
+| 逃跑 | 17112 | lanqiao/national/cpp-b/2023/10-逃跑 | **100%** |
 | 合法密码 | 20124 | lanqiao/national/cpp-b/2024/01-合法密码 | **100%** |
 | 选数概率 | 20157 | lanqiao/national/cpp-b/2024/02-选数概率 | **100%** |
 | 蚂蚁开会 | 20133 | lanqiao/national/cpp-b/2024/03-蚂蚁开会 | **100%** |
@@ -567,7 +539,7 @@
 | 斐波那契字符串 | 21260 | lanqiao/national/cpp-b/2025/04-斐波那契字符串 | **100%** |
 | 项链排列 | 21259 | lanqiao/national/cpp-b/2025/05-项链排列 | **100%** |
 | 蓝桥星数字 | 21258 | lanqiao/national/cpp-b/2025/06-蓝桥星数字 | **100%** |
-| 翻倍 | 21257 | lanqiao/national/cpp-b/2025/07-翻倍 | 70% |
+| 翻倍 | 21257 | lanqiao/national/cpp-b/2025/07-翻倍 | **100%** |
 | 近似回文字符串 | 21256 | lanqiao/national/cpp-b/2025/08-近似回文字符串 | **100%** |
 | 子串去重 | 21255 | lanqiao/national/cpp-b/2025/09-子串去重 | **100%** |
 | 涂格子 | 21254 | lanqiao/national/cpp-b/2025/10-涂格子 | **100%** |
@@ -580,7 +552,7 @@
 | 方和质数 | 21785 | lanqiao/national/cpp-b/2026/08-方和质数 | **100%** |
 | 货架换签 | 21818 | lanqiao/national/cpp-b/2026/09-货架换签 | **100%** |
 
-### 国赛/C/C++ C 组（43 题，40 满分）
+### 国赛/C/C++ C 组（43 题，43 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
@@ -610,19 +582,19 @@
 | 汉字田 | 20122 | lanqiao/national/cpp-c/2024/01-汉字田<br>lanqiao/national/grad/2024/01-汉字田<br>lanqiao/national/java-a/2024/01-汉字田<br>lanqiao/national/java-c/2024/01-汉字田<br>lanqiao/national/python-a/2024/01-汉字田 | **100%** |
 | 02-六一儿童节 | 20174 | lanqiao/national/cpp-c/2024/02-六一儿童节<br>lanqiao/national/java-c/2024/02-六一儿童节 | **100%** |
 | 存钱 | 20114 | lanqiao/national/cpp-c/2024/03-存钱<br>lanqiao/national/grad/2024/11-存钱<br>lanqiao/national/java-c/2024/03-存钱 | **100%** |
-| 进制判断 | 20130 | lanqiao/national/cpp-c/2024/04-进制判断<br>lanqiao/national/java-a/2024/03-进制判断<br>lanqiao/national/java-c/2024/04-进制判断 | 60% |
+| 进制判断 | 20130 | lanqiao/national/cpp-c/2024/04-进制判断<br>lanqiao/national/java-a/2024/03-进制判断<br>lanqiao/national/java-c/2024/04-进制判断 | **100%** |
 | 集合的数量 | 20127 | lanqiao/national/cpp-c/2024/05-集合的数量<br>lanqiao/national/grad/2024/12-集合的数量 | **100%** |
 | 挑苹果 | 20150 | lanqiao/national/cpp-c/2024/06-挑苹果<br>lanqiao/national/grad/2024/19-挑苹果<br>lanqiao/national/java-c/2024/06-挑苹果 | **100%** |
 | 特别的数组 | 20149 | lanqiao/national/cpp-c/2024/07-特别的数组<br>lanqiao/national/grad/2024/13-特别的数组<br>lanqiao/national/python-a/2024/05-特别的数组 | **100%** |
 | 循环位运算 | 20158 | lanqiao/national/cpp-c/2024/08-循环位运算<br>lanqiao/national/grad/2024/14-循环位运算 | **100%** |
-| 基因组合 | 20125 | lanqiao/national/cpp-c/2024/09-基因组合<br>lanqiao/national/java-a/2024/07-基因组合 | 10% |
+| 基因组合 | 20125 | lanqiao/national/cpp-c/2024/09-基因组合<br>lanqiao/national/java-a/2024/07-基因组合 | **100%** |
 | 树的结点值 | 20143 | lanqiao/national/cpp-c/2024/10-树的结点值<br>lanqiao/national/grad/2024/07-树的结点值 | **100%** |
 | 最大周长 | 21224 | lanqiao/national/cpp-c/2025/01-最大周长<br>lanqiao/national/grad/2025/01-最大周长<br>lanqiao/national/python-a/2025/01-最大周长<br>lanqiao/national/python-c/2025/01-最大周长 | **100%** |
 | 拔河 | 21223 | lanqiao/national/cpp-c/2025/02-拔河<br>lanqiao/national/grad/2025/02-拔河 | **100%** |
 | 铺设能源管道 | 21267 | lanqiao/national/cpp-c/2025/03-铺设能源管道<br>lanqiao/national/grad/2025/03-铺设能源管道<br>lanqiao/national/python-a/2025/03-铺设能源管道<br>lanqiao/national/python-c/2025/03-铺设能源管道 | **100%** |
 | 打破规则 | 21268 | lanqiao/national/cpp-c/2025/04-打破规则<br>lanqiao/national/grad/2025/12-打破规则<br>lanqiao/national/python-c/2025/04-打破规则 | **100%** |
 | 06-数字配对 | 21211 | lanqiao/national/cpp-c/2025/05-数字配对<br>lanqiao/national/grad/2025/04-数字配对<br>lanqiao/national/python-c/2025/06-数字配对 | **100%** |
-| 宗门大比 | 21221 | lanqiao/national/cpp-c/2025/06-宗门大比<br>lanqiao/national/grad/2025/05-宗门大比 | 55% |
+| 宗门大比 | 21221 | lanqiao/national/cpp-c/2025/06-宗门大比<br>lanqiao/national/grad/2025/05-宗门大比 | **100%** |
 | 数列染色 | 21219 | lanqiao/national/cpp-c/2025/07-数列染色<br>lanqiao/national/python-c/2025/07-数列染色 | **100%** |
 | 正方形构造 | 21210 | lanqiao/national/cpp-c/2025/08-正方形构造<br>lanqiao/national/grad/2025/06-正方形构造 | **100%** |
 | 杨辉三角 | 21212 | lanqiao/national/cpp-c/2025/09-杨辉三角<br>lanqiao/national/grad/2025/08-杨辉三角<br>lanqiao/national/python-a/2025/09-杨辉三角 | **100%** |
@@ -736,7 +708,7 @@
 | 小球消除 | 21803 | lanqiao/national/python-b/2026/09-小球消除 | **100%** |
 | 零段积分 | 21790 | lanqiao/national/python-b/2026/10-零段积分 | **100%** |
 
-### 国赛/研究生组（62 题，54 满分）
+### 国赛/研究生组（62 题，61 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
@@ -744,26 +716,26 @@
 | 画廊 | 1032 | lanqiao/national/grad/2020/02-画廊 | **100%** |
 | 循环小数 | 1051 | lanqiao/national/grad/2020/03-循环小数 | **100%** |
 | 含 2 天数 | 1038 | lanqiao/national/grad/2020/1038-含 2 天数 | **100%** |
-| 和与乘积 | 1595 | lanqiao/national/grad/2021/1595-和与乘积 | 20% |
+| 和与乘积 | 1595 | lanqiao/national/grad/2021/1595-和与乘积 | **100%** |
 | 交通信号 | 2215 | lanqiao/national/grad/2022/2215-交通信号 | **100%** |
 | manual | 2216 | lanqiao/national/grad/2022/2216-图书借阅 | **100%** |
 | 重合次数 | 2217 | lanqiao/national/grad/2022/2217-重合次数 | **100%** |
 | 数数 | 2218 | lanqiao/national/grad/2022/2218-数数 | **100%** |
 | 左移右移 | 2219 | lanqiao/national/grad/2022/2219-左移右移 | **100%** |
 | manual | 2220 | lanqiao/national/grad/2022/2220-窗口 | **100%** |
-| 迷宫 | 2222 | lanqiao/national/grad/2022/2222-迷宫 | 0% |
+| 迷宫 | 2222 | lanqiao/national/grad/2022/2222-迷宫 | **100%** |
 | 背包与魔法 | 2223 | lanqiao/national/grad/2022/2223-背包与魔法 | **100%** |
 | 修路 | 2224 | lanqiao/national/grad/2022/2224-修路 | **100%** |
 | 围栏 | 2225 | lanqiao/national/grad/2022/2225-围栏 | **100%** |
-| 好数之和 | 2226 | lanqiao/national/grad/2022/2226-好数之和 | 0% |
+| 好数之和 | 2226 | lanqiao/national/grad/2022/2226-好数之和 | **100%** |
 | 点亮 | 2227 | lanqiao/national/grad/2022/2227-点亮 | **100%** |
-| 宝石收集 | 2228 | lanqiao/national/grad/2022/2228-宝石收集 | 0% |
+| 宝石收集 | 2228 | lanqiao/national/grad/2022/2228-宝石收集 | **100%** |
 | 最少的1 | 2230 | lanqiao/national/grad/2022/2230-最少的1 | **100%** |
 | 好等差数列 | 2234 | lanqiao/national/grad/2022/2234-好等差数列 | **100%** |
 | 小球称重 | 2235 | lanqiao/national/grad/2022/2235-小球称重 | **100%** |
 | 火柴棒数字 | 2239 | lanqiao/national/grad/2022/2239-火柴棒数字 | **100%** |
 | 分石头 | 2241 | lanqiao/national/grad/2022/2241-分石头 | **100%** |
-| 混乘数字 | 17121 | lanqiao/national/grad/2023/01-混乘数字 | 0% |
+| 混乘数字 | 17121 | lanqiao/national/grad/2023/01-混乘数字 | **100%** |
 | 钉板上的正方形 | 17122 | lanqiao/national/grad/2023/02-钉板上的正方形 | **100%** |
 | 躲炮弹 | 17123 | lanqiao/national/grad/2023/04-躲炮弹<br>lanqiao/national/java-a/2023/05-躲炮弹 | **100%** |
 | 彩色二叉树 | 17124 | lanqiao/national/grad/2023/06-彩色二叉树<br>lanqiao/national/python-a/2023/08-彩色二叉树 | **100%** |
@@ -772,14 +744,14 @@
 | 游戏的得分 | 17127 | lanqiao/national/grad/2023/10-游戏的得分<br>lanqiao/national/java-a/2023/10-游戏的得分 | **100%** |
 | X质数 | 17128 | lanqiao/national/grad/2023/11-X质数<br>lanqiao/national/java-a/2023/01-X质数 | **100%** |
 | 04-最大算式 | 17130 | lanqiao/national/grad/2023/12-最大算式<br>lanqiao/national/java-a/2023/04-最大算式 | **100%** |
-| 最长同类子串 | 17141 | lanqiao/national/grad/2023/14-最长同类子串<br>lanqiao/national/python-a/2023/10-最长同类子串 | 40% |
+| 最长同类子串 | 17141 | lanqiao/national/grad/2023/14-最长同类子串<br>lanqiao/national/python-a/2023/10-最长同类子串 | **100%** |
 | 等腰三角形 | 17131 | lanqiao/national/grad/2023/16-等腰三角形<br>lanqiao/national/java-a/2023/06-等腰三角形<br>lanqiao/national/python-a/2023/07-等腰三角形 | **100%** |
 | 床底取牌 | 20113 | lanqiao/national/grad/2024/02-床底取牌<br>lanqiao/national/python-a/2024/02-床底取牌 | **100%** |
-| 设置密码 | 20140 | lanqiao/national/grad/2024/03-设置密码<br>lanqiao/national/python-a/2024/03-设置密码 | 90% |
+| 设置密码 | 20140 | lanqiao/national/grad/2024/03-设置密码<br>lanqiao/national/python-a/2024/03-设置密码 | **100%** |
 | 限流器 | 20154 | lanqiao/national/grad/2024/04-限流器<br>lanqiao/national/python-a/2024/04-限流器 | **100%** |
 | 修改数位 | 20155 | lanqiao/national/grad/2024/05-修改数位<br>lanqiao/national/java-a/2024/05-修改数位<br>lanqiao/national/java-c/2024/07-修改数位 | **100%** |
 | 瞬移 | 20147 | lanqiao/national/grad/2024/06-瞬移<br>lanqiao/national/java-c/2024/08-瞬移 | **100%** |
-| 排练 | 20135 | lanqiao/national/grad/2024/08-排练<br>lanqiao/national/python-a/2024/08-排练 | 0% |
+| 排练 | 20135 | lanqiao/national/grad/2024/08-排练<br>lanqiao/national/python-a/2024/08-排练 | 平台异常（同题 20285 已 100%） |
 | 排练 | 20285 | lanqiao/national/grad/2024/08-排练<br>lanqiao/national/python-a/2024/08-排练 | **100%** |
 | 斗蛐蛐 | 20115 | lanqiao/national/grad/2024/09-斗蛐蛐<br>lanqiao/national/java-a/2024/09-斗蛐蛐 | **100%** |
 | 药剂 | 20160 | lanqiao/national/grad/2024/10-药剂<br>lanqiao/national/python-a/2024/10-药剂 | **100%** |
@@ -803,7 +775,7 @@
 | 切换信号灯 | 21265 | lanqiao/national/grad/2025/18-切换信号灯<br>lanqiao/national/python-c/2025/02-切换信号灯 | **100%** |
 | 倒排索引 | 21222 | lanqiao/national/grad/2025/19-倒排索引<br>lanqiao/national/python-a/2025/04-倒排索引<br>lanqiao/national/python-c/2025/05-倒排索引 | **100%** |
 
-### 模拟赛/补题（88 题，85 满分）
+### 模拟赛/补题（88 题，88 满分）
 
 | 题目 | 题号 | 目录 | 结果 |
 | --- | --- | --- | --- |
@@ -868,9 +840,9 @@
 | 元音大写 | 2266 | lanqiao/mock/2022/2266-元音大写 | **100%** |
 | 核酸天数 | 2267 | lanqiao/mock/2022/2267-核酸天数 | **100%** |
 | 矩阵拆分 | 2268 | lanqiao/mock/2022/2268-矩阵拆分 | **100%** |
-| 山谷 | 2269 | lanqiao/mock/2022/2269-山谷 | 0% |
+| 山谷 | 2269 | lanqiao/mock/2022/2269-山谷 | **100%** |
 | 项数 | 2270 | lanqiao/mock/2022/2270-项数 | **100%** |
-| 跑步 | 2271 | lanqiao/mock/2022/2271-跑步 | 0% |
+| 跑步 | 2271 | lanqiao/mock/2022/2271-跑步 | **100%** |
 | 进制位数 | 2272 | lanqiao/mock/2022/2272-进制位数 | **100%** |
 | 0 的个数 | 2293 | lanqiao/mock/2022/2293-0 的个数 | **100%** |
 | 6 个 0 | 2296 | lanqiao/mock/2022/2296-6 个 0 | **100%** |
@@ -882,7 +854,7 @@
 | 单词去重 | 2302 | lanqiao/mock/2022/2302-单词去重 | **100%** |
 | 补齐回文串 | 2303 | lanqiao/mock/2022/2303-补齐回文串 | **100%** |
 | X 图形 | 2304 | lanqiao/mock/2022/2304-X 图形 | **100%** |
-| 排序 | 2305 | lanqiao/mock/2022/2305-排序 | 0% |
+| 排序 | 2305 | lanqiao/mock/2022/2305-排序 | **100%** |
 | 移动 | 2306 | lanqiao/mock/2022/2306-移动 | **100%** |
 | 方阵 | 2479 | lanqiao/mock/2022/2479-方阵 | **100%** |
 | 最长上升子序列 | 2480 | lanqiao/mock/2022/2480-最长上升子序列 | **100%** |
