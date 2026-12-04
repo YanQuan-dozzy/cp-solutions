@@ -73,3 +73,10 @@ $$n'=10a+b-\operatorname{digitSum}(a)-b=10a-\operatorname{digitSum}(a).$$
 
 - `sol.java`
 - `samples/official1.in` / `.out`
+
+## 多语言实测
+
+- 本目录语言（Java）：**100% 通过**（2026-12-04 实测，`pass_rate=100`，57 ms / 38256 KB）
+- 同题 C++：100% 通过（同题 C++ 实测结论，见「OJ 实测」）
+- 同题 Python3：**未满分 60%**（2026-12-04 实测，待修）
+- 同一道题在不同语言场次各存一份本语言实现，语言间结论独立实测；未满分的语言以本段为准。

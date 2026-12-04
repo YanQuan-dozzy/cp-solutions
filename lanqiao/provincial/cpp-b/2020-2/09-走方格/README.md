@@ -62,3 +62,9 @@ g++ -std=c++20 -O2 -o sol sol.cpp
 - `sol.cpp` —— $O(nm)$ 网格 DP
 - `samples/sample1.in` / `.out` —— $3 \times 4$
 - `samples/sample2.in` / `.out` —— $30 \times 29$（接近最大规模）
+
+## 多语言实测
+
+- 本目录语言（C++）：100% 通过（同题 C++ 实测结论，见「OJ 实测」）
+- 同题 Python3：**100% 通过**（2026-12-04 实测，`pass_rate=100`，15 ms / 9560 KB）
+- 同一道题在不同语言场次各存一份本语言实现，语言间结论独立实测；未满分的语言以本段为准。

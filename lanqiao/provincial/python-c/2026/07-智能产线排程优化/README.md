@@ -178,3 +178,9 @@ python sol.py < samples/official2.in   # 60
 
 - `sol.py`
 - `samples/official1.in` / `.out`、`samples/official2.in` / `.out`
+
+## 多语言实测
+
+- 本目录语言（Python3）：**未满分 65%**（2026-12-04 实测，待修）
+- 同题 Java：**100% 通过**（2026-12-04 实测，`pass_rate=100`，56 ms / 42816 KB）
+- 同一道题在不同语言场次各存一份本语言实现，语言间结论独立实测；未满分的语言以本段为准。

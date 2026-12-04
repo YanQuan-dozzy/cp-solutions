@@ -90,3 +90,10 @@ javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
 
 - `sol.java`
 - `samples/official1.in` / `.out`
+
+## 多语言实测
+
+- 本目录语言（Java）：**100% 通过**（2026-12-04 实测，`pass_rate=100`，66 ms / 42376 KB）
+- 同题 C++：100% 通过（同题 C++ 实测结论，见「OJ 实测」）
+- 同题 Python3：**100% 通过**（2026-12-04 实测，`pass_rate=100`，17 ms / 9092 KB）
+- 同一道题在不同语言场次各存一份本语言实现，语言间结论独立实测；未满分的语言以本段为准。

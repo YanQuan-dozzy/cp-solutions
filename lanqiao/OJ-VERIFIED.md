@@ -27,6 +27,51 @@
 - **历史未满分 34 题**：33 题已在 OJ 复测到 `pass_rate=100`（其中 `21628` 先 20% 后满分，`1024 游园安排` 原 `tail[]` 版只保证「某个」LIS、不保证字典序最小，改为按起点长度 + 排名线段树贪心重建后满分）；`20135 排练` 为平台侧坏题号。
 - 踩坑：题解区抓取会串题（如 `1024` 拿到的是逆序对题解），提交前必须先用官方样例本地跑一遍，样例不过直接丢弃候选。
 
+## 各语言实现验真（2026-12-04）
+
+同一道题在不同语言场次目录各存一份**本语言实现**，语言间独立提交验真，不因 C++ 通过就认为 Java/Python 也通过。
+
+- Java：69 题中 66 题 100%、3 题未满分、0 题未复测
+- Python3：77 题中 59 题 100%、10 题未满分、8 题未复测
+- C++：全量已在前一轮逐题实测（见上方汇总）
+
+### 未满分的语言实现（13 项，已在对应场次目录 README 记录）
+
+| 题目 | 题号 | 语言 | 得分 | 目录 |
+| --- | --- | --- | --- | --- |
+| 特殊日期 | 3495 | Java | 0% | lanqiao/provincial/java-a/2023/01-特殊日期 |
+| 特殊日期 | 3495 | Python3 | 0% | lanqiao/provincial/python-a/2023/01-特殊日期 |
+| 智能产线排程优化 | 21625 | Python3 | 65% | lanqiao/provincial/python-c/2026/07-智能产线排程优化 |
+| 整数变换 | 17151 | Python3 | 60% | lanqiao/national/python-a/2023/03-整数变换 |
+| 进制判断 | 20130 | Java | 60% | lanqiao/national/java-a/2024/03-进制判断<br>lanqiao/national/java-c/2024/04-进制判断 |
+| 基因组合 | 20125 | Java | 10% | lanqiao/national/java-a/2024/07-基因组合 |
+| 彩色二叉树 | 17124 | Python3 | 45% | lanqiao/national/python-a/2023/08-彩色二叉树 |
+| 等腰三角形 | 17131 | Python3 | 65% | lanqiao/national/python-a/2023/07-等腰三角形 |
+| 最长同类子串 | 17141 | Python3 | 40% | lanqiao/national/python-a/2023/10-最长同类子串 |
+| 设置密码 | 20140 | Python3 | 90% | lanqiao/national/python-a/2024/03-设置密码 |
+| 排练 | 20135 | Python3 | 0% | lanqiao/national/python-a/2024/08-排练 |
+| 数字与留言 | 20175 | Python3 | 0% | lanqiao/national/python-a/2024/09-数字与留言 |
+| 记事本 | 20128 | Python3 | 45% | lanqiao/national/python-a/2024/06-记事本 |
+
+说明：
+
+- `3495 特殊日期`：Java/Python 目录归档的是**数位和版**（试卷 `paper/3871/problem/2408`，答案 70910），题库题号 `3495` 的判题数据是**年月日整除版**（答案 35813063，已在 `lanqiao/extra/2023/3495-特殊日期/` 100%），0% 属题号错挂，不是代码错。
+- `20135 排练`：平台判题端异常（同题 `20285` 已 100%）。
+- 其余各项是**该语言实现本身没到 100%**（多为 Python 大用例超时、边界未覆盖），下一步按同题 AC 的分支改写后重测。
+
+### 未复测（8 项，验证暂停，未下结论）
+
+| 题目 | 题号 | 语言 | 目录 |
+| --- | --- | --- | --- |
+| 网络流量监控 | 21218 | Python3 | lanqiao/national/python-a/2025/08-网络流量监控 |
+| 上升序列构造 | 21220 | Python3 | lanqiao/national/python-a/2025/05-上升序列构造 |
+| 哨兵 | 21214 | Python3 | lanqiao/national/python-a/2025/06-哨兵 |
+| 巡逻 | 21213 | Python3 | lanqiao/national/python-a/2025/07-巡逻<br>lanqiao/national/python-c/2025/08-巡逻 |
+| 耗时最短的路径 | 21208 | Python3 | lanqiao/national/python-c/2025/09-耗时最短的路径 |
+| 心意 | 21216 | Python3 | lanqiao/national/python-a/2025/10-心意 |
+| 切换信号灯 | 21265 | Python3 | lanqiao/national/python-c/2025/02-切换信号灯 |
+| 倒排索引 | 21222 | Python3 | lanqiao/national/python-a/2025/04-倒排索引<br>lanqiao/national/python-c/2025/05-倒排索引 |
+
 ## 全量索引
 
 ### 省赛/C/C++ A 组（72 题，72 满分）

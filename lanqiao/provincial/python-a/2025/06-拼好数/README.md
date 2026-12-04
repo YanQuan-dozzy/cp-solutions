@@ -98,3 +98,10 @@ python3 sol.py < samples/official2.in   # 2
 - `sol.py`
 - `samples/official1.in` / `.out`（3 个 66 → 1）
 - `samples/official2.in` / `.out`（7 个数 → 2）
+
+## 多语言实测
+
+- 本目录语言（Python3）：**100% 通过**（2026-12-04 实测，`pass_rate=100`，14 ms / 9564 KB）
+- 同题 C++：100% 通过（同题 C++ 实测结论，见「OJ 实测」）
+- 同题 Java：**100% 通过**（2026-12-04 实测，`pass_rate=100`，54 ms / 38272 KB）
+- 同一道题在不同语言场次各存一份本语言实现，语言间结论独立实测；未满分的语言以本段为准。
