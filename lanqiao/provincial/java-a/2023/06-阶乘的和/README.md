@@ -76,6 +76,6 @@ javac -encoding UTF-8 -d . sol.java && java sol < samples/official1.in
 
 ## 多语言实测
 
-- 本目录语言（Java）：**100% 通过**（2026-12-04 实测，`pass_rate=100`，67 ms / 38696 KB）
-- 同题 Python3：**100% 通过**（2026-12-04 实测，`pass_rate=100`，14 ms / 9536 KB）
+- 本目录语言（Java）：**100% 通过**（`pass_rate=100`，67 ms / 38696 KB）
+- 同题 Python3：**100% 通过**（`pass_rate=100`，14 ms / 9536 KB）
 - 同一道题在不同语言场次各存一份本语言实现，语言间结论独立实测；未满分的语言以本段为准。

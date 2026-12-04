@@ -59,7 +59,7 @@
 - 实测对象：题号 `2205` 的 C++ 实现（`sol.cpp`）；结论按题记，同一题在其他组别目录的副本不重复提交。
 - 提分路径：结果填空题；用确定性 Miller-Rabin 独立复算得 342693，与程序输出一致（可复算路径见「验证」，非打表）。
 - 判题数据：`samples/judge*.in|out` 共 1 组（平台「下载输入/输出数据」）。
-- 本地复现（2026-12）：judge 1/1 通过，无 official/sample 回归数据；常量 342693 由 .tmp_lanqiao/mr_count.cpp 在官方 primes.txt 上独立复算得到（公开题解同值），平台 judge 数据为占位输入。
+- 本地复现：judge 1/1 通过，无 official/sample 回归数据；常量 342693 由 .tmp_lanqiao/mr_count.cpp 在官方 primes.txt 上独立复算得到（公开题解同值），平台 judge 数据为占位输入。
 
 
 ## 文件
