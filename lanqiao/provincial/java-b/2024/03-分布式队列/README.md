@@ -118,8 +118,6 @@ $2$： $\left\lbrack {1,2,1}\right\rbrack$
 `add` 让 `mainLen` 加一；`sync f` 在 `synced[f] < mainLen` 时让它加一；`query` 输出
 $\min\{\text{mainLen},\ \text{synced}[1..N-1]\}$。
 
-（做法参考：公开题解都是「记录每个副节点已同步个数、查询取最小值」）
-
 ## 实现要点
 
 - 输入没有结束标志，循环读到 `EOF` 为止。

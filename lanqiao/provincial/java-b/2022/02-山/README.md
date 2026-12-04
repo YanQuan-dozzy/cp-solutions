@@ -47,7 +47,7 @@ javac -encoding UTF-8 -d . sol.java && java sol
 # 3138
 ```
 
-枚举前缀得到 3138，与逐个数暴力判定的结果一致；网络题解（[尘封的CPU·Java B 组第二部分](https://blog.csdn.net/kndjg/article/details/137609375)、[幻梦的博客](https://mysticaldream.github.io/2022/04/13th-lanqiao/)）给出的官方答案也是 3138（做法参考：幻梦的博客第 4 种解法「枚举前一半」）。
+枚举前缀得到 3138，与逐个数暴力判定的结果一致；网络题解（[尘封的CPU·Java B 组第二部分](https://blog.csdn.net/kndjg/article/details/137609375)、[幻梦的博客](https://mysticaldream.github.io/2022/04/13th-lanqiao/)）给出的官方答案也是 3138。
 
 ## 文件
 

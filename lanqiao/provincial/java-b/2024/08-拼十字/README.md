@@ -72,8 +72,6 @@ $$\text{合法数}=\underbrace{\sum_{c'}\bigl(\text{cnt}[c']-\text{prefix}_{c'}(
 
 总复杂度 $O(N\log W)$。
 
-（做法参考：公开题解为「按长度排序 + 树状数组统计宽度」，本题按颜色拆成三棵树状数组）
-
 ## 实现要点
 
 - 排序用 `Integer[]` 下标数组按 `l` 比较。

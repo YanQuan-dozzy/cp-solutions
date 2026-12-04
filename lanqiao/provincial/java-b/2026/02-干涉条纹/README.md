@@ -33,7 +33,7 @@ $\max(0, S-B) \le a \le \min(A, S)$，因此方案数为
 - $A < S \le A+B$：$A+B-S+1$
 
 把 $k$ 从 $0$ 扫到 $\lfloor\sqrt{A+B}\rfloor \approx 6.37 \times 10^6$ 累加即可，答案 $315082704$
-（与洛谷题解、牛客赛后复盘一致）。
+。
 
 ## 实现要点
 

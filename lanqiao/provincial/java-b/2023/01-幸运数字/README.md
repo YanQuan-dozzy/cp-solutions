@@ -39,7 +39,7 @@ javac -encoding UTF-8 -d . sol.java && java sol
 # 215040
 ```
 
-另用 Python 独立枚举复核，结果一致（与网上题解答案 215040 相同）。
+另用 Python 独立枚举复核，结果一致（
 
 ## 文件
 

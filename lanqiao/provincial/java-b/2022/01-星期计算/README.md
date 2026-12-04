@@ -43,7 +43,7 @@ javac -encoding UTF-8 -d . sol.java && java sol
 # 7
 ```
 
-两种算法互相印证：用费马式化简得 $20^{22}\equiv 1$，用 22 次循环取模也得 1；$6+1=7$。网络题解（如 [软市·第十三届蓝桥杯 JVAB 组](https://www.iruanshi.com/news2/7378.html)、[幻梦的博客](https://mysticaldream.github.io/2022/04/13th-lanqiao/)）给出的答案同样是 7（做法参考：上述两篇题解的取模思路）。
+两种算法互相印证：用费马式化简得 $20^{22}\equiv 1$，用 22 次循环取模也得 1；$6+1=7$。网络题解（如 [软市·第十三届蓝桥杯 JVAB 组](https://www.iruanshi.com/news2/7378.html)、[幻梦的博客](https://mysticaldream.github.io/2022/04/13th-lanqiao/)）给出的答案同样是 7。
 
 ## 文件
 

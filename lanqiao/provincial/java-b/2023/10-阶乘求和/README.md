@@ -39,8 +39,6 @@ javac -encoding UTF-8 -d . sol.java && java sol
 # 420940313
 ```
 
-与网上题解答案 420940313 一致。
-
 ## 文件
 
 - `sol.java`
