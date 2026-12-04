@@ -31,46 +31,44 @@
 
 同一道题在不同语言场次目录各存一份**本语言实现**，语言间独立提交验真，不因 C++ 通过就认为 Java/Python 也通过。
 
-- Java：69 题中 66 题 100%、3 题未满分、0 题未复测
-- Python3：77 题中 59 题 100%、10 题未满分、8 题未复测
+- Java：69 题中 68 题 100%、1 题未满分（`3495` 题号错挂，非代码问题）、0 题未复测
+- Python3：77 题中 74 题 100%、3 题未满分（`21625` 真未满分；`20135` 平台判题端异常、`3495` 题号错挂，均非代码问题）、0 题未复测
 - C++：全量已在前一轮逐题实测（见上方汇总）
 
-### 未满分的语言实现（13 项，已在对应场次目录 README 记录）
+### 本轮（2026-12-04）返修并复测到 100% 的语言实现（9 项 / 10 个目录）
 
-| 题目 | 题号 | 语言 | 得分 | 目录 |
+| 题目 | 题号 | 语言 | 原得分 | 目录 | 修正要点 |
+| --- | --- | --- | --- | --- | --- |
+| 整数变换 | 17151 | Python3 | 60% | lanqiao/national/python-a/2023/03-整数变换 | 纯模拟 → 低 4 位分块跳跃（按 s(H) 惰性建块内跳跃表） |
+| 彩色二叉树 | 17124 | Python3 | 45% | lanqiao/national/python-a/2023/08-彩色二叉树 | BFS 染色 → 只记染色操作，查询倒序 + LCA 距离判定 |
+| 等腰三角形 | 17131 | Python3 | 65% | lanqiao/national/python-a/2023/07-等腰三角形 | 三类候选点枚举；候选 3 在断点表上用相邻差 O(1) 判定 + 逐步走位 |
+| 最长同类子串 | 17141 | Python3 | 40% | lanqiao/national/python-a/2023/10-最长同类子串 | 暴力枚举 → prev 距离编码 + 滚动哈希 + 二分 k |
+| 设置密码 | 20140 | Python3 | 90% | lanqiao/national/python-a/2024/03-设置密码 | 按行读入（密码可含空格）、字符类别严格按 ASCII 判定 |
+| 记事本 | 20128 | Python3 | 45% | lanqiao/national/python-a/2024/06-记事本 | 双栈模拟；修正删除个数为 0/超长时 `[-0:]` 误删全部 |
+| 数字与留言 | 20175 | Python3 | 0% | lanqiao/national/python-a/2024/09-数字与留言 | 数位 DP 求余数桶 + 三元组容斥；循环卷积用大整数打包一次算出 |
+| 进制判断 | 20130 | Java | 60% | lanqiao/national/java-a/2024/03-进制判断<br>lanqiao/national/java-c/2024/04-进制判断 | 唯一性必须按「进制个数」计，不能对数值去重 |
+| 基因组合 | 20125 | Java | 10% | lanqiao/national/java-a/2024/07-基因组合 | 01 字典树带子树计数，查询前把自身 −1 摘掉 |
+
+### 仍未满分的语言实现（3 项）
+
+| 题目 | 题号 | 语言 | 得分 | 原因 |
 | --- | --- | --- | --- | --- |
-| 特殊日期 | 3495 | Java | 0% | lanqiao/provincial/java-a/2023/01-特殊日期 |
-| 特殊日期 | 3495 | Python3 | 0% | lanqiao/provincial/python-a/2023/01-特殊日期 |
-| 智能产线排程优化 | 21625 | Python3 | 65% | lanqiao/provincial/python-c/2026/07-智能产线排程优化 |
-| 整数变换 | 17151 | Python3 | 60% | lanqiao/national/python-a/2023/03-整数变换 |
-| 进制判断 | 20130 | Java | 60% | lanqiao/national/java-a/2024/03-进制判断<br>lanqiao/national/java-c/2024/04-进制判断 |
-| 基因组合 | 20125 | Java | 10% | lanqiao/national/java-a/2024/07-基因组合 |
-| 彩色二叉树 | 17124 | Python3 | 45% | lanqiao/national/python-a/2023/08-彩色二叉树 |
-| 等腰三角形 | 17131 | Python3 | 65% | lanqiao/national/python-a/2023/07-等腰三角形 |
-| 最长同类子串 | 17141 | Python3 | 40% | lanqiao/national/python-a/2023/10-最长同类子串 |
-| 设置密码 | 20140 | Python3 | 90% | lanqiao/national/python-a/2024/03-设置密码 |
-| 排练 | 20135 | Python3 | 0% | lanqiao/national/python-a/2024/08-排练 |
-| 数字与留言 | 20175 | Python3 | 0% | lanqiao/national/python-a/2024/09-数字与留言 |
-| 记事本 | 20128 | Python3 | 45% | lanqiao/national/python-a/2024/06-记事本 |
+| 智能产线排程优化 | 21625 | Python3 | 65%（TLE） | 正解是 O(N·D²) 的 EDD + 二维 DP（N≤200、D≤1000，约 2×10⁸ 次转移），纯 CPython 常数过大；C++/Java 均 100%。待换算法或按评测机放宽再战 |
+| 特殊日期 | 3495 | Java / Python3 | 0% | 题号错挂：题库 `3495` 判的是「年月日整除」版（答案 35813063，`lanqiao/extra/2023/3495-特殊日期/` 已 100%），这两个目录归档的是「数位和」版（`paper/3871/problem/2408`，答案 70910） |
+| 排练 | 20135 | Python3 | 0% | 平台判题端异常（同题 `20285` 已 100%） |
 
-说明：
+### 已复测的原「未复测」8 项（全部 100%）
 
-- `3495 特殊日期`：Java/Python 目录归档的是**数位和版**（试卷 `paper/3871/problem/2408`，答案 70910），题库题号 `3495` 的判题数据是**年月日整除版**（答案 35813063，已在 `lanqiao/extra/2023/3495-特殊日期/` 100%），0% 属题号错挂，不是代码错。
-- `20135 排练`：平台判题端异常（同题 `20285` 已 100%）。
-- 其余各项是**该语言实现本身没到 100%**（多为 Python 大用例超时、边界未覆盖），下一步按同题 AC 的分支改写后重测。
-
-### 未复测（8 项，验证暂停，未下结论）
-
-| 题目 | 题号 | 语言 | 目录 |
+| 题目 | 题号 | 语言 | 结论 |
 | --- | --- | --- | --- |
-| 网络流量监控 | 21218 | Python3 | lanqiao/national/python-a/2025/08-网络流量监控 |
-| 上升序列构造 | 21220 | Python3 | lanqiao/national/python-a/2025/05-上升序列构造 |
-| 哨兵 | 21214 | Python3 | lanqiao/national/python-a/2025/06-哨兵 |
-| 巡逻 | 21213 | Python3 | lanqiao/national/python-a/2025/07-巡逻<br>lanqiao/national/python-c/2025/08-巡逻 |
-| 耗时最短的路径 | 21208 | Python3 | lanqiao/national/python-c/2025/09-耗时最短的路径 |
-| 心意 | 21216 | Python3 | lanqiao/national/python-a/2025/10-心意 |
-| 切换信号灯 | 21265 | Python3 | lanqiao/national/python-c/2025/02-切换信号灯 |
-| 倒排索引 | 21222 | Python3 | lanqiao/national/python-a/2025/04-倒排索引<br>lanqiao/national/python-c/2025/05-倒排索引 |
+| 网络流量监控 | 21218 | Python3 | 100%（模式预切分后重测） |
+| 上升序列构造 | 21220 | Python3 | 100%（改为贪心构造后重测） |
+| 哨兵 | 21214 | Python3 | 100% |
+| 巡逻 | 21213 | Python3 | 100% |
+| 耗时最短的路径 | 21208 | Python3 | 100% |
+| 心意 | 21216 | Python3 | 100% |
+| 切换信号灯 | 21265 | Python3 | 100% |
+| 倒排索引 | 21222 | Python3 | 100% |
 
 ## 全量索引
 

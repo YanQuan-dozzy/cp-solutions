@@ -1,44 +1,49 @@
 # 蓝桥杯 2023 国赛 Python A 组 · H · 彩色二叉树
-# 题意：完全二叉树（编号 1 为根，结点 u 的父亲为 u//2，左右孩子为 2u、2u+1）。
-# 操作 1：把与结点 x 距离 ≤ y 的所有结点染成颜色 z；操作 2：查询结点 x 的颜色。
-# 本实现按操作顺序模拟：每次染色在树上做一次半径 y 的 BFS，沿途覆盖颜色；查询直接取色值。
-# 注意：该模拟在最坏情况下单次染色可能遍历整棵树，n=1e6、q=2e5 时复杂度不足满分，
-# 仅保证样例与小规模数据正确；满分需要离线反序 + 并查集跳过已染色结点等优化。
+# 题意：完全二叉树（根 1，父 u//2，子 2u、2u+1）。操作 1 x y z：把与 x 距离 ≤ y 的结点染成 z；
+#       操作 2 x：查询 x 的颜色（初始 0）。
+# 做法：不真正展开染色球（原版 BFS 会遍历整棵树，超时）。只按时间顺序记录每次染色 (x,y,z)，
+#       查询时从后往前找第一棵满足 dist(x,u) ≤ y 的染色，即最终颜色；都不满足为初始色 0。
+#       距离用 depth 与 LCA 计算，单次 O(log n)。
 import sys
-from collections import deque
 
 
 def main() -> None:
     data = sys.stdin.buffer.read().split()
-    n = int(data[0])
-    q = int(data[1])
-    color = [0] * (n + 1)
-    out = []
+    n = int(data[0]); q = int(data[1])
     idx = 2
+    px = []
+    py = []
+    pz = []
+    out = []
+    ap = px.append
+    bp = py.append
+    cp = pz.append
     for _ in range(q):
-        op = int(data[idx])
-        if op == 1:
-            x = int(data[idx + 1])
-            y = int(data[idx + 2])
-            z = int(data[idx + 3])
-            idx += 4
-            visited = {x}
-            dq = deque([(x, 0)])
-            while dq:
-                u, d = dq.popleft()
-                color[u] = z
-                if d == y:
-                    continue
-                for v in (u // 2, 2 * u, 2 * u + 1):
-                    if 1 <= v <= n and v not in visited:
-                        visited.add(v)
-                        dq.append((v, d + 1))
+        op = data[idx]
+        if op == b'2':
+            u = int(data[idx + 1]); idx += 2
+            du = u.bit_length() - 1
+            ans = 0
+            for i in range(len(px) - 1, -1, -1):
+                a = px[i]
+                da = a.bit_length() - 1
+                # LCA：先把深的提上来，再一起提
+                x, dx, y2, dy = a, da, u, du
+                while dx > dy:
+                    x >>= 1; dx -= 1
+                while dy > dx:
+                    y2 >>= 1; dy -= 1
+                while x != y2:
+                    x >>= 1; y2 >>= 1; dx -= 1
+                if da + du - 2 * dx <= py[i]:
+                    ans = pz[i]
+                    break
+            out.append(ans)
         else:
-            x = int(data[idx + 1])
-            idx += 2
-            out.append(str(color[x]))
+            ap(int(data[idx + 1])); bp(int(data[idx + 2])); cp(int(data[idx + 3]))
+            idx += 4
 
-    sys.stdout.write("\n".join(out))
+    sys.stdout.write("\n".join(map(str, out)))
     if out:
         sys.stdout.write("\n")
 

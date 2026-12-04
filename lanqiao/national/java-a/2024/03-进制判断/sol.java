@@ -33,7 +33,8 @@ public class sol {
             String s = st.nextToken();
             long B = Long.parseLong(st.nextToken());
 
-            Set<Long> good = new HashSet<>();
+            long found = -1;
+            int ways = 0;
             for (int base : bases) {
                 if (!validDigit(s, base)) continue;
                 long val = 0;
@@ -44,10 +45,11 @@ public class sol {
                     if (val > (B - d) / base) { overflow = true; break; }
                     val = val * base + d;
                 }
-                if (!overflow) good.add(val);
+                if (!overflow) { ways++; found = val; }
             }
 
-            if (good.size() == 1) out.append(good.iterator().next());
+            // 按「进制个数」判唯一：不同进制算出同一个值也算多种可能
+            if (ways == 1) out.append(found);
             else out.append(-1);
             out.append('\n');
         }
